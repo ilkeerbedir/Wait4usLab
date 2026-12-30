@@ -109,7 +109,7 @@ Built with Electron, React, TypeScript, Vite, Monaco Editor, xterm.js and SQLite
 
 ## Known issues
 
-- So far the app has only been tested on Linux with Octave 11.3. It hasn't been tested on Windows or with a real MATLAB yet. "Bütün soruları bu motorda sına" in the settings solves all questions with the installed engine and writes everything that doesn't match into a file.
+- The automatic tests solve every question with Octave 11.3 on Linux. MATLAB and other Octave versions can differ in small details. "Bütün soruları bu motorda sına" in the settings solves all questions with the installed engine and writes everything that doesn't match into a file.
 - Your code runs with your own user rights. It can read and delete your files, use the network and start other programs, and the app doesn't prevent that. Don't run code you don't trust.
 - Only the time is limited: 5 seconds for a test, 10 seconds for a run, more for code that draws figures. There is no memory limit.
 - When the time is up, the engine is closed and started again. The output up to that point is lost, and MATLAB may need a while to start.

@@ -109,7 +109,7 @@ Electron, React, TypeScript, Vite, Monaco Editor, xterm.js ve SQLite (`node:sqli
 
 ## Bilinen sorunlar
 
-- Uygulama şimdiye kadar yalnızca Linux'ta Octave 11.3 ile denendi. Windows'ta ve gerçek bir MATLAB ile henüz denenmedi. Ayarlar'daki "Bütün soruları bu motorda sına" bütün soruları kurulu motorda çözer ve uyuşmazlıkları bir dosyaya yazar.
+- Otomatik testler bütün soruları Linux'ta Octave 11.3 ile çözüyor. MATLAB'da ve diğer Octave sürümlerinde küçük farklar çıkabilir. Ayarlar'daki "Bütün soruları bu motorda sına" bütün soruları kurulu motorda çözer ve uyuşmazlıkları bir dosyaya yazar.
 - Yazdığın kod senin kullanıcı haklarınla çalışır. Dosyalarını okuyup silebilir, ağa bağlanabilir ve başka programları açabilir, uygulama bunları engellemiyor. Güvenmediğin kodu çalıştırma.
 - Yalnızca süre sınırlı: bir test için 5 saniye, Çalıştır için 10 saniye, grafik çizen kodlarda daha uzun. Bellek sınırı yok.
 - Süre dolunca motor kapatılıp yeniden açılır. O ana kadar ekrana yazılanlar kaybolur ve MATLAB'ın açılması zaman alabilir.

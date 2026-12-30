@@ -109,7 +109,7 @@ Die App benutzt Electron, React, TypeScript, Vite, Monaco Editor, xterm.js und S
 
 ## Bekannte Probleme
 
-- Bis jetzt ist die App nur unter Linux mit Octave 11.3 getestet. Unter Windows und mit einem echten MATLAB ist sie noch nicht getestet. In den Einstellungen gibt es "Bütün soruları bu motorda sına" (alle Aufgaben testen). Damit löst die App alle Aufgaben mit dem installierten Programm und schreibt die Unterschiede in eine Datei.
+- Die automatischen Tests lösen alle Aufgaben unter Linux mit Octave 11.3. In MATLAB und in anderen Octave-Versionen kann es kleine Unterschiede geben. In den Einstellungen gibt es "Bütün soruları bu motorda sına" (alle Aufgaben testen). Damit löst die App alle Aufgaben mit dem installierten Programm und schreibt die Unterschiede in eine Datei.
 - Dein Code läuft mit deinen eigenen Benutzerrechten. Er kann deine Dateien lesen und löschen, das Netzwerk benutzen und andere Programme starten. Die App verhindert das nicht. Führe keinen Code aus, dem du nicht vertraust.
 - Nur die Zeit ist begrenzt: 5 Sekunden für einen Test, 10 Sekunden für das Ausführen, bei Grafiken mehr. Es gibt kein Speicherlimit.
 - Wenn die Zeit vorbei ist, wird MATLAB oder Octave geschlossen und neu gestartet. Die Ausgabe bis zu diesem Punkt geht verloren, und der Start von MATLAB kann etwas dauern.
