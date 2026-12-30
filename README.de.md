@@ -10,49 +10,83 @@ Links steht die Aufgabe, rechts sind der Editor und das Terminal. Der Code läuf
 
 ![Code schreiben, eine Grafik zeichnen und die Antwort prüfen](docs/images/demo.gif)
 
-## Funktionen
+## In der App
+
+### Die Erklärung steht neben dem Code
+
+Zu jeder Aufgabe gibt es eine kurze Erklärung zum Unterthema. Sie öffnet sich unter der Aufgabe, und man kann sie beim Schreiben lesen.
+
+![Die Erklärung unter einer Aufgabe öffnen, die Schleife schreiben und prüfen](docs/images/lesson.gif)
+
+### Fehler werden erklärt
+
+Bei häufigen Fehlern zeigt die App die Zeile und eine Erklärung auf Türkisch. Darunter steht die originale Meldung.
+
+![Eine Matrixmultiplikation mit falschen Größen, die Erklärung und die Korrektur](docs/images/error.gif)
+
+### Man sieht, welcher Wert falsch ist
+
+Die App vergleicht Wert, Größe und Typ der Variablen und nicht den Text auf dem Bildschirm. Bei den Tests stehen die vorgegebenen Werte, das erwartete Ergebnis und das eigene Ergebnis. Kleine Rundungsfehler sind erlaubt.
+
+![Ein Test erwartet 2 und bekommt 3, danach wird die Bedingung korrigiert](docs/images/compare.gif)
+
+### Variablen nach dem Ausführen
+
+Nach jedem Ausführen zeigt die App alle Variablen mit Name, Größe, Typ und Wert.
+
+![Eine Datei lesen und die Variablen ansehen](docs/images/variables.gif)
+
+### Grafiken haben einen eigenen Tab
+
+![Die gleichen Daten mit surf, mesh, contour und imagesc](docs/images/figures.gif)
+
+### Hinweise vor der Lösung
+
+Die Hinweise öffnen sich einzeln. Die Begründung und die Musterlösung kommen erst, wenn die Aufgabe gelöst ist.
+
+![Zwei Hinweise öffnen, die Aufgabe lösen und die Musterlösung ansehen](docs/images/hints.gif)
+
+### Endlosschleifen werden gestoppt
+
+Wenn der Code nicht rechtzeitig fertig ist, stoppt ihn die App und startet MATLAB oder Octave neu. Die Wartezeit ist in der Aufnahme nicht zu sehen.
+
+![Eine endlose while-Schleife wird gestoppt und dann korrigiert](docs/images/loop.gif)
+
+## Themen
+
+Es gibt 500 Aufgaben in 28 Themen. 304 davon gehören zum Hauptweg, 196 sind zusätzliche Übungen.
+
+![Die 28 Themen in fünf Teilen: MATLAB-Grundlagen, Programmieren, Grafik, Numerische Methoden und Technik](docs/images/topics.de.png)
+
+Zu jedem Thema gibt es eine Übersicht und kürzere Lektionen zu den Unterthemen, zusammen 220. Von einer Lektion kommt man direkt zu ihren Aufgaben.
+
+![Vom Lehrplan zu einer Lektion und von dort zur ersten Aufgabe](docs/images/tour.gif)
+
+Die Aufgaben funktionieren in MATLAB und auch in Octave ohne zusätzliche Pakete. Nach einer gelösten Aufgabe zeigt die App einen Link zu einer Aufgabe mit der gleichen Idee bei MATLAB Cody, wenn es eine gibt.
+
+## So wird eine Antwort geprüft
+
+![Der Code läuft mit den Werten von jedem Test in MATLAB oder Octave, danach werden die Variablen mit den erwarteten verglichen](docs/images/check.de.gif)
+
+MATLAB oder Octave startet einmal und bleibt im Hintergrund offen, deshalb muss man nicht bei jedem Ausführen warten. Das Programm läuft in einem eigenen Prozess. Deshalb friert das Fenster nicht ein, wenn der Code hängt.
+
+## Falsch gelöste Aufgaben kommen wieder
+
+Die Aufgaben für heute stehen auf der Startseite.
+
+![Eine falsch gelöste Aufgabe kommt nach 1, 3, 7 und 21 Tagen wieder](docs/images/review.de.png)
+
+## Weitere Funktionen
 
 - Findet MATLAB oder Octave selbst, in den Einstellungen kann man das Programm und den Pfad der Datei auch selbst wählen
-- Startet das Programm einmal im Hintergrund, deshalb muss man nicht bei jedem Ausführen warten
-- Vergleicht Wert, Größe und Typ der Variablen und nicht den Text auf dem Bildschirm, kleine Rundungsfehler sind erlaubt
-- Zeigt nach dem Ausführen alle Variablen mit Name, Größe, Typ und Wert
-- Erklärt häufige Fehler auf Türkisch und zeigt auch die originale Meldung
-- Stoppt Endlosschleifen, wenn die Zeit vorbei ist, und startet MATLAB oder Octave neu
-- Öffnet Hinweise einzeln und die Musterlösung erst, wenn die Aufgabe gelöst ist
-- Zeigt falsch gelöste Aufgaben nach 1, 3, 7 und 21 Tagen noch einmal
+- Hat einen Wettbewerbsmodus mit zufälligen Aufgaben und Zeitlimit, ohne Hinweise
 - Speichert Notizen, Lesezeichen, Entwürfe und Statistiken auf dem Computer, mit Export und Import
 
-Es gibt 500 Aufgaben in 28 Themen. 304 davon gehören zum Hauptweg, 196 sind zusätzliche Übungen. Die Themen sind in fünf Teile aufgeteilt:
-
-- MATLAB-Grundlagen: von Variablen bis zu Matrizen, logischen Arrays und Texten
-- Programmieren: Bedingungen, Schleifen, Funktionen, Vektorisierung, Cell-Arrays und Structs, Fehlersuche
-- Grafik: Liniendiagramme, mehrere Diagramme, Flächen
-- Numerische Methoden: lineare Gleichungssysteme, Kurvenanpassung, Nullstellen, Ableitung und Integral, Differentialgleichungen, Statistik
-- Technik: komplexe Zahlen und Zeiger, Schaltungen, Signale und FFT, Daten aus Dateien
-
-Zu jedem Thema gibt es eine Übersicht und kürzere Lektionen zu den Unterthemen, zusammen 220. Die Aufgaben funktionieren in MATLAB und auch in Octave ohne zusätzliche Pakete. Nach einer gelösten Aufgabe zeigt die App einen Link zu einer Aufgabe mit der gleichen Idee bei MATLAB Cody, wenn es eine gibt.
-
-## Screenshots
-
-| ![Die Erklärung neben dem Code](docs/images/question.png) | ![Eine Fläche im Tab für Grafiken](docs/images/plot.png) |
-| --- | --- |
-| Die Erklärung zu einer Aufgabe öffnet sich neben dem Code | Grafiken haben einen eigenen Tab |
-| ![Der Tab mit den Fehlern](docs/images/error.png) | ![Der Tab mit den Variablen](docs/images/variables.png) |
-| Ein Fehler auf Türkisch erklärt, mit der originalen Meldung | Die Variablen nach dem Ausführen |
 | ![Der Lehrplan](docs/images/curriculum.png) | ![Eine Lektion](docs/images/lesson.png) |
+| --- | --- |
 | Der Lehrplan mit Hauptaufgaben und zusätzlichen Übungen | Die Lektionen zeigen auch die Ausgabe der Beispiele |
-
-## So funktioniert es
-
-```mermaid
-flowchart LR
-    code["Dein Code"] --> judge["Prüfprozess"]
-    judge -- "Datei mit der Anfrage" --> engine["MATLAB oder Octave<br>(bleibt offen)"]
-    engine -- "Variablen, Ausgabe, Grafik" --> judge
-    judge --> result["Vergleich mit den erwarteten Werten"]
-```
-
-MATLAB oder Octave läuft in einem eigenen Prozess. Deshalb friert das Fenster nicht ein, wenn der Code hängt. Jeder Test beginnt mit einem leeren Workspace.
+| ![Die Statistik](docs/images/stats.png) | ![Der Wettbewerbsmodus](docs/images/contest.png) |
+| Statistik mit Kalender und Fortschritt für jedes Thema | Wettbewerbsmodus mit Zeit, Anzahl der Aufgaben und Schwierigkeit |
 
 ## Installation
 

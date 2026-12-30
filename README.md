@@ -10,49 +10,83 @@ The question is on the left, the editor and the terminal are on the right. The c
 
 ![Writing code, drawing a figure and checking the answer](docs/images/demo.gif)
 
-## Features
+## In use
+
+### The lesson is next to the code
+
+Every question has a short lesson about its subtopic. It opens under the question, so you can read it while you write.
+
+![Opening the lesson under a question, writing the loop and checking it](docs/images/lesson.gif)
+
+### Errors are explained
+
+Common errors come with the line number and an explanation in Turkish. The engine's own message is shown below it.
+
+![A matrix product with wrong sizes, its explanation and the fix](docs/images/error.gif)
+
+### You see which value is wrong
+
+The check compares the value, size and type of the variables instead of the text on the screen. The test results show the given values, the expected result and your result. Small rounding differences are accepted.
+
+![A test that expects 2 and gets 3, then the corrected condition](docs/images/compare.gif)
+
+### Variables after a run
+
+After every run, the variables are listed with their name, size, type and value.
+
+![Reading a file and looking at the variables](docs/images/variables.gif)
+
+### Figures have their own tab
+
+![The same data with surf, mesh, contour and imagesc](docs/images/figures.gif)
+
+### Hints before the solution
+
+Hints open one by one. The explanation and the reference solution appear after the question is solved.
+
+![Opening two hints, solving the question and opening the reference solution](docs/images/hints.gif)
+
+### Endless loops are stopped
+
+If a run doesn't finish in time, the app stops it and starts the engine again. The waiting time is cut out of the recording.
+
+![A while loop that never ends is stopped, then corrected](docs/images/loop.gif)
+
+## Topics
+
+There are 500 questions in 28 topics, 304 on the main path and 196 for extra practice.
+
+![The 28 topics in five parts: MATLAB basics, programming, plotting, numerical methods and engineering](docs/images/topics.en.png)
+
+Every topic has an overview and shorter lessons for its subtopics, 220 in total. From a lesson you can go directly to its questions.
+
+![From the curriculum to a lesson and from there to its first question](docs/images/tour.gif)
+
+The questions are written so that they work in MATLAB and in Octave without extra packages. After a solved question, the app links to a MATLAB Cody problem with the same idea, if there is one.
+
+## How an answer is checked
+
+![The code runs in MATLAB or Octave with the values of each test, then the variables are compared with the expected ones](docs/images/check.en.gif)
+
+MATLAB or Octave starts once and stays open in the background, so you don't wait for it on every run. It runs in a process of its own, so code that hangs doesn't freeze the window.
+
+## Wrong answers come back
+
+The questions that are due today are listed on the home page.
+
+![A wrong answer comes back after 1, 3, 7 and 21 days](docs/images/review.en.png)
+
+## Other features
 
 - Finds MATLAB or Octave by itself, the settings let you choose the engine and the path of its file
-- Starts the engine once and keeps it in the background, so you don't wait for it on every run
-- Compares the value, size and type of variables instead of the text on the screen, and accepts small rounding differences
-- Shows the variables after a run with their name, size, type and value
-- Explains common errors in Turkish and also shows the engine's own message
-- Stops endless loops when the time is up and starts the engine again
-- Opens hints one by one, and the reference solution only after the question is solved
-- Brings wrong answers back after 1, 3, 7 and 21 days
+- Has a contest mode with random questions and a time limit, without hints
 - Keeps notes, bookmarks, drafts and statistics on the computer, with export and import
 
-There are 500 questions in 28 topics, 304 on the main path and 196 for extra practice. The topics are split into five parts:
-
-- MATLAB basics: from variables to matrices, logical arrays and text
-- Programming: conditions, loops, functions, vectorization, cell arrays and structs, debugging
-- Plotting: line plots, multiple plots, surfaces
-- Numerical methods: linear systems, curve fitting, root finding, derivatives and integrals, differential equations, statistics
-- Engineering: complex numbers and phasors, circuits, signals and FFT, data from files
-
-Every topic has an overview and shorter lessons for its subtopics, 220 in total. The questions are written so that they work in MATLAB and in Octave without extra packages. After a solved question, the app links to a MATLAB Cody problem with the same idea, if there is one.
-
-## Screenshots
-
-| ![Lesson open next to the code](docs/images/question.png) | ![A surface in the figure tab](docs/images/plot.png) |
-| --- | --- |
-| The lesson for a question opens next to the code | Figures have their own tab |
-| ![The errors tab](docs/images/error.png) | ![The variables tab](docs/images/variables.png) |
-| An error explained in Turkish, with the engine's own message | The variables that are left after a run |
 | ![The curriculum page](docs/images/curriculum.png) | ![A lesson page](docs/images/lesson.png) |
+| --- | --- |
 | The curriculum with main questions and extra practice | Lessons show the output of their examples |
-
-## How it works
-
-```mermaid
-flowchart LR
-    code["Your code"] --> judge["Judge process"]
-    judge -- "request file" --> engine["MATLAB or Octave<br>(stays open)"]
-    engine -- "variables, output, figure" --> judge
-    judge --> result["Comparison with the expected values"]
-```
-
-The engine runs in a process of its own, so code that hangs doesn't freeze the window. Every test starts with a clean workspace.
+| ![The statistics page](docs/images/stats.png) | ![The contest mode page](docs/images/contest.png) |
+| Statistics with an activity calendar and the progress of each topic | Contest mode with duration, number of questions and difficulty |
 
 ## Installation
 

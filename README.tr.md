@@ -10,49 +10,83 @@ Soru solda, editör ve terminal sağda duruyor. Kod bilgisayarda kurulu olan MAT
 
 ![Kod yazılıyor, grafik çiziliyor ve cevap kontrol ediliyor](docs/images/demo.gif)
 
-## Özellikler
+## Kullanırken
+
+### Anlatım kodun yanında
+
+Her sorunun kendi alt başlığını anlatan kısa bir anlatımı var. Sorunun altında açılıyor, kodu yazarken okuyabiliyorsun.
+
+![Sorunun altında anlatım açılıyor, döngü yazılıp kontrol ediliyor](docs/images/lesson.gif)
+
+### Hatanın açıklaması
+
+Sık görülen hatalar satır numarasıyla ve Türkçe açıklamasıyla geliyor. Motorun kendi iletisi de altında duruyor.
+
+![Boyutları uymayan bir matris çarpımı, açıklaması ve düzeltilmesi](docs/images/error.gif)
+
+### Hangi değer yanlış
+
+Kontrol, ekrandaki yazıya bakmadan değişkenlerin değerini, boyutunu ve türünü karşılaştırıyor. Test sonuçlarında hazır gelen değerler, beklenen sonuç ve senin sonucun yan yana. Küçük yuvarlama farkları hata sayılmıyor.
+
+![2 beklenen testte 3 çıkıyor, sonra koşul düzeltiliyor](docs/images/compare.gif)
+
+### Çalıştırdıktan sonra değişkenler
+
+Her çalıştırmadan sonra değişkenler ad, boyut, tür ve değer olarak listeleniyor.
+
+![Dosya okunuyor ve değişkenlere bakılıyor](docs/images/variables.gif)
+
+### Grafikler kendi sekmesinde
+
+![Aynı veri surf, mesh, contour ve imagesc ile](docs/images/figures.gif)
+
+### Çözümden önce ipucu
+
+İpuçları tek tek açılıyor. Açıklama ve referans çözüm soru çözülünce geliyor.
+
+![İki ipucu açılıyor, soru çözülüyor ve referans çözüme bakılıyor](docs/images/hints.gif)
+
+### Sonsuz döngü
+
+Kod süresi içinde bitmezse uygulama onu durdurup motoru yeniden başlatıyor. Bekleme süresi kayıttan kesildi.
+
+![Bitmeyen bir while döngüsü durduruluyor, sonra düzeltiliyor](docs/images/loop.gif)
+
+## Konular
+
+28 konuda 500 soru var. 304 tanesi ana yolda, 196 tanesi ek alıştırma.
+
+![Beş bölümde 28 konu: MATLAB Temelleri, Programlama, Grafik, Sayısal Yöntemler ve Mühendislik](docs/images/topics.tr.png)
+
+Her konunun genel bir anlatımı, bir de alt başlıkları için kısa anlatımları var, bunlar toplam 220 tane. Anlatımdan doğrudan o bölümün sorularına geçilebiliyor.
+
+![Müfredattan bir anlatıma, oradan ilk soruya geçiliyor](docs/images/tour.gif)
+
+Sorular hem MATLAB'da hem ek paketsiz Octave'da çalışacak şekilde yazıldı. Bir soru çözülünce, MATLAB Cody'de aynı fikri isteyen bir soru varsa bağlantısı çıkıyor.
+
+## Cevap nasıl kontrol ediliyor
+
+![Kod her testin değerleriyle MATLAB'da ya da Octave'da çalışıyor, sonra değişkenler beklenenlerle karşılaştırılıyor](docs/images/check.tr.gif)
+
+MATLAB ya da Octave bir kez açılıp arka planda açık kalıyor, o yüzden her çalıştırmada beklemek gerekmiyor. Ayrı bir süreçte durduğu için takılan bir kod pencereyi dondurmuyor.
+
+## Yanlış yapılan sorular geri geliyor
+
+Tekrar günü gelen sorular ana sayfada listeleniyor.
+
+![Yanlış yapılan soru 1, 3, 7 ve 21 gün sonra yeniden geliyor](docs/images/review.tr.png)
+
+## Diğer özellikler
 
 - MATLAB'ı ya da Octave'ı kendisi bulur, hangisinin kullanılacağı ve dosyanın yeri Ayarlar'dan seçilebilir
-- Motoru arka planda bir kez açar, o yüzden her çalıştırmada beklemek gerekmez
-- Ekrandaki yazıyı değil değişkenlerin değerini, boyutunu ve türünü karşılaştırır, küçük yuvarlama farklarını hata saymaz
-- Çalıştırdıktan sonra değişkenleri ad, boyut, tür ve değer olarak gösterir
-- Sık görülen hataları Türkçe açıklar, motorun kendi iletisini de gösterir
-- Sonsuz döngüyü süre dolunca durdurur ve motoru yeniden başlatır
-- İpuçlarını tek tek, referans çözümü ancak soru çözülünce açar
-- Yanlış yapılan soruları 1, 3, 7 ve 21 gün sonra yeniden getirir
+- Yarışma modunda rastgele sorular süreyle ve ipucu olmadan çözülür
 - Notları, yer imlerini, taslakları ve istatistikleri bilgisayarda tutar, dışa ve içe aktarabilir
 
-28 konuda 500 soru var. 304 tanesi ana yolda, 196 tanesi ek alıştırma. Konular beş bölüme ayrılıyor:
-
-- MATLAB Temelleri: değişkenlerden matrislere, mantıksal dizilere ve metinlere
-- Programlama: koşullar, döngüler, fonksiyonlar, vektörleştirme, cell ve struct, hata ayıklama
-- Grafik: çizgi grafikleri, birden çok grafik, yüzeyler
-- Sayısal Yöntemler: lineer sistemler, eğri uydurma, kök bulma, türev ve integral, diferansiyel denklemler, istatistik
-- Mühendislik: karmaşık sayılar ve fazörler, devre çözümü, sinyaller ve FFT, dosyadan veri
-
-Her konunun genel bir anlatımı, bir de alt başlıkları için kısa anlatımları var, bunlar toplam 220 tane. Sorular hem MATLAB'da hem ek paketsiz Octave'da çalışacak şekilde yazıldı. Bir soru çözülünce, MATLAB Cody'de aynı fikri isteyen bir soru varsa bağlantısı çıkıyor.
-
-## Ekran görüntüleri
-
-| ![Anlatım sorunun yanında açık](docs/images/question.png) | ![Grafik sekmesinde bir yüzey](docs/images/plot.png) |
-| --- | --- |
-| Sorunun anlatımı kodun yanında açılıyor | Çizilen grafik kendi sekmesinde |
-| ![Hatalar sekmesi](docs/images/error.png) | ![Değişkenler sekmesi](docs/images/variables.png) |
-| Hatanın Türkçe açıklaması ve motorun kendi iletisi | Çalıştırdıktan sonra kalan değişkenler |
 | ![Müfredat sayfası](docs/images/curriculum.png) | ![Konu anlatımı sayfası](docs/images/lesson.png) |
+| --- | --- |
 | Müfredat, ana sorular ve ek alıştırmalar | Konu anlatımları, örneklerin çıktısıyla |
-
-## Nasıl çalışıyor
-
-```mermaid
-flowchart LR
-    kod["Yazdığın kod"] --> surec["Denetim süreci"]
-    surec -- "istek dosyası" --> motor["MATLAB ya da Octave<br>(arka planda açık)"]
-    motor -- "değişkenler, çıktı, grafik" --> surec
-    surec --> sonuc["Beklenen değerlerle karşılaştırma"]
-```
-
-Motor ayrı bir süreçte durduğu için takılan bir kod pencereyi dondurmuyor. Her test temiz bir çalışma alanıyla başlıyor.
+| ![İstatistikler sayfası](docs/images/stats.png) | ![Yarışma modu sayfası](docs/images/contest.png) |
+| İstatistikler, aktivite takvimi ve konulara göre ilerleme | Yarışma modu, süre, soru sayısı ve zorluk seçimi |
 
 ## Kurulum
 
