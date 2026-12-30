@@ -1,0 +1,222 @@
+{
+ "wrong": {
+  "deg-ilk": [
+   "Sicaklik = 21;\n",
+   "sicaklik = 12;\n",
+   "sicaklik = [21 21];\n"
+  ],
+  "deg-hazir": [
+   "toplam = 4 * 35.5;\n",
+   "toplam = kisi + bilet;\n"
+  ],
+  "deg-buyuk-kucuk": [
+   "Yaricap = 5;\ncap = 2 + Yaricap;\n",
+   "yaricap = 5;\nCap = 2 * yaricap;\n"
+  ],
+  "deg-takas": [
+   "a = b;\nb = a;\n",
+   "gecici = a;\na = b;\nb = a;\n",
+   "a = 9;\nb = 2;\n"
+  ],
+  "deg-kimlik": [
+   "malzeme = 'bakir';\nozdirenc = 1.68e8;\niletken = true;\n",
+   "malzeme = 'bakir';\nozdirenc = 1.68e-8;\niletken = 1;\n",
+   "malzeme = 'bakir';\nozdirenc = 1.68e-8;\niletken = 'true';\n",
+   "malzeme = 'Bakir';\nozdirenc = 1.68e-8;\niletken = true;\n"
+  ],
+  "isl-ortalama": [
+   "ort = a / 2 + b;\n",
+   "ort = (a + b) * 2;\n"
+  ],
+  "isl-direnc": [
+   "R = R1 * R2 / R1 + R2;\n",
+   "R = R1 + R2;\n",
+   "R = 1 / R1 + 1 / R2;\n"
+  ],
+  "isl-hipotenus": [
+   "c = a^2 + b^2;\n",
+   "c = sqrt(a + b);\n",
+   "c = a + b;\n"
+  ],
+  "isl-saniye": [
+   "dakika = sure / 60;\nsaniye = mod(sure, 60);\n",
+   "dakika = round(sure / 60);\nsaniye = mod(sure, 60);\n",
+   "dakika = floor(sure / 60);\nsaniye = sure / 60;\n"
+  ],
+  "isl-derece": [
+   "y = sin(aci * 180 / pi);\n",
+   "y = cosd(aci);\n",
+   "y = sin(aci / 180);\n"
+  ],
+  "isl-rc": [
+   "V = V0 * (1 - exp(-t / R * C));\n",
+   "V = V0 * exp(-t / (R * C));\n",
+   "V = V0 * 1 - exp(-t / (R * C));\n",
+   "V = V0 * (1 - exp(t / (R * C)));\n"
+  ],
+  "bet-disp": [
+   "disp('merhaba MATLAB')\n",
+   "'Merhaba MATLAB'\n",
+   "x = 'Merhaba MATLAB';\n",
+   "disp('Merhaba')\ndisp('MATLAB')\n"
+  ],
+  "bet-num2str": [
+   "disp('Sicaklik: ')\ndisp(sicaklik)\n",
+   "disp(['Sicaklik: ' '24'])\n",
+   "disp(['Sicaklik:' num2str(sicaklik)])\n"
+  ],
+  "bet-rapor": [
+   "fprintf('Guc: %d W\\n', V * I)\n",
+   "fprintf('Guc: %.2f W\\n', V + I)\n",
+   "P = V * I\n",
+   "disp(['Guc: ' num2str(V * I) ' W'])\n",
+   "fprintf('Guc: 12.50 W\\n')\n"
+  ],
+  "bet-tirnak": [
+   "yol = 120;\nsure = 1.5;\nhiz = yol / sure\nfprintf('Hiz: %.1f km/sa\\n', hiz)\n",
+   "yol = 120;\nsure = 1.5;\nhiz = yol / sure;\nfprintf('Hiz: %d km/sa\\n', hiz)\n"
+  ],
+  "bet-fis": [
+   "I = V / R;\nP = V * I;\nfprintf('Gerilim: %.1f V\\nAkim: %.2f A\\nGuc: %.3f W\\n', V, I, P)\n",
+   "I = V * R;\nP = V * I;\nfprintf('Gerilim: %.1f V\\n', V)\nfprintf('Akim: %.3f A\\n', I)\nfprintf('Guc: %.3f W\\n', P)\n",
+   "I = V / R;\nP = V * I;\nfprintf('Gerilim: %.1f V ', V)\nfprintf('Akim: %.3f A ', I)\nfprintf('Guc: %.3f W\\n', P)\n"
+  ],
+  "vek-olustur": [
+   "olcum = [2.1; 2.4; 1.9; 2.2];\n",
+   "olcum = [2.1 2.4 1.9];\n",
+   "olcum = [2.1 1.9 2.4 2.2];\n",
+   "olcum = 2.1 + 2.4 + 1.9 + 2.2;\n"
+  ],
+  "vek-sutun": [
+   "v = [4 7; 9 0];\n",
+   "v = [9; 7; 4];\n",
+   "v = [4, 7, 9];\n"
+  ],
+  "vek-cift": [
+   "cift = 0:2:n;\n",
+   "cift = 2:n;\n",
+   "cift = [2 4 6 8 10];\n",
+   "cift = 2:2:n+1;\n"
+  ],
+  "vek-linspace": [
+   "t = linspace(0, N, T);\n",
+   "t = linspace(0, T, N + 1);\n",
+   "t = 0:T/N:T;\n",
+   "t = linspace(0, T);\n"
+  ],
+  "vek-ozet": [
+   "ort = sum(sicaklik) / 7;\nfark = max(sicaklik) - min(sicaklik);\n",
+   "ort = mean(sicaklik);\nfark = min(sicaklik) - max(sicaklik);\n",
+   "ort = median(sicaklik);\nfark = max(sicaklik) - min(sicaklik);\n",
+   "ort = mean(sicaklik);\nfark = max(sicaklik);\n"
+  ],
+  "vek-toplam": [
+   "toplam = sum(n);\n",
+   "toplam = 1:n;\n",
+   "toplam = sum(0:n-1);\n",
+   "toplam = 55;\n"
+  ],
+  "vek-fahrenheit": [
+   "F = (C + 32) * 9 / 5;\n",
+   "F = C * 5 / 9 + 32;\n",
+   "F = [32 68 212];\n"
+  ],
+  "vek-uclar": [
+   "w = [0 v];\n",
+   "w = v + 0;\n",
+   "v = [0 v 0];\nw = v;\n",
+   "w = [0; v; 0];\n",
+   "w = [0 3 5 2 0];\n"
+  ]
+ },
+ "proof": {
+  "deg-noktali-virgul": [
+   {
+    "code": "a = 3;\nb = 4\nc = a + b;\n",
+    "out": "b = 4"
+   }
+  ],
+  "deg-clear": [
+   {
+    "code": "x = 5;\ny = x + 1;\nclear x\ndisp(y)\n",
+    "out": "6"
+   },
+   {
+    "code": "x = 5;\nclear x\ndisp(x)\n",
+    "error": true
+   }
+  ],
+  "deg-ad": [
+   {
+    "code": "ilk_hiz = 3;\ndisp(ilk_hiz)\n",
+    "out": "3"
+   },
+   {
+    "code": "ilk-hiz = 3;\n",
+    "error": true
+   },
+   {
+    "code": "2hiz = 3;\n",
+    "error": true
+   },
+   {
+    "code": "ilk hiz = 3;\n",
+    "error": true
+   }
+  ],
+  "deg-tur": [
+   {
+    "code": "x = 7;\ntur = class(x);\ndisp(tur)\n",
+    "out": "double"
+   }
+  ],
+  "isl-uzaklik": [
+   {
+    "code": "x = -3; y = 5;\ndisp(x - y)\ndisp(abs(x) - abs(y))\ndisp(abs(x - y))\ndisp(abs(x + y))\n",
+    "out": "-8 -2 8 2"
+   },
+   {
+    "code": "x = 5; y = -3;\ndisp(abs(x - y))\n",
+    "out": "8"
+   }
+  ],
+  "isl-sifir": [
+   {
+    "code": "x = 1 / 0;\ny = 5;\ndisp(x)\ndisp(y)\n",
+    "out": "Inf 5"
+   },
+   {
+    "code": "disp(0 / 0)\n",
+    "out": "NaN"
+   }
+  ],
+  "bet-yorum": [
+   {
+    "code": "x = 2;\n% x = 5;\ny = x * 3;   % sonuç 15 olmalı\ndisp(y)\n",
+    "out": "6"
+   }
+  ],
+  "bet-format": [
+   {
+    "code": "x = 1 / 3;\ny = x;\nformat long\ndisp(x - y)\n",
+    "out": "0"
+   }
+  ],
+  "bet-ileti": [
+   {
+    "code": "r = 2;\nalan = pi * r^2;\nhacim = alam * 10;\n",
+    "error": true
+   },
+   {
+    "code": "r = 2;\nalan = pi * r^2;\nhacim = alan * 10;\ndisp(round(hacim))\n",
+    "out": "126"
+   }
+  ],
+  "vek-kac-eleman": [
+   {
+    "code": "t = 0:0.1:1;\ndisp(numel(t))\n",
+    "out": "11"
+   }
+  ]
+ }
+}

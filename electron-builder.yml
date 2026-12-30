@@ -1,0 +1,27 @@
+appId: com.wait4uslab.app
+productName: Wait4usLab
+directories: { output: dist, buildResources: build }
+files: [out/**, package.json]
+extraResources:
+  - { from: packs, to: packs }
+  - { from: engine, to: engine }
+  - { from: docs/ornek-paket.json, to: docs/ornek-paket.json }
+  - { from: build/icon.png, to: build/icon.png }
+extraFiles:
+  - { from: LICENSE, to: LICENSE.txt }
+electronLanguages: [tr, en-US]
+npmRebuild: false
+win:
+  icon: build/icon.ico
+  artifactName: Wait4usLab-windows.${ext}
+  target: [{ target: nsis, arch: x64 }, { target: zip, arch: x64 }]
+nsis:
+  artifactName: Wait4usLab-setup.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Wait4usLab
+  language: '1055'
+# no update server
+publish: null

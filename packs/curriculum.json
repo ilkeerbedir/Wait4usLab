@@ -1,0 +1,38 @@
+{
+ "courses": [
+  {
+   "id": "temeller",
+   "title": "MATLAB Temelleri"
+  }
+ ],
+ "topics": [
+  {
+   "id": "degiskenler",
+   "no": 1,
+   "tr": "Değişkenler",
+   "en": "Variables",
+   "course": "temeller"
+  },
+  {
+   "id": "islemler",
+   "no": 2,
+   "tr": "İşlemler ve hazır fonksiyonlar",
+   "en": "Operators and Built-in Functions",
+   "course": "temeller"
+  },
+  {
+   "id": "betik",
+   "no": 3,
+   "tr": "Betik ve çıktı",
+   "en": "Scripts and Output",
+   "course": "temeller"
+  },
+  {
+   "id": "vektorler",
+   "no": 4,
+   "tr": "Vektörler",
+   "en": "Vectors",
+   "course": "temeller"
+  }
+ ]
+}

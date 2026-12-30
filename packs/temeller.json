@@ -1,0 +1,1385 @@
+{
+ "id": "temeller",
+ "title": "MATLAB Temelleri",
+ "topics": [
+  {
+   "id": "degiskenler",
+   "questions": [
+    {
+     "id": "deg-ilk",
+     "type": "script",
+     "title": "İlk değişkenin",
+     "difficulty": "Kolay",
+     "subtopic": "Atama",
+     "body": "`sicaklik` adında bir değişken oluştur ve değeri 21 olsun.\n\nBir ada değer vermek için `ad = değer` yazılır. Çalıştır düğmesine bastıktan sonra alttaki Değişkenler sekmesinde sonucu görebilirsin.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "vars": {
+        "sicaklik": "21"
+       }
+      }
+     ],
+     "solution": "sicaklik = 21;\n",
+     "targets": [
+      {
+       "site": "MATLAB Cody",
+       "name": "Times 2 - START HERE",
+       "level": "İngilizce",
+       "url": "https://www.mathworks.com/matlabcentral/cody/problems/1-times-2-start-here"
+      }
+     ],
+     "hints": [
+      "Eşittir işaretinin soluna ad, sağına değer gelir.",
+      "Adın harfleri birebir aynı olmalı: hepsi küçük, `ı` değil `i`."
+     ],
+     "why": "`=` sağdaki değeri soldaki ada bağlar. Satır çalışınca `sicaklik` çalışma alanında durur, sonraki satırlar onu adıyla kullanabilir."
+    },
+    {
+     "id": "deg-hazir",
+     "type": "fill",
+     "title": "Hazır gelen değerler",
+     "difficulty": "Kolay",
+     "subtopic": "Atama",
+     "body": "Bu soruda `kisi` ve `bilet` hazır geliyor: kod çalışmadan önce çalışma alanında duruyorlar, onları sen tanımlamıyorsun.\n\n`toplam` satırını tamamla. Bütün kişiler için ödenecek parayı versin.",
+     "input": "`kisi` ve `bilet`",
+     "examples": [
+      {
+       "in": "kisi = 4; bilet = 35.5;",
+       "out": "toplam = 142"
+      },
+      {
+       "in": "kisi = 1; bilet = 80;",
+       "out": "toplam = 80"
+      }
+     ],
+     "code": "% kisi  : kaç kişi var\n% bilet : bir biletin fiyatı\ntoplam = ;\n",
+     "cursor": {
+      "line": 3,
+      "column": 10
+     },
+     "tests": [
+      {
+       "setup": "kisi = 4; bilet = 35.5;",
+       "vars": {
+        "toplam": "142"
+       }
+      },
+      {
+       "setup": "kisi = 1; bilet = 80;",
+       "vars": {
+        "toplam": "80"
+       }
+      },
+      {
+       "setup": "kisi = 25; bilet = 12.4;",
+       "vars": {
+        "toplam": "310"
+       },
+       "hidden": true
+      }
+     ],
+     "solution": "% kisi  : kaç kişi var\n% bilet : bir biletin fiyatı\ntoplam = kisi * bilet;\n",
+     "hints": [
+      "Kişi sayısı ile bir biletin fiyatından toplam para nasıl çıkar?",
+      "Çarpma işareti `*`. Sayıları değil, değişkenlerin adlarını yaz."
+     ],
+     "why": "Sayılar yerine adlar yazıldığı için aynı satır her kişi sayısı ve her fiyat için çalışır. Gizli testler de tam bunu dener."
+    },
+    {
+     "id": "deg-noktali-virgul",
+     "type": "mcq",
+     "title": "Ekranda ne görünür?",
+     "difficulty": "Kolay",
+     "subtopic": "Noktalı virgül",
+     "body": "Sağdaki kod çalışınca ekranda hangi değişkenler görünür?",
+     "code": "a = 3;\nb = 4\nc = a + b;\n",
+     "options": [
+      "Hiçbiri",
+      "Yalnızca `b`",
+      "`a` ve `c`",
+      "Üçü de"
+     ],
+     "answer": 1,
+     "hints": [
+      "Satırların sonuna tek tek bak. Hepsi aynı mı bitiyor?",
+      "Noktalı virgül hesabı mı engeller, yoksa yalnızca yazdırmayı mı?"
+     ],
+     "why": "Noktalı virgül sonucun ekrana yazılmasını engeller, hesabı engellemez. Üç satır da çalışır, ama yalnızca `b` satırının sonu boş bırakılmış."
+    },
+    {
+     "id": "deg-clear",
+     "type": "truefalse",
+     "title": "Silinen değişken",
+     "difficulty": "Kolay",
+     "subtopic": "Çalışma alanı",
+     "body": "Bu betik son satırda hata verir, çünkü `y` hesaplanırken kullanılan `x` silinmiş.",
+     "code": "x = 5;\ny = x + 1;\nclear x\ndisp(y)\n",
+     "answer": 1,
+     "hints": [
+      "`y` satırı çalıştığı anda `x` silinmiş miydi?",
+      "`y` içinde \"x + 1\" yazısı mı duruyor, yoksa bir sayı mı?"
+     ],
+     "why": "`y = x + 1` satırı çalıştığı anda hesap yapılır ve `y` içine 6 konur. `y`, `x` ile bağlı kalmaz. Bu yüzden `x` silinse de ekrana 6 yazılır."
+    },
+    {
+     "id": "deg-ad",
+     "type": "mcq",
+     "title": "Hangi ad geçerli?",
+     "difficulty": "Kolay",
+     "subtopic": "Adlandırma",
+     "body": "Bir cismin ilk hızını saklayacaksın. Bu adlardan hangisi MATLAB’da değişken adı olabilir?",
+     "code": "% v = v0 + a*t\n",
+     "options": [
+      "`ilk-hiz`",
+      "`2hiz`",
+      "`ilk_hiz`",
+      "`ilk hiz`"
+     ],
+     "answer": 2,
+     "hints": [
+      "Ad hangi karakterlerle başlayabilir?",
+      "Tire işareti MATLAB için zaten bir anlam taşıyor."
+     ],
+     "why": "Ad bir harfle başlar, devamında harf, rakam ve alt çizgi olabilir. `ilk-hiz` çıkarma işlemi olarak okunur, `2hiz` rakamla başlar, `ilk hiz` içinde boşluk var."
+    },
+    {
+     "id": "deg-buyuk-kucuk",
+     "type": "fix",
+     "title": "Neden bulamıyor?",
+     "difficulty": "Kolay",
+     "subtopic": "Adlandırma",
+     "body": "Betik bir dairenin çapını hesaplayacaktı ama hata veriyor. Çalıştır, hata iletisini oku, sonra düzelt.\n\nSonunda `cap` 10 olmalı.",
+     "code": "Yaricap = 5;\ncap = 2 * yaricap;\n",
+     "cursor": {
+      "line": 1,
+      "column": 1
+     },
+     "tests": [
+      {
+       "vars": {
+        "cap": "10"
+       }
+      }
+     ],
+     "solution": "yaricap = 5;\ncap = 2 * yaricap;\n",
+     "hints": [
+      "İleti hangi adı bulamadığını söylüyor. O ad kodda başka nasıl yazılmış?",
+      "İki satırda aynı ad birebir aynı harflerle geçmeli."
+     ],
+     "why": "MATLAB büyük ve küçük harfi ayırır, yani `Yaricap` ile `yaricap` iki ayrı ad. Baştan sona küçük harf kullanmak bu hatayı önler."
+    },
+    {
+     "id": "deg-guncelle",
+     "type": "output",
+     "title": "Aynı ad, üç değer",
+     "difficulty": "Kolay",
+     "subtopic": "Güncelleme",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "x = 4;\nx = x + 3;\nx = 2 * x;\ndisp(x)\n",
+     "answer": "14",
+     "hints": [
+      "Her satırdan sonra `x` kaç oluyor? Kâğıda alt alta yaz.",
+      "Üçüncü satır çalışırken `x` 4 mü, yoksa başka bir sayı mı?"
+     ],
+     "why": "Önce eşittirin sağı hesaplanır, sonra sonuç eski değerin yerine geçer: 4, sonra 7, sonra 14."
+    },
+    {
+     "id": "deg-takas",
+     "type": "script",
+     "title": "Yer değiştir",
+     "difficulty": "Orta",
+     "subtopic": "Güncelleme",
+     "body": "`a` ve `b` hazır geliyor. Değerlerini yer değiştir: `a` eski `b` olsun, `b` de eski `a`.",
+     "input": "`a` ve `b`",
+     "examples": [
+      {
+       "in": "a = 2; b = 9;",
+       "out": "a = 9\nb = 2"
+      }
+     ],
+     "code": "% a ve b hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "a = 2; b = 9;",
+       "vars": {
+        "a": "9",
+        "b": "2"
+       }
+      },
+      {
+       "setup": "a = -1.5; b = 0;",
+       "vars": {
+        "a": "0",
+        "b": "-1.5"
+       },
+       "hidden": true
+      }
+     ],
+     "solution": "% a ve b hazır geliyor\ngecici = a;\na = b;\nb = gecici;\n",
+     "targets": [
+      {
+       "site": "MATLAB Cody",
+       "name": "Swap the input arguments",
+       "level": "İngilizce",
+       "url": "https://www.mathworks.com/matlabcentral/cody/problems/262-swap-the-input-arguments"
+      }
+     ],
+     "hints": [
+      "`a = b;` yazdığın anda eski `a` nereye gidiyor?",
+      "İki bardağın içindekileri değiştirmek için üçüncü bir bardak gerekir."
+     ],
+     "why": "`a = b` satırı eski `a` değerini siler. Onu kaybetmemek için önce üçüncü bir değişkende saklarsın."
+    },
+    {
+     "id": "deg-tur",
+     "type": "read",
+     "title": "7 hangi türden?",
+     "difficulty": "Kolay",
+     "subtopic": "Türler",
+     "body": "Kod çalıştıktan sonra `tur` içinde ne yazar?",
+     "code": "x = 7;\ntur = class(x);\n",
+     "options": [
+      "`integer`",
+      "`int32`",
+      "`double`",
+      "`number`"
+     ],
+     "answer": 2,
+     "hints": [
+      "`class` bir değerin türünü metin olarak verir.",
+      "MATLAB, sen başka bir şey istemedikçe bütün sayıları aynı türde tutar."
+     ],
+     "why": "MATLAB’da yazdığın her sayı, kesirli olmasa bile `double` olur. Tam sayı türleri de var, ama onları `int32(7)` gibi açıkça istemen gerekir."
+    },
+    {
+     "id": "deg-kimlik",
+     "type": "script",
+     "title": "Üç ayrı tür",
+     "difficulty": "Orta",
+     "subtopic": "Türler",
+     "body": "Bir malzeme için üç değişken oluştur:\n\n- `malzeme`: `bakir` metni\n- `ozdirenc`: 1,68 × 10⁻⁸ sayısı\n- `iletken`: doğru anlamına gelen mantıksal değer",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tolerance": {
+      "rel": 1e-06,
+      "abs": 0
+     },
+     "tests": [
+      {
+       "vars": {
+        "malzeme": "'bakir'",
+        "ozdirenc": "1.68e-8",
+        "iletken": "true"
+       }
+      }
+     ],
+     "solution": "malzeme = 'bakir';\nozdirenc = 1.68e-8;\niletken = true;\n",
+     "hints": [
+      "Üç satır yazacaksın. Metin, sayı ve mantıksal değer farklı biçimde yazılır.",
+      "Metin tek tırnak ister. 10’un kuvveti için `e` kullanılır, örneğin `3e-5`. Mantıksal değer `true` ya da `false` olur, tırnaksız."
+     ],
+     "why": "Metin tek tırnakla `char`, `1.68e-8` `double`, `true` ise `logical` türünde olur. `'true'` yazsaydın dört harfli bir metin elde ederdin."
+    }
+   ]
+  },
+  {
+   "id": "islemler",
+   "questions": [
+    {
+     "id": "isl-oncelik",
+     "type": "output",
+     "title": "Önce hangisi?",
+     "difficulty": "Kolay",
+     "subtopic": "İşlem önceliği",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "disp(2 + 3 * 4 ^ 2)\n",
+     "answer": "50",
+     "hints": [
+      "Üç işlem var. Matematikte önce hangisi yapılır?",
+      "Kuvvetten sonra çarpma, en son toplama."
+     ],
+     "why": "Önce `4 ^ 2` 16 olur, sonra `3 * 16` 48, en son 2 eklenir ve 50 çıkar. Emin olmadığın yerde parantez yazmak hiçbir şey kaybettirmez."
+    },
+    {
+     "id": "isl-ortalama",
+     "type": "fix",
+     "title": "Yanlış ortalama",
+     "difficulty": "Kolay",
+     "subtopic": "İşlem önceliği",
+     "body": "`ort` iki sayının ortalaması olmalı ama yanlış çıkıyor. Örneğin 4 ile 10 için 7 yerine 9 veriyor. Düzelt.",
+     "input": "`a` ve `b`",
+     "examples": [
+      {
+       "in": "a = 4; b = 10;",
+       "out": "ort = 7"
+      }
+     ],
+     "code": "% a ve b hazır geliyor\nort = a + b / 2;\n",
+     "cursor": {
+      "line": 2,
+      "column": 7
+     },
+     "tests": [
+      {
+       "setup": "a = 4; b = 10;",
+       "vars": {
+        "ort": "7"
+       }
+      },
+      {
+       "setup": "a = 3; b = 3;",
+       "vars": {
+        "ort": "3"
+       }
+      },
+      {
+       "setup": "a = -5; b = 2;",
+       "vars": {
+        "ort": "-1.5"
+       },
+       "hidden": true
+      }
+     ],
+     "solution": "% a ve b hazır geliyor\nort = (a + b) / 2;\n",
+     "hints": [
+      "MATLAB bu satırda önce toplamayı mı yapıyor, bölmeyi mi?",
+      "Toplamanın önce yapılmasını istiyorsan bunu parantezle söylersin."
+     ],
+     "why": "Bölme toplamadan önce yapılır, bu yüzden eski satırda yalnızca `b` ikiye bölünüyordu. `(a + b) / 2` önce toplar."
+    },
+    {
+     "id": "isl-direnc",
+     "type": "script",
+     "title": "Paralel iki direnç",
+     "difficulty": "Orta",
+     "subtopic": "İşlem önceliği",
+     "body": "Paralel bağlı iki direncin eş değerini `R` değişkenine hesapla. `R1` ve `R2` ohm olarak hazır geliyor.\n\nFormül: R1 ile R2’nin çarpımı bölü R1 ile R2’nin toplamı.",
+     "input": "`R1` ve `R2`, ohm",
+     "examples": [
+      {
+       "in": "R1 = 60; R2 = 30;",
+       "out": "R = 20"
+      },
+      {
+       "in": "R1 = 100; R2 = 100;",
+       "out": "R = 50"
+      }
+     ],
+     "code": "% R1 ve R2 hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "R1 = 60; R2 = 30;",
+       "vars": {
+        "R": "20"
+       }
+      },
+      {
+       "setup": "R1 = 100; R2 = 100;",
+       "vars": {
+        "R": "50"
+       }
+      },
+      {
+       "setup": "R1 = 47; R2 = 3.3;",
+       "vars": {
+        "R": "3.0834990059642147"
+       },
+       "hidden": true
+      }
+     ],
+     "solution": "% R1 ve R2 hazır geliyor\nR = (R1 * R2) / (R1 + R2);\n",
+     "hints": [
+      "Kesrin altı ve üstü ayrı ayrı hesaplanmalı. Bunu nasıl belli edersin?",
+      "`a * b / a + b` ile `(a * b) / (a + b)` aynı şey mi?"
+     ],
+     "why": "Kesir çizgisi kâğıtta parantez görevi görür, tek satırda yazınca parantezi sen koyarsın. Kontrolü kolay: sonuç her zaman iki dirençten de küçük çıkar."
+    },
+    {
+     "id": "isl-hipotenus",
+     "type": "script",
+     "title": "Hipotenüs",
+     "difficulty": "Kolay",
+     "subtopic": "Hazır fonksiyonlar",
+     "body": "Dik kenarları `a` ve `b` olan üçgenin hipotenüsünü `c` değişkenine hesapla.",
+     "input": "`a` ve `b`",
+     "examples": [
+      {
+       "in": "a = 3; b = 4;",
+       "out": "c = 5"
+      },
+      {
+       "in": "a = 1; b = 1;",
+       "out": "c = 1.4142"
+      }
+     ],
+     "code": "% a ve b hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "a = 3; b = 4;",
+       "vars": {
+        "c": "5"
+       }
+      },
+      {
+       "setup": "a = 1; b = 1;",
+       "vars": {
+        "c": "1.4142135623731"
+       }
+      },
+      {
+       "setup": "a = 0.6; b = 2.5;",
+       "vars": {
+        "c": "2.57099202643649"
+       },
+       "hidden": true
+      }
+     ],
+     "solution": "% a ve b hazır geliyor\nc = sqrt(a^2 + b^2);\n",
+     "targets": [
+      {
+       "site": "MATLAB Cody",
+       "name": "Length of the hypotenuse",
+       "level": "İngilizce",
+       "url": "https://www.mathworks.com/matlabcentral/cody/problems/2015-length-of-the-hypotenuse"
+      }
+     ],
+     "hints": [
+      "Pisagor: c’nin karesi neye eşit?",
+      "Kare için `^`, karekök için `sqrt` var."
+     ],
+     "why": "`sqrt` parantezin içini hesaplayıp karekökünü verir. Aynı işi yapan hazır bir fonksiyon da var: `hypot(a, b)`."
+    },
+    {
+     "id": "isl-uzaklik",
+     "type": "mcq",
+     "title": "İki nokta arası",
+     "difficulty": "Kolay",
+     "subtopic": "Hazır fonksiyonlar",
+     "body": "Sayı doğrusunda `x` ile `y` arasındaki uzaklığı, hangisi büyük olursa olsun doğru veren satır hangisi?",
+     "code": "x = -3;\ny = 5;\n",
+     "options": [
+      "`x - y`",
+      "`abs(x) - abs(y)`",
+      "`abs(x - y)`",
+      "`abs(x + y)`"
+     ],
+     "answer": 2,
+     "hints": [
+      "Uzaklık hiç negatif olabilir mi?",
+      "Seçenekleri `x = -3`, `y = 5` ile dene. Doğru cevap 8."
+     ],
+     "why": "Fark, hangi sayının büyük olduğuna göre artı ya da eksi çıkar. `abs` işareti atar. `abs(x) - abs(y)` ise burada -2 verir, çünkü işaretleri fazla erken atar."
+    },
+    {
+     "id": "isl-yuvarla",
+     "type": "output",
+     "title": "Üç farklı yuvarlama",
+     "difficulty": "Orta",
+     "subtopic": "Yuvarlama",
+     "body": "Bu kod ekrana ne yazar? Her sonucu ayrı satıra yaz.",
+     "code": "x = -2.7;\ndisp(round(x))\ndisp(floor(x))\ndisp(fix(x))\n",
+     "answer": "-3\n-3\n-2",
+     "hints": [
+      "Sayı doğrusunu çiz: -2.7 hangi iki tam sayının arasında?",
+      "`floor` hep sola gider, `fix` hep sıfıra doğru."
+     ],
+     "why": "`round` en yakına gider: -3. `floor` sola gider: yine -3. `fix` kesirli kısmı atar, yani sıfıra yaklaşır: -2."
+    },
+    {
+     "id": "isl-saniye",
+     "type": "script",
+     "title": "Dakika ve saniye",
+     "difficulty": "Orta",
+     "subtopic": "Kalan",
+     "body": "`sure` toplam saniye olarak hazır geliyor. Bunu dakikaya ve kalan saniyeye ayır: `dakika` ve `saniye`.",
+     "input": "`sure`, sıfır ya da pozitif bir tam sayı",
+     "examples": [
+      {
+       "in": "sure = 200;",
+       "out": "dakika = 3\nsaniye = 20"
+      },
+      {
+       "in": "sure = 59;",
+       "out": "dakika = 0\nsaniye = 59"
+      }
+     ],
+     "code": "% sure hazır geliyor, saniye cinsinden\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "sure = 200;",
+       "vars": {
+        "dakika": "3",
+        "saniye": "20"
+       }
+      },
+      {
+       "setup": "sure = 59;",
+       "vars": {
+        "dakika": "0",
+        "saniye": "59"
+       }
+      },
+      {
+       "setup": "sure = 3600;",
+       "vars": {
+        "dakika": "60",
+        "saniye": "0"
+       },
+       "hidden": true
+      },
+      {
+       "setup": "sure = 119;",
+       "vars": {
+        "dakika": "1",
+        "saniye": "59"
+       },
+       "hidden": true
+      }
+     ],
+     "solution": "% sure hazır geliyor, saniye cinsinden\ndakika = floor(sure / 60);\nsaniye = mod(sure, 60);\n",
+     "hints": [
+      "200 saniyede kaç tam dakika var, geriye ne kalıyor? Bunu elle nasıl buldun?",
+      "Tam dakika için bölüp aşağı yuvarla, kalan için `mod` kullan."
+     ],
+     "why": "`floor(sure / 60)` tam dakikaları sayar, `mod(sure, 60)` 60’a bölünce kalanı verir. Bu ikili saat, gün, sayfa numarası gibi her yerde işe yarar."
+    },
+    {
+     "id": "isl-derece",
+     "type": "fix",
+     "title": "30 derecenin sinüsü",
+     "difficulty": "Kolay",
+     "subtopic": "Trigonometri",
+     "body": "`aci` derece olarak geliyor ve `y` onun sinüsü olmalı. 30 derece için 0.5 beklerken -0.988 çıkıyor. Düzelt.",
+     "input": "`aci`, derece",
+     "examples": [
+      {
+       "in": "aci = 30;",
+       "out": "y = 0.5"
+      },
+      {
+       "in": "aci = 90;",
+       "out": "y = 1"
+      }
+     ],
+     "code": "% aci hazır geliyor, derece cinsinden\ny = sin(aci);\n",
+     "cursor": {
+      "line": 2,
+      "column": 5
+     },
+     "tests": [
+      {
+       "setup": "aci = 30;",
+       "vars": {
+        "y": "0.5"
+       }
+      },
+      {
+       "setup": "aci = 90;",
+       "vars": {
+        "y": "1"
+       }
+      },
+      {
+       "setup": "aci = 200;",
+       "vars": {
+        "y": "-0.342020143325669"
+       },
+       "hidden": true
+      },
+      {
+       "setup": "aci = 180;",
+       "vars": {
+        "y": "0"
+       },
+       "hidden": true
+      }
+     ],
+     "solution": "% aci hazır geliyor, derece cinsinden\ny = sind(aci);\n",
+     "hints": [
+      "`sin` açıyı hangi birimde bekliyor?",
+      "Ya açıyı radyana çevir (180 derece = `pi`) ya da derece bekleyen fonksiyonu bul."
+     ],
+     "why": "`sin`, `cos` ve `tan` radyan ister. Derece için `sind`, `cosd` ve `tand` var. `sin(aci * pi / 180)` da aynı sonucu verir."
+    },
+    {
+     "id": "isl-sifir",
+     "type": "truefalse",
+     "title": "Sıfıra bölmek",
+     "difficulty": "Kolay",
+     "subtopic": "Özel değerler",
+     "body": "Bu betik ilk satırda hata verir ve durur, çünkü bir sayı sıfıra bölünemez.",
+     "code": "x = 1 / 0;\ny = 5;\ndisp(x)\ndisp(y)\n",
+     "answer": 1,
+     "hints": [
+      "MATLAB’ın \"sonsuz\" için bir değeri var mı?",
+      "Hata çıkmazsa ekranda iki satır görünmeli."
+     ],
+     "why": "MATLAB sıfıra bölünce durmaz, sonuç `Inf` (sonsuz) olur ve betik devam eder. `0 / 0` ise `NaN` verir. Sonuçlarında bunları görürsen sıfıra bölünen bir yer ara."
+    },
+    {
+     "id": "isl-rc",
+     "type": "script",
+     "title": "Dolan kondansatör",
+     "difficulty": "Orta",
+     "subtopic": "Hazır fonksiyonlar",
+     "body": "Bir direnç üzerinden dolan kondansatörün `t` anındaki gerilimini `V` değişkenine hesapla.\n\nV = V0 · (1 − e^(−t / (R·C)))\n\n`V0`, `R`, `C` ve `t` hazır geliyor.",
+     "input": "`V0` volt, `R` ohm, `C` farad, `t` saniye",
+     "examples": [
+      {
+       "in": "V0 = 5; R = 1000; C = 1e-6; t = 1e-3;",
+       "out": "V = 3.1606"
+      },
+      {
+       "in": "V0 = 5; R = 1000; C = 1e-6; t = 0;",
+       "out": "V = 0"
+      }
+     ],
+     "code": "% V0 (volt), R (ohm), C (farad) ve t (saniye) hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "V0 = 5; R = 1000; C = 1e-6; t = 1e-3;",
+       "vars": {
+        "V": "3.16060279414279"
+       }
+      },
+      {
+       "setup": "V0 = 5; R = 1000; C = 1e-6; t = 0;",
+       "vars": {
+        "V": "0"
+       }
+      },
+      {
+       "setup": "V0 = 12; R = 4700; C = 10e-6; t = 0.1;",
+       "vars": {
+        "V": "10.570611007029202"
+       },
+       "hidden": true
+      }
+     ],
+     "solution": "% V0 (volt), R (ohm), C (farad) ve t (saniye) hazır geliyor\nV = V0 * (1 - exp(-t / (R * C)));\n",
+     "hints": [
+      "e’nin kuvveti için `e^...` yazılmaz. Bunun hazır fonksiyonu hangisi?",
+      "`t / R * C` ile `t / (R * C)` farklı sonuç verir. Hangisi formüldeki?"
+     ],
+     "why": "`exp(x)`, e üzeri x demektir. `R * C` parantez içinde olmazsa MATLAB önce `t / R` yapar, sonra C ile çarpar. t, R·C kadar olduğunda gerilim V0’ın yaklaşık yüzde 63’üne ulaşır."
+    }
+   ]
+  },
+  {
+   "id": "betik",
+   "questions": [
+    {
+     "id": "bet-sira",
+     "type": "output",
+     "title": "Sıra önemli",
+     "difficulty": "Kolay",
+     "subtopic": "Betik",
+     "body": "Bu betik ekrana ne yazar?",
+     "code": "a = 1;\nb = a + 1;\na = 10;\ndisp(b)\n",
+     "answer": "2",
+     "hints": [
+      "`b` satırı çalıştığı anda `a` kaçtı?",
+      "Sonradan değişen `a`, önceden hesaplanmış `b`’yi günceller mi?"
+     ],
+     "why": "Betik yukarıdan aşağıya bir kez çalışır. `b` hesaplandığında `a` 1’di, `b` 2 oldu ve öyle kaldı. Elektronik tablodaki gibi kendiliğinden yeniden hesap yapılmaz."
+    },
+    {
+     "id": "bet-yorum",
+     "type": "read",
+     "title": "Yorumun içindeki kod",
+     "difficulty": "Kolay",
+     "subtopic": "Yorum",
+     "body": "Betik bitince `y` kaç olur?",
+     "code": "x = 2;\n% x = 5;\ny = x * 3;   % sonuç 15 olmalı\n",
+     "options": [
+      "2",
+      "5",
+      "6",
+      "15"
+     ],
+     "answer": 2,
+     "hints": [
+      "`%` işaretinden sonrasını MATLAB okur mu?",
+      "Çalışan satırları tek başına yaz, sonra hesapla."
+     ],
+     "why": "`%` işaretinden satırın sonuna kadar her şey yorumdur ve çalışmaz. İkinci satır yok sayılır, `x` 2 kalır. Üçüncü satırdaki yorum da yanlış: yorumlar kodla birlikte güncellenmezse insanı yanıltır."
+    },
+    {
+     "id": "bet-disp",
+     "type": "script",
+     "title": "Ekrana yaz",
+     "difficulty": "Kolay",
+     "subtopic": "disp",
+     "body": "Ekrana tam olarak `Merhaba MATLAB` yaz.\n\nBu soruda değişkenlere değil, ekrandaki yazıya bakılır.",
+     "examples": [
+      {
+       "in": "",
+       "out": "Merhaba MATLAB"
+      }
+     ],
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "out": "Merhaba MATLAB"
+      }
+     ],
+     "solution": "disp('Merhaba MATLAB')\n",
+     "hints": [
+      "Bir değeri ekrana yazan fonksiyon `disp`. Parantezin içine ne gelmeli?",
+      "Metin tek tırnak içinde yazılır. Büyük harflere dikkat et."
+     ],
+     "why": "`disp` değerin yalnızca kendisini yazar, `ans =` gibi bir ad eklemez. Metin tırnak içinde olduğu için hesaplanmaz, olduğu gibi çıkar."
+    },
+    {
+     "id": "bet-num2str",
+     "type": "fix",
+     "title": "Kaybolan sayı",
+     "difficulty": "Orta",
+     "subtopic": "disp",
+     "body": "Ekranda `Sicaklik: 24` yazmalıydı ama sayı görünmüyor. `sicaklik` hazır geliyor. Düzelt.",
+     "input": "`sicaklik`",
+     "examples": [
+      {
+       "in": "sicaklik = 24;",
+       "out": "Sicaklik: 24"
+      },
+      {
+       "in": "sicaklik = 36.6;",
+       "out": "Sicaklik: 36.6"
+      }
+     ],
+     "code": "% sicaklik hazır geliyor\ndisp(['Sicaklik: ' sicaklik])\n",
+     "cursor": {
+      "line": 2,
+      "column": 20
+     },
+     "tests": [
+      {
+       "setup": "sicaklik = 24;",
+       "out": "Sicaklik: 24"
+      },
+      {
+       "setup": "sicaklik = 36.6;",
+       "out": "Sicaklik: 36.6"
+      },
+      {
+       "setup": "sicaklik = -5;",
+       "out": "Sicaklik: -5",
+       "hidden": true
+      }
+     ],
+     "solution": "% sicaklik hazır geliyor\ndisp(['Sicaklik: ' num2str(sicaklik)])\n",
+     "hints": [
+      "Köşeli parantez metinleri yan yana ekler. `sicaklik` bir metin mi?",
+      "Sayıyı önce metne çevirmen gerekiyor. Bunu `num2str` yapar."
+     ],
+     "why": "Metinle sayı yan yana konursa MATLAB sayıyı bir karakter kodu sanır. 24 numaralı karakter görünmez olduğu için sayı kaybolmuş gibi olur. `num2str` 24 sayısını `'24'` metnine çevirir."
+    },
+    {
+     "id": "bet-fprintf-tahmin",
+     "type": "output",
+     "title": "Biçim kodları",
+     "difficulty": "Orta",
+     "subtopic": "fprintf",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "n = 3;\nfiyat = 4.2;\nfprintf('%d elma, %.2f lira\\n', n, n * fiyat)\n",
+     "answer": "3 elma, 12.60 lira",
+     "hints": [
+      "Virgülden sonraki değerler sırayla hangi `%` işaretinin yerine geçer?",
+      "`%.2f` noktadan sonra her zaman iki basamak yazar, sonu sıfır olsa bile."
+     ],
+     "why": "İlk `%` yerine 3, ikincisinin yerine 12.6 gelir. `%.2f` iki basamak istediği için 12.60 yazılır. `\\n` ekranda görünmez, alt satıra geçirir."
+    },
+    {
+     "id": "bet-rapor",
+     "type": "script",
+     "title": "Güç raporu",
+     "difficulty": "Orta",
+     "subtopic": "fprintf",
+     "body": "`V` (volt) ve `I` (amper) hazır geliyor. Gücü hesaplayıp tek satır yazdır. Güç, noktadan sonra iki basamakla görünsün:\n\n`Guc: 12.50 W`",
+     "input": "`V` volt, `I` amper",
+     "examples": [
+      {
+       "in": "V = 5; I = 2.5;",
+       "out": "Guc: 12.50 W"
+      },
+      {
+       "in": "V = 12; I = 0.3;",
+       "out": "Guc: 3.60 W"
+      }
+     ],
+     "code": "% V ve I hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "V = 5; I = 2.5;",
+       "out": "Guc: 12.50 W"
+      },
+      {
+       "setup": "V = 12; I = 0.3;",
+       "out": "Guc: 3.60 W"
+      },
+      {
+       "setup": "V = 230; I = 8;",
+       "out": "Guc: 1840.00 W",
+       "hidden": true
+      }
+     ],
+     "solution": "% V ve I hazır geliyor\nP = V * I;\nfprintf('Guc: %.2f W\\n', P)\n",
+     "hints": [
+      "Önce gücü bir değişkene hesapla. Hangi iki değer çarpılıyor?",
+      "İki basamak için `%.2f`. Satır sonunu `\\n` ile bitir."
+     ],
+     "why": "`fprintf` içindeki metin olduğu gibi çıkar, `%.2f` yerine değer girer. `num2str` ile yazsaydın 12.50 yerine 12.5 görürdün, çünkü basamak sayısını o belirler."
+    },
+    {
+     "id": "bet-format",
+     "type": "truefalse",
+     "title": "format long ne yapar?",
+     "difficulty": "Kolay",
+     "subtopic": "format",
+     "body": "`format long` satırından sonra `x` değişkeni bellekte daha çok basamakla saklanır, yani daha doğru olur.",
+     "code": "x = 1 / 3\nformat long\nx\n",
+     "answer": 1,
+     "hints": [
+      "`x` ne zaman hesaplandı: `format long` satırından önce mi, sonra mı?",
+      "`format` değeri mi değiştirir, görüntüyü mü?"
+     ],
+     "why": "Değer baştan beri yaklaşık 16 basamakla duruyor. `format` yalnızca ekranda kaç basamak yazılacağını seçer. Hesabın doğruluğu değişmez."
+    },
+    {
+     "id": "bet-tirnak",
+     "type": "fix",
+     "title": "Çalışmayan betik",
+     "difficulty": "Orta",
+     "subtopic": "Hata okuma",
+     "body": "Bu betik hiç çalışmıyor. Çalıştır, iletiyi oku ve düzelt.\n\nSonunda ekranda yalnızca `Hiz: 80.0 km/sa` satırı görünmeli.",
+     "examples": [
+      {
+       "in": "",
+       "out": "Hiz: 80.0 km/sa"
+      }
+     ],
+     "code": "yol = 120;\nsure = 1.5;\nhiz = yol / sure\nfprintf('Hiz: %.1f km/sa\\n, hiz)\n",
+     "cursor": {
+      "line": 4,
+      "column": 1
+     },
+     "tests": [
+      {
+       "out": "Hiz: 80.0 km/sa"
+      }
+     ],
+     "solution": "yol = 120;\nsure = 1.5;\nhiz = yol / sure;\nfprintf('Hiz: %.1f km/sa\\n', hiz)\n",
+     "hints": [
+      "Kırmızı çizgi hangi satırda? O satırda açılan her şey kapanmış mı?",
+      "İlk hatayı düzeltince ekranda fazladan bir satır çıkıyor. Onu hangi satır yazdırıyor?"
+     ],
+     "why": "Metin `\\n` işaretinden sonra kapanmamıştı. MATLAB bir betiği çalıştırmadan önce tamamını okur, bu yüzden son satırdaki yazım hatası ilk satırları da durdurur. İkinci sorun, `hiz` satırının sonundaki eksik noktalı virgüldü."
+    },
+    {
+     "id": "bet-ileti",
+     "type": "mcq",
+     "title": "İleti ne diyor?",
+     "difficulty": "Kolay",
+     "subtopic": "Hata okuma",
+     "body": "Betik çalışınca MATLAB `Unrecognized function or variable 'alam'.` iletisini veriyor, Octave ise `'alam' undefined`. İkisi de üçüncü satırı gösteriyor.\n\nDüzeltmek için ne yapmalısın?",
+     "code": "r = 2;\nalan = pi * r^2;\nhacim = alam * 10;\n",
+     "options": [
+      "`pi` değerini 3.14 olarak tanımlamalıyım",
+      "Üçüncü satırda `alam` yerine `alan` yazmalıyım",
+      "Üçüncü satırın sonundaki noktalı virgülü silmeliyim",
+      "`r` değişkenini en alta taşımalıyım"
+     ],
+     "answer": 1,
+     "hints": [
+      "İletinin içindeki ad tırnakta yazıyor. O adı kodda bul.",
+      "İkinci satırda hangi ada değer verilmiş?"
+     ],
+     "why": "\"Unrecognized\" ve \"undefined\", o adla bir şey bulunamadı demektir. Çoğu zaman sebep bir harf hatasıdır. Satır numarası ile tırnak içindeki ada bakmak sorunu bulmaya yeter."
+    },
+    {
+     "id": "bet-fis",
+     "type": "timed",
+     "title": "Ölçüm fişi",
+     "difficulty": "Orta",
+     "subtopic": "fprintf",
+     "body": "Bir dirence gerilim uygulanıyor. `V` (volt) ve `R` (ohm) hazır geliyor. Akımı ve gücü hesapla, sonra üç satırlık fişi yazdır. Örnekteki basamak sayılarına uy.\n\nAkım I = V / R, güç P = V · I.",
+     "input": "`V` volt, `R` ohm",
+     "examples": [
+      {
+       "in": "V = 12; R = 500;",
+       "out": "Gerilim: 12.0 V\nAkim: 0.024 A\nGuc: 0.288 W"
+      }
+     ],
+     "code": "% V ve R hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "minutes": 8,
+     "tests": [
+      {
+       "setup": "V = 12; R = 500;",
+       "out": "Gerilim: 12.0 V\nAkim: 0.024 A\nGuc: 0.288 W"
+      },
+      {
+       "setup": "V = 3.3; R = 47;",
+       "out": "Gerilim: 3.3 V\nAkim: 0.070 A\nGuc: 0.232 W",
+       "hidden": true
+      }
+     ],
+     "solution": "% V ve R hazır geliyor\nI = V / R;\nP = V * I;\nfprintf('Gerilim: %.1f V\\n', V)\nfprintf('Akim: %.3f A\\n', I)\nfprintf('Guc: %.3f W\\n', P)\n",
+     "hints": [
+      "Örnekte her satırda noktadan sonra kaç basamak var?",
+      "Her satır için ayrı bir `fprintf` yaz ve hepsini `\\n` ile bitir."
+     ],
+     "why": "Hesap ile yazdırmayı ayırmak betiği okunur yapar: önce `I` ve `P`, sonra üç `fprintf`. Basamak sayısını yalnızca yazdırırken seçtin, değişkenlerin içindeki değerler yuvarlanmadı."
+    }
+   ]
+  },
+  {
+   "id": "vektorler",
+   "questions": [
+    {
+     "id": "vek-olustur",
+     "type": "script",
+     "title": "Dört ölçüm",
+     "difficulty": "Kolay",
+     "subtopic": "Satır ve sütun",
+     "body": "Dört ölçümü `olcum` adında bir satır vektörüne koy: 2.1, 2.4, 1.9, 2.2.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "vars": {
+        "olcum": "[2.1 2.4 1.9 2.2]"
+       }
+      }
+     ],
+     "solution": "olcum = [2.1 2.4 1.9 2.2];\n",
+     "targets": [
+      {
+       "site": "MATLAB Cody",
+       "name": "Make the vector [1 2 3 4 5 6 7 8 9 10]",
+       "level": "İngilizce",
+       "url": "https://www.mathworks.com/matlabcentral/cody/problems/2-make-the-vector-1-2-3-4-5-6-7-8-9-10"
+      }
+     ],
+     "hints": [
+      "Birden çok değeri bir arada tutmak için hangi parantez kullanılır?",
+      "Köşeli parantez içinde elemanları boşlukla ayır."
+     ],
+     "why": "Köşeli parantez içinde boşluk ya da virgül yeni sütun demektir, bu yüzden sonuç 1x4 boyutunda bir satır vektörüdür."
+    },
+    {
+     "id": "vek-sutun",
+     "type": "fix",
+     "title": "Satır değil sütun",
+     "difficulty": "Kolay",
+     "subtopic": "Satır ve sütun",
+     "body": "`v` bir sütun vektörü olmalıydı, yani 4, 7 ve 9 alt alta. Şu an yan yana duruyorlar. Düzelt.",
+     "code": "v = [4 7 9];\n",
+     "cursor": {
+      "line": 1,
+      "column": 6
+     },
+     "tests": [
+      {
+       "vars": {
+        "v": "[4; 7; 9]"
+       }
+      }
+     ],
+     "solution": "v = [4; 7; 9];\n",
+     "hints": [
+      "Değişkenler sekmesinde boyut 1x3 yazıyor. Sütun vektöründe ne yazmalı?",
+      "Köşeli parantez içinde alt satıra geçmek için noktalı virgül kullanılır. Bir de dizinin yönünü değiştiren tek tırnak var."
+     ],
+     "why": "Köşeli parantez içindeki `;` yeni satır demektir. `[4 7 9]'` de aynı sonucu verir: sondaki `'` işareti satırları sütuna çevirir."
+    },
+    {
+     "id": "vek-adim",
+     "type": "output",
+     "title": "Üçer üçer",
+     "difficulty": "Kolay",
+     "subtopic": "İki nokta",
+     "body": "Bu kod ekrana hangi sayıları yazar? Sayıların arasına boşluk koyman yeterli.",
+     "code": "v = 1:3:11;\ndisp(v)\n",
+     "answer": "1 4 7 10",
+     "hints": [
+      "Ortadaki sayı ne anlama geliyor?",
+      "1’den başla, 3 ekle. Son sayı 11’i geçebilir mi?"
+     ],
+     "why": "`ilk:adım:son` yazımında 1’den başlanır ve 3 eklenerek gidilir: 1, 4, 7, 10. Sıradaki 13 olurdu ve sınırı aşardı, bu yüzden 11 listede yok."
+    },
+    {
+     "id": "vek-cift",
+     "type": "script",
+     "title": "Çift sayılar",
+     "difficulty": "Kolay",
+     "subtopic": "İki nokta",
+     "body": "`n` hazır geliyor. 2’den başlayıp `n`’yi geçmeyen bütün çift sayıları `cift` satır vektörüne koy.",
+     "input": "`n`, 2 ya da daha büyük bir tam sayı",
+     "examples": [
+      {
+       "in": "n = 10;",
+       "out": "cift = [2 4 6 8 10]"
+      },
+      {
+       "in": "n = 7;",
+       "out": "cift = [2 4 6]"
+      }
+     ],
+     "code": "% n hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "n = 10;",
+       "vars": {
+        "cift": "[2 4 6 8 10]"
+       }
+      },
+      {
+       "setup": "n = 7;",
+       "vars": {
+        "cift": "[2 4 6]"
+       }
+      },
+      {
+       "setup": "n = 2;",
+       "vars": {
+        "cift": "2"
+       },
+       "hidden": true
+      },
+      {
+       "setup": "n = 15;",
+       "vars": {
+        "cift": "[2 4 6 8 10 12 14]"
+       },
+       "hidden": true
+      }
+     ],
+     "solution": "% n hazır geliyor\ncift = 2:2:n;\n",
+     "hints": [
+      "Baştan sona sayıların arası hep aynı. Bu fark kaç?",
+      "`ilk:adım:son` yazımını kullan. `n` tek olduğunda ne olduğuna da bak."
+     ],
+     "why": "`2:2:n` 2’den başlar, ikişer artar ve `n`’yi geçmeden durur. `n` 7 ise son eleman 6 olur, bunun için ayrıca bir şey yazman gerekmez."
+    },
+    {
+     "id": "vek-kac-eleman",
+     "type": "read",
+     "title": "Kaç eleman var?",
+     "difficulty": "Orta",
+     "subtopic": "İki nokta",
+     "body": "`t` vektöründe kaç eleman var?",
+     "code": "t = 0:0.1:1;\nkac = numel(t);\n",
+     "options": [
+      "9",
+      "10",
+      "11",
+      "100"
+     ],
+     "answer": 2,
+     "hints": [
+      "0’dan 1’e kaç tane 0.1’lik adım var?",
+      "10 adım atan biri, başladığı yerle birlikte kaç noktaya basmış olur?"
+     ],
+     "why": "0’dan 1’e 10 adım vardır, ama başlangıç noktası da listede olduğu için 11 eleman çıkar. Bu \"bir fazla\" sinyallerde sık unutulur. Nokta sayısını sen belirleyeceksen `linspace` daha güvenlidir."
+    },
+    {
+     "id": "vek-linspace",
+     "type": "fill",
+     "title": "Eşit aralıklı zaman",
+     "difficulty": "Orta",
+     "subtopic": "linspace",
+     "body": "`T` ve `N` hazır geliyor. 0 ile `T` arasında, iki uç da dahil, eşit aralıklı `N` tane nokta üret. Satırı tamamla.",
+     "input": "`T` saniye, `N` en az 2",
+     "examples": [
+      {
+       "in": "T = 1; N = 5;",
+       "out": "t = [0 0.25 0.5 0.75 1]"
+      }
+     ],
+     "code": "% T: son an, N: nokta sayısı\nt = linspace(0, , );\n",
+     "cursor": {
+      "line": 2,
+      "column": 17
+     },
+     "tests": [
+      {
+       "setup": "T = 1; N = 5;",
+       "vars": {
+        "t": "[0 0.25 0.5 0.75 1]"
+       }
+      },
+      {
+       "setup": "T = 3; N = 2;",
+       "vars": {
+        "t": "[0 3]"
+       }
+      },
+      {
+       "setup": "T = 0.02; N = 9;",
+       "vars": {
+        "t": "[0 0.0025 0.005 0.0075 0.01 0.0125 0.015 0.0175 0.02]"
+       },
+       "hidden": true
+      }
+     ],
+     "solution": "% T: son an, N: nokta sayısı\nt = linspace(0, T, N);\n",
+     "hints": [
+      "`linspace` üç değer ister. Sırası ne?",
+      "Üçüncü değer adım mı, nokta sayısı mı?"
+     ],
+     "why": "`linspace(ilk, son, kaç nokta)` uçları kesin olarak içerir. Aradaki adım `T / (N - 1)` olur, çünkü N noktanın arasında N - 1 boşluk vardır."
+    },
+    {
+     "id": "vek-ozet",
+     "type": "script",
+     "title": "Bir haftanın özeti",
+     "difficulty": "Kolay",
+     "subtopic": "Özet fonksiyonlar",
+     "body": "`sicaklik` vektöründe günlük sıcaklıklar hazır geliyor. İki değişken hesapla:\n\n- `ort`: ortalama\n- `fark`: en yüksek ile en düşük arasındaki fark",
+     "input": "`sicaklik`, satır vektörü",
+     "examples": [
+      {
+       "in": "sicaklik = [12 15 11 18 20 17 12];",
+       "out": "ort = 15\nfark = 9"
+      }
+     ],
+     "code": "% sicaklik hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "sicaklik = [12 15 11 18 20 17 12];",
+       "vars": {
+        "ort": "15",
+        "fark": "9"
+       }
+      },
+      {
+       "setup": "sicaklik = [-3 0 -7.5 2];",
+       "vars": {
+        "ort": "-2.125",
+        "fark": "9.5"
+       },
+       "hidden": true
+      },
+      {
+       "setup": "sicaklik = 21;",
+       "vars": {
+        "ort": "21",
+        "fark": "0"
+       },
+       "hidden": true
+      }
+     ],
+     "solution": "% sicaklik hazır geliyor\nort = mean(sicaklik);\nfark = max(sicaklik) - min(sicaklik);\n",
+     "hints": [
+      "Bu üç işin her biri için hazır bir fonksiyon var. Adlarını hatırlıyor musun?",
+      "`mean`, `max` ve `min` bir vektör alıp tek sayı verir."
+     ],
+     "why": "Bu fonksiyonlar vektörün bütün elemanlarına bakar, uzunluğu bilmene gerek yoktur. Bu yüzden aynı betik bir hafta için de bir yıl için de çalışır."
+    },
+    {
+     "id": "vek-toplam",
+     "type": "script",
+     "title": "1’den n’ye toplam",
+     "difficulty": "Kolay",
+     "subtopic": "Özet fonksiyonlar",
+     "body": "`n` hazır geliyor. 1’den `n`’ye kadar olan tam sayıların toplamını `toplam` değişkenine hesapla.",
+     "input": "`n`, pozitif bir tam sayı",
+     "examples": [
+      {
+       "in": "n = 10;",
+       "out": "toplam = 55"
+      },
+      {
+       "in": "n = 1;",
+       "out": "toplam = 1"
+      }
+     ],
+     "code": "% n hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "n = 10;",
+       "vars": {
+        "toplam": "55"
+       }
+      },
+      {
+       "setup": "n = 1;",
+       "vars": {
+        "toplam": "1"
+       }
+      },
+      {
+       "setup": "n = 1234;",
+       "vars": {
+        "toplam": "761995"
+       },
+       "hidden": true
+      }
+     ],
+     "solution": "% n hazır geliyor\ntoplam = sum(1:n);\n",
+     "targets": [
+      {
+       "site": "MATLAB Cody",
+       "name": "Find the sum of all the numbers of the input vector",
+       "level": "İngilizce",
+       "url": "https://www.mathworks.com/matlabcentral/cody/problems/3-find-the-sum-of-all-the-numbers-of-the-input-vector"
+      }
+     ],
+     "hints": [
+      "Önce 1’den `n`’ye kadar sayıları bir vektör olarak nasıl yazarsın?",
+      "Bir vektörün elemanlarını toplayan fonksiyon `sum`."
+     ],
+     "why": "`sum(1:n)` önce vektörü oluşturur, sonra toplar. Sonucu `n * (n + 1) / 2` formülüyle de kontrol edebilirsin."
+    },
+    {
+     "id": "vek-fahrenheit",
+     "type": "script",
+     "title": "Santigrattan Fahrenhayta",
+     "difficulty": "Orta",
+     "subtopic": "Vektörle işlem",
+     "body": "`C` vektöründe santigrat sıcaklıklar hazır geliyor. Hepsini tek satırda Fahrenhayta çevirip `F` vektörüne koy.\n\nF = C · 9/5 + 32",
+     "input": "`C`, satır vektörü",
+     "examples": [
+      {
+       "in": "C = [0 20 100];",
+       "out": "F = [32 68 212]"
+      }
+     ],
+     "code": "% C hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "C = [0 20 100];",
+       "vars": {
+        "F": "[32 68 212]"
+       }
+      },
+      {
+       "setup": "C = [-40 37 36.6 12.5];",
+       "vars": {
+        "F": "[-40 98.6 97.88 54.5]"
+       },
+       "hidden": true
+      }
+     ],
+     "solution": "% C hazır geliyor\nF = C * 9 / 5 + 32;\n",
+     "targets": [
+      {
+       "site": "MATLAB Cody",
+       "name": "Celsius to Fahrenheit converter",
+       "level": "İngilizce",
+       "url": "https://www.mathworks.com/matlabcentral/cody/problems/1381-celsius-to-fahrenheit-converter"
+      }
+     ],
+     "hints": [
+      "Formül tek bir sayı için nasıl yazılırdı? `C` bir vektör olunca değişen bir şey var mı?",
+      "Bir vektörü bir sayıyla çarpmak ya da ona sayı eklemek bütün elemanları etkiler."
+     ],
+     "why": "Bir sayıyla yapılan çarpma ve toplama her elemana ayrı ayrı uygulanır, döngü gerekmez. `C` kaç elemanlıysa `F` de o kadar elemanlı ve aynı yönde olur."
+    },
+    {
+     "id": "vek-uclar",
+     "type": "script",
+     "title": "Sıfırla başla, sıfırla bitir",
+     "difficulty": "Orta",
+     "subtopic": "Birleştirme",
+     "body": "`v` bir satır vektörü olarak hazır geliyor. Başına ve sonuna birer sıfır ekleyip sonucu `w` vektörüne koy. `v` değişmesin.",
+     "input": "`v`, satır vektörü",
+     "examples": [
+      {
+       "in": "v = [3 5 2];",
+       "out": "w = [0 3 5 2 0]"
+      }
+     ],
+     "code": "% v hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "v = [3 5 2];",
+       "vars": {
+        "w": "[0 3 5 2 0]",
+        "v": "[3 5 2]"
+       }
+      },
+      {
+       "setup": "v = 7;",
+       "vars": {
+        "w": "[0 7 0]",
+        "v": "7"
+       },
+       "hidden": true
+      }
+     ],
+     "solution": "% v hazır geliyor\nw = [0 v 0];\n",
+     "hints": [
+      "Köşeli parantezin içine sayıların yanında bir vektör de yazılabilir mi?",
+      "Sıra önemli: önce ne, sonra ne, en son ne?"
+     ],
+     "why": "Köşeli parantez yalnızca sayıları değil, vektörleri de yan yana ekler. `w` iki eleman daha uzun olur. Bir sinyalin iki ucuna sıfır eklemek ileride sık karşına çıkacak."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+{
+ "id": "ornek-paket",
+ "title": "Örnek Paket",
+ "topics": [
+  {
+   "id": "vektorler",
+   "questions": [
+    {
+     "id": "ornek-mcq",
+     "type": "mcq",
+     "title": "Örnek: çoktan seçmeli",
+     "body": "`2 ^ 3` kaç eder?",
+     "code": "x = 2 ^ 3;\n",
+     "options": [
+      "`6`",
+      "`8`",
+      "`9`"
+     ],
+     "answer": 1,
+     "why": "2 üzeri 3, 8 eder.",
+     "difficulty": "Kolay",
+     "hints": [
+      "İpucu bir soru sorsun.",
+      "Son ipucu yönü göstersin."
+     ]
+    },
+    {
+     "id": "ornek-dogru-yanlis",
+     "type": "truefalse",
+     "title": "Örnek: doğru yanlış",
+     "body": "`pi` hazır tanımlıdır.",
+     "code": "disp(pi)\n",
+     "answer": 0,
+     "why": "`pi` tanımlamadan kullanılır.",
+     "difficulty": "Kolay",
+     "hints": [
+      "İpucu bir soru sorsun.",
+      "Son ipucu yönü göstersin."
+     ]
+    },
+    {
+     "id": "ornek-cikti",
+     "type": "output",
+     "title": "Örnek: çıktı tahmini",
+     "body": "Ekranda ne yazar?",
+     "code": "x = 3;\ndisp(x * 2)\n",
+     "answer": "6",
+     "why": "3 ile 2 çarpılır.",
+     "difficulty": "Kolay",
+     "hints": [
+      "İpucu bir soru sorsun.",
+      "Son ipucu yönü göstersin."
+     ]
+    },
+    {
+     "id": "ornek-okuma",
+     "type": "read",
+     "title": "Örnek: kod okuma",
+     "body": "`n` kaç olur?",
+     "code": "n = numel([4 5 6 7]);\n",
+     "options": [
+      "3",
+      "4",
+      "7"
+     ],
+     "answer": 1,
+     "why": "Vektörde dört eleman var.",
+     "difficulty": "Kolay",
+     "hints": [
+      "İpucu bir soru sorsun.",
+      "Son ipucu yönü göstersin."
+     ]
+    },
+    {
+     "id": "ornek-tamamla",
+     "type": "fill",
+     "title": "Örnek: boşluk doldurma",
+     "body": "`cevre` dairenin çevresi olsun. `r` hazır geliyor.",
+     "code": "cevre = ;\n",
+     "cursor": {
+      "line": 1,
+      "column": 9
+     },
+     "examples": [
+      {
+       "in": "r = 1;",
+       "out": "cevre = 6.2832"
+      }
+     ],
+     "tests": [
+      {
+       "setup": "r = 1;",
+       "vars": {
+        "cevre": "6.28318530717959"
+       }
+      },
+      {
+       "setup": "r = 2.5;",
+       "vars": {
+        "cevre": "15.707963267949"
+       },
+       "hidden": true
+      }
+     ],
+     "why": "Çevre 2 · pi · r olur.",
+     "solution": "cevre = 2 * pi * r;\n",
+     "difficulty": "Kolay",
+     "hints": [
+      "İpucu bir soru sorsun.",
+      "Son ipucu yönü göstersin."
+     ]
+    },
+    {
+     "id": "ornek-duzelt",
+     "type": "fix",
+     "title": "Örnek: hata düzeltme",
+     "body": "`k` 3x1 olmalı.",
+     "code": "k = [1 2 3];\n",
+     "tests": [
+      {
+       "vars": {
+        "k": "[1 2 3]'"
+       }
+      }
+     ],
+     "why": "Noktalı virgül yeni satır demektir.",
+     "solution": "k = [1; 2; 3];\n",
+     "difficulty": "Kolay",
+     "hints": [
+      "İpucu bir soru sorsun.",
+      "Son ipucu yönü göstersin."
+     ]
+    },
+    {
+     "id": "ornek-betik",
+     "type": "script",
+     "title": "Örnek: betik yazma",
+     "body": "Ekrana `Tamam` yaz.",
+     "code": "% Kodunu buraya yaz\n",
+     "tests": [
+      {
+       "out": "Tamam",
+       "note": "Büyük harfe dikkat."
+      }
+     ],
+     "why": "`disp` metni yazar.",
+     "solution": "disp('Tamam')\n",
+     "difficulty": "Kolay",
+     "hints": [
+      "İpucu bir soru sorsun.",
+      "Son ipucu yönü göstersin."
+     ]
+    },
+    {
+     "id": "ornek-fonksiyon",
+     "type": "function",
+     "title": "Örnek: fonksiyon yazma",
+     "func": "karesi",
+     "body": "`karesi(x)` bir sayının karesini versin.",
+     "code": "function y = karesi(x)\n    % Kodunu buraya yaz\n    \nend\n",
+     "cursor": {
+      "line": 3,
+      "column": 5
+     },
+     "examples": [
+      {
+       "in": "y = karesi(3);",
+       "out": "y = 9"
+      }
+     ],
+     "tests": [
+      {
+       "call": "y = karesi(3);",
+       "vars": {
+        "y": "9"
+       }
+      },
+      {
+       "call": "y = karesi(-1.5);",
+       "vars": {
+        "y": "2.25"
+       },
+       "hidden": true
+      }
+     ],
+     "why": "`y` fonksiyonun sonucudur.",
+     "solution": "function y = karesi(x)\n    y = x^2;\nend\n",
+     "difficulty": "Kolay",
+     "hints": [
+      "İpucu bir soru sorsun.",
+      "Son ipucu yönü göstersin."
+     ]
+    },
+    {
+     "id": "ornek-grafik",
+     "type": "plot",
+     "title": "Örnek: grafik çizme",
+     "body": "`y = t^2` eğrisini 0, 1, 2, 3 noktalarında kesik çizgiyle çiz. Yatay eksenin adı `t`, başlık `Parabol` olsun.",
+     "code": "t = 0:3;\n% Kodunu buraya yaz\n",
+     "tests": [
+      {
+       "figure": {
+        "title": "Parabol",
+        "xlabel": "t",
+        "items": [
+         {
+          "x": "0:3",
+          "y": "[0 1 4 9]",
+          "style": "--"
+         }
+        ]
+       }
+      }
+     ],
+     "why": "Üçüncü değer çizgi stilidir.",
+     "solution": "t = 0:3;\nplot(t, t.^2, '--')\nxlabel('t')\ntitle('Parabol')\n",
+     "difficulty": "Kolay",
+     "hints": [
+      "İpucu bir soru sorsun.",
+      "Son ipucu yönü göstersin."
+     ]
+    },
+    {
+     "id": "ornek-vektor",
+     "type": "vectorize",
+     "title": "Örnek: vektörleştirme",
+     "body": "Aynı `kare` vektörünü döngüsüz hesapla. `v` hazır geliyor.",
+     "code": "kare = zeros(1, numel(v));\nfor k = 1:numel(v)\n    kare(k) = v(k)^2;\nend\n",
+     "examples": [
+      {
+       "in": "v = [1 2 3];",
+       "out": "kare = [1 4 9]"
+      }
+     ],
+     "tests": [
+      {
+       "setup": "v = [1 2 3];",
+       "vars": {
+        "kare": "[1 4 9]"
+       }
+      }
+     ],
+     "why": "`.^` her elemana ayrı uygulanır.",
+     "solution": "kare = v.^2;\n",
+     "difficulty": "Kolay",
+     "hints": [
+      "İpucu bir soru sorsun.",
+      "Son ipucu yönü göstersin."
+     ]
+    },
+    {
+     "id": "ornek-sureli",
+     "type": "timed",
+     "title": "Örnek: süreli",
+     "minutes": 5,
+     "body": "`s` 1’den 100’e kadar olan sayıların toplamı olsun.",
+     "code": "% Kodunu buraya yaz\n",
+     "tests": [
+      {
+       "vars": {
+        "s": "5050"
+       }
+      }
+     ],
+     "why": "`sum` vektörü toplar.",
+     "solution": "s = sum(1:100);\n",
+     "difficulty": "Kolay",
+     "hints": [
+      "İpucu bir soru sorsun.",
+      "Son ipucu yönü göstersin."
+     ]
+    }
+   ]
+  }
+ ]
+}
