@@ -6,8 +6,8 @@ import { _electron, expect, test, type ElectronApplication, type Page } from '@p
 let app: ElectronApplication, w: Page
 const data = mkdtempSync(join(tmpdir(), 'w4u-ui-')), errors: string[] = []
 const SHOTS = process.env.SHOTS
-const topics = JSON.parse(readFileSync('packs/temeller.json', 'utf8')).topics as { id: string; questions: { id: string; title: string; solution: string; type: string }[] }[]
-const pack = topics.flatMap(t => t.questions), path = (id: string) => topics.find(t => t.id === id)!.questions, vectors = path('vektorler')
+const topics = ['temeller', 'programlama', 'grafik', 'sayisal', 'muhendislik'].flatMap(f => JSON.parse(readFileSync(`packs/${f}.json`, 'utf8')).topics as { id: string; questions: { id: string; title: string; solution: string; type: string; extra?: boolean }[] }[])
+const pack = topics.flatMap(t => t.questions), path = (id: string) => topics.find(t => t.id === id)!.questions.filter(q => !q.extra), vectors = path('vektorler')
 const solution = (id: string): string => pack.find(q => q.id === id)!.solution
 
 async function launch(extra: Record<string, string> = {}, folder = data): Promise<void> {
@@ -30,7 +30,7 @@ const paste = async (text: string): Promise<void> => {
   await w.keyboard.press('Control+V'); await w.keyboard.press('Control+Home')
 }
 const page = async (name: string): Promise<void> => { if (await w.locator('.work').isVisible()) await w.locator('.brand').click(); await w.locator('.side').getByRole('button', { name }).click() }
-const topic = async (t: string): Promise<void> => { await page('Müfredat'); await w.locator('tr', { hasText: t }).getByRole('button', { name: /Başla|Devam et|Ek alıştırma|Tekrar aç/ }).click(); await expect(code()).toBeVisible() }
+const topic = async (t: string): Promise<void> => { await page('Müfredat'); await w.locator('tr').filter({ has: w.getByText(t, { exact: true }) }).getByRole('button', { name: /Başla|Devam et|Ek alıştırma|Tekrar aç/ }).click(); await expect(code()).toBeVisible() }
 const pick = async (t: string): Promise<void> => { await w.getByRole('button', { name: 'Soru listesi' }).click(); await w.locator('.top .pick button', { hasText: t }).click() }
 const checkIt = (): Promise<void> => w.getByRole('button', { name: 'Kontrol et' }).click()
 const answerDialog = (f: string): Promise<void> => app.evaluate(({ dialog }, f) => { dialog.showOpenDialog = (async () => ({ canceled: false, filePaths: [f] })) as never; dialog.showSaveDialog = (async () => ({ canceled: false, filePath: f })) as never }, f)
@@ -56,7 +56,9 @@ test('question screen carries the parts of the reference', async () => {
 test('running shows the output and the variables', async () => {
   await paste("cift = 2:2:n\nad = 'ışık';\n")
   await w.keyboard.press('Control+Enter')
-  await expect(term()).toContainText('Hazır değişkenler: n = 10;'); await expect(term()).toContainText('cift ='); await expect(term()).toContainText('Süre:')
+  await expect(term()).toContainText('cift ='); await expect(term()).toContainText('Süre:')
+  // the first line is already above the visible rows
+  await w.locator('.term').hover(); await w.mouse.wheel(0, -200); await expect(term()).toContainText('Hazır değişkenler: n = 10;'); await w.mouse.wheel(0, 400); await expect(term()).toContainText('Süre:')
   await shot('run')
   await w.getByRole('tab', { name: 'Değişkenler' }).click()
   await expect(w.locator('.bottom tbody tr')).toHaveText(["ad1x6char'ışık'", 'cift1x5double[2 4 6 8 10]', 'n1x1double10'].map(t => new RegExp(t.replace(/[[\]]/g, '\\$&').replace('1x6', '1x\\d'))))
@@ -198,6 +200,15 @@ test('figure tab', async () => {
   await page('Ayarlar'); await w.getByRole('button', { name: 'Kaldır' }).click(); await expect(w.locator('.page')).not.toContainText('Örnek Paket')
 })
 
+test('later topics: a function in several files, extra practice, two axes in one figure', async () => {
+  await topic('Fonksiyonlar'); await pick('Verilmeyen girdi'); await expect(w.locator('.file')).toHaveText('ussu.m'); await paste(solution('fon-varsayilan')); await checkIt(); await expect(term()).toContainText('Geçen test: 4/4', { timeout: 30_000 })
+  await pick('Fonksiyonda koşul'); await expect(w.locator('.meta')).toContainText(`/ ${path('fonksiyonlar').length}`); await pick('Yardımcı fonksiyon'); await expect(w.locator('.file')).toHaveText('kirp.m'); await expect(w.locator('.meta')).toContainText('/ 07')
+  await topic('Birden çok grafik'); await pick('Alt alta iki alan'); await paste(solution('cok-subplot')); await w.keyboard.press('Control+Enter'); await w.getByRole('tab', { name: 'Grafik' }).click(); await expect(w.getByAltText('Çizilen grafik')).toBeVisible({ timeout: 60_000 }); await shot('subplot')
+  await checkIt(); await expect(term()).toContainText('Geçen test: 1/1', { timeout: 60_000 })
+  await topic('Dosyadan veri'); await expect(w.locator('.task')).toContainText('0,1.5'); await paste("A = csvread('olcum.csv')\n"); await w.keyboard.press('Control+Enter'); await expect(term()).toContainText('2.5000', { timeout: 30_000 })
+  await topic('Vektörler')
+})
+
 test('contest: empty code, no hints, history', async () => {
   await size(1280, 900)
   await page('Yarışma modu'); await w.getByRole('radio', { name: 'Hepsi' }).click(); await shot('contest-setup'); await w.getByRole('button', { name: 'Yarışmayı başlat' }).click()
@@ -224,11 +235,12 @@ test('lessons and statistics', async () => {
 })
 
 test('settings: choosing the engine, trying all questions on it', async () => {
+  test.setTimeout(600_000)
   const report = join(data, 'rapor.txt'); await answerDialog(report); await page('Ayarlar'); await shot('settings')
   await w.getByRole('radio', { name: 'Octave' }).click(); await expect(w.locator('.status')).not.toContainText('hazırlanıyor', { timeout: 30_000 }); await expect(w.locator('.set', { hasText: 'Yeniden ara' })).toContainText('Octave 1')
   await w.locator('.set', { hasText: 'Bütün soruları bu motorda sına' }).getByRole('button').click()
   await expect(w.locator('.set', { hasText: 'Bütün soruları bu motorda sına' }).getByRole('button')).toHaveText(/\d+ \/ \d+/, { timeout: 20_000 })
-  await expect(w.locator('.notice')).toContainText('Uyuşmazlık yok', { timeout: 110_000 }); expect(readFileSync(report, 'utf8')).toContain('Uyuşmazlık yok.')
+  await expect(w.locator('.notice')).toContainText('Uyuşmazlık yok', { timeout: 500_000 }); expect(readFileSync(report, 'utf8')).toContain('Uyuşmazlık yok.')
   await w.getByRole('radio', { name: 'Otomatik' }).click(); await expect(w.locator('.status')).not.toContainText('hazırlanıyor', { timeout: 30_000 })
 })
 

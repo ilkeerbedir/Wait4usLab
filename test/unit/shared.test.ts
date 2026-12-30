@@ -92,6 +92,22 @@ describe('comparing values', () => {
     expect(compareFigure([ax], { title: 'A', grid: true, items: [{ x: 'x', y: 'y', style: '--' }] }, data).ok).toBe(true)
     expect(compareFigure([ax], { ylabel: 'V' }, []).why).toBe('Dikey eksenin adı eksik.'); expect(compareFigure([ax], { items: [{ style: '-' }] }, data).why).toMatch(/düz/); expect(compareFigure([], {}, []).why).toMatch(/çizilmedi/)
   })
+  it('figures: legend, limits, scale, color and several axes', () => {
+    const line = (y: number[], more = {}) => ({ type: 'line', x: { c: 'double', s: [1, 3], v: [1, 2, 3] }, y: { c: 'double', s: [1, 3], v: y }, linestyle: '-', marker: 'none', color: [1, 0, 0], width: 2, ...more })
+    const ax = (more = {}) => ({ title: '', xlabel: '', ylabel: '', zlabel: '', grid: false, legend: ['a', 'b'], xlim: [0, 4], ylim: [-1, 1], xscale: 'log', yscale: 'linear', items: [line([1, 2, 3]), line([3, 2, 1])], ...more })
+    const want = (y: number[]) => ({ y: { c: 'double', s: [1, 3], v: y } }), both = [want([1, 2, 3]), want([3, 2, 1])], items = [{ y: 'a' }, { y: 'b' }]
+    const go = (a: unknown[], spec: object, data = both) => compareFigure(a as never, spec as never, data as never) as { ok: boolean; why?: string }
+    expect(go([ax()], { legend: ['a', 'b'], xlim: [0, 4], ylim: [-1, 1], xscale: 'log', items: [{ y: 'a', color: 'r', width: 2 }, { y: 'b' }] }).ok).toBe(true)
+    expect(go([ax()], { legend: ['b', 'a'], items }).why).toMatch(/Açıklama kutusunda "a", "b" yazıyor/)
+    expect(go([ax({ legend: [] })], { legend: ['a', 'b'], items }).why).toMatch(/Açıklama kutusu \(legend\) yok/)
+    expect(go([ax()], { xlim: [0, 5], items }).why).toMatch(/Yatay eksenin sınırları 0 ile 5/)
+    expect(go([ax()], { yscale: 'log', items }).why).toMatch(/Dikey eksen logaritmik/)
+    expect(go([ax()], { items: [{ y: 'a', color: 'b' }, { y: 'b' }] }).why).toMatch(/renk mavi/)
+    const panels = [{ items: [{ y: 'a' }] }, { items: [{ y: 'b' }] }], one = (y: number[]) => ax({ items: [line(y)] })
+    expect(go([one([1, 2, 3]), one([3, 2, 1])], { panels }).ok).toBe(true)
+    expect(go([one([3, 2, 1]), one([1, 2, 3])], { panels }).why).toMatch(/^1\. alan/)
+    expect(go([ax()], { panels }).why).toMatch(/2 ayrı grafik alanı/)
+  })
   it('text on the screen', () => {
     expect(sameOutput('a \r\nb\n\n', 'a\nb')).toBe(true); expect(sameOutput('a\n b', 'a\nb')).toBe(false)
     expect(explainMismatch('', '5')).toMatch(/hiçbir şey/); expect(explainMismatch('a  b', 'a b')).toMatch(/boşluk veya/); expect(explainMismatch('merhaba', 'Merhaba')).toMatch(/büyük\/küçük/); expect(explainMismatch('x = 3\nHiz: 5', 'Hiz: 5')).toMatch(/fazladan/); expect(explainMismatch('9', '30')).toBeNull()

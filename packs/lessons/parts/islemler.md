@@ -29,8 +29,8 @@ Son satıra dikkat: `12 / 2 * 3` önce 6, sonra 18 olur. "12 bölü 6" demek ist
 Kâğıtta kesir çizgisinin üstü ve altı kendiliğinden ayrıdır. Tek satırda yazarken bu ayrımı parantez yapar. İki sayının toplamını üçüncüye bölmek için:
 
 ```matlab
-a = 6;
-b = 9;
+a = 5;
+b = 10;
 c = 5;
 disp((a + b) / c)
 disp(a + b / c)
@@ -38,7 +38,7 @@ disp(a + b / c)
 
 ```cikti
 3
-7.8000
+7
 ```
 
 Kural basit: kesrin üstünde ya da altında birden çok terim varsa paranteze al.
@@ -218,3 +218,126 @@ disp(fark)
 ```
 
 Fark sıfır olmalıydı ama çok küçük bir artık kaldı. Bu MATLAB’ın değil, bütün bilgisayarların özelliğidir. Uygulama bu yüzden sonuçlarını küçük bir hata payıyla karşılaştırır, `sqrt` yerine başka bir yol kullansan da doğru sayılırsın.
+
+# Formülü koda çevirmek
+> Formül yazmak
+
+Kitapta kesir çizgisiyle yazılan bir formül kodda tek satıra iner. Kesir çizgisi aslında gizli bir parantezdir: üstündeki her şey ve altındaki her şey bir bütündür.
+
+(a + b) / (c · d) yazarken iki paranteze de ihtiyacın var:
+
+```matlab
+a = 5;
+b = 10;
+c = 5;
+d = 3;
+dogru = (a + b) / (c * d);
+yanlis = a + b / c * d;
+disp(dogru)
+disp(yanlis)
+```
+
+```cikti
+1
+11
+```
+
+İkinci satır hata vermez, yalnızca başka bir formülü hesaplar.
+
+## Kök ve üs
+
+- Karekökün altındaki her şey `sqrt( )` parantezinin içine girer.
+- Üs bir hesapsa onu da paranteze al: 2^(n+1) için `2^(n + 1)`. Yalnız `2^n + 1` yazarsan önce kuvvet alınır, sonra 1 eklenir.
+
+```matlab
+n = 3;
+disp(2^(n + 1))
+disp(2^n + 1)
+```
+
+```cikti
+16
+9
+```
+
+## Kontrol etmenin kolay yolu
+
+Formülü kolay sayılarla elle hesapla ve kodun sonucuyla karşılaştır. Uzun formüllerde payı ve paydayı ayrı değişkenlere koymak da işe yarar.
+
+# Logaritma ve büyük oranlar
+> Logaritma
+
+`log10(x)`, 10’un kaçıncı kuvvetinin `x` olduğunu söyler:
+
+```matlab
+disp(log10(100))
+disp(log10(0.01))
+disp(log2(8))
+```
+
+```cikti
+2
+-2
+3
+```
+
+`log` doğal logaritmadır (tabanı e), `log2` ise 2 tabanındadır. Başka bir taban gerekirse taban değiştirirsin: `log(x) / log(5)`.
+
+## Desibel
+
+Elektronikte bir devrenin kazancı çoğu zaman desibel (dB) ile verilir. Gerilim oranı için formül 20 · log10(oran), güç oranı için 10 · log10(oran).
+
+```matlab
+oran = 100;
+disp(20 * log10(oran))
+```
+
+```cikti
+40
+```
+
+Desibel çarpmaları toplamaya çevirir. Arka arkaya bağlı iki katın kazancı 20 dB ve 40 dB ise toplam 60 dB’dir. Oran 1’den küçükse, yani işaret zayıflıyorsa, değer eksi çıkar.
+
+`log(0)` hata vermez, sonuç `-Inf` olur.
+
+# Kenarlardan açı bulmak
+> Ters trigonometri
+
+Açıyı bilip oranı ararken `sin`, `cos`, `tan` kullanırsın. Oranı bilip açıyı arıyorsan tersleri gerekir: `asin`, `acos`, `atan`. Sonuç yine radyandır.
+
+```matlab
+karsi = 1;
+hipotenus = 2;
+aci = asin(karsi / hipotenus) * 180 / pi;
+disp(round(aci))
+```
+
+```cikti
+30
+```
+
+Derece veren halleri de var: `asind`, `acosd`, `atand`.
+
+```matlab
+disp(atand(1))
+```
+
+```cikti
+45
+```
+
+## atan2
+
+`atan(y / x)` yalnızca oranı görür. (1, 1) ile (-1, -1) noktalarının oranı aynıdır ama yönleri terstir. `atan2(y, x)` iki değeri ayrı aldığı için doğru bölgeyi bulur:
+
+```matlab
+disp(atan(-1 / -1) * 180 / pi)
+disp(atan2(-1, -1) * 180 / pi)
+```
+
+```cikti
+45
+-135
+```
+
+İlki 45, ikincisi -135 derece. Bir noktanın yönünü ararken `atan2` kullan.

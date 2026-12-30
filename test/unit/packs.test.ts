@@ -13,10 +13,12 @@ import { TestEngine } from './engine'
 
 const load = (f: string): Question[] => { const r = parsePack(readFileSync(f, 'utf8')); if ('error' in r) throw new Error(f + ': ' + r.error); return r.pack.topics.flatMap(t => t.questions) }
 const files = readdirSync('packs').filter(f => f.endsWith('.json') && f !== 'curriculum.json')
-const topics = files.flatMap(f => JSON.parse(readFileSync('packs/' + f, 'utf8')).topics as Topic[])
-const all = files.flatMap(f => load('packs/' + f)), samples = load('docs/ornek-paket.json'), every = [...all, ...samples]
+const curriculum = JSON.parse(readFileSync('packs/curriculum.json', 'utf8')).topics as { id: string; tr: string; course: string }[]
+const order = (id: string): number => curriculum.findIndex(t => t.id === id)
+const topics = files.flatMap(f => JSON.parse(readFileSync('packs/' + f, 'utf8')).topics as Topic[]).sort((a, b) => order(a.id) - order(b.id))
+const loaded = new Map(files.flatMap(f => load('packs/' + f)).map(q => [q.id, q]))
+const all = topics.flatMap(t => t.questions.map(q => loaded.get(q.id)!)), samples = load('docs/ornek-paket.json'), every = [...all, ...samples]
 const checks = JSON.parse(readFileSync('packs/checks/checks.json', 'utf8')) as Checks
-const curriculum = JSON.parse(readFileSync('packs/curriculum.json', 'utf8')).topics as { id: string; tr: string }[]
 const read = (f: string): string => (existsSync(f) ? readFileSync(f, 'utf8') : '')
 const lessons: LessonText[] = curriculum.map(t => ({ id: t.id, title: t.tr, body: read(`packs/lessons/${t.id}.md`), parts: parseParts(read(`packs/lessons/parts/${t.id}.md`)) }))
 const engine = new TestEngine()
@@ -28,9 +30,13 @@ describe('content', () => {
     expect(new Set(every.map(x => x.title)).size).toBe(every.length)
     expect(new Set(samples.map(x => x.type))).toEqual(new Set(Object.keys(QUESTION_TYPES)))
   })
+  it('500 questions, about 300 of them on the main path', () => {
+    expect(all.length).toBe(500); expect(all.filter(q => !q.extra).length).toBe(304)
+    for (const f of files) for (const t of JSON.parse(readFileSync('packs/' + f, 'utf8')).topics) expect(curriculum[order(t.id)].course + '.json').toBe(f)
+  })
   it('every topic has a lesson and path questions, extra practice comes after them', () => {
     expect(topics.map(t => t.id)).toEqual(curriculum.map(t => t.id))
-    for (const l of lessons) expect(l.body.length, l.id).toBeGreaterThan(400)
+    for (const l of lessons) { expect(l.body.length, l.id).toBeGreaterThan(400); expect(l.parts.length, l.id).toBeGreaterThanOrEqual(5); for (const p of l.parts) expect(p.body.length, `${l.id}: ${p.title}`).toBeGreaterThan(300) }
     for (const t of topics) { const order = t.questions.map(q => !!q.extra); expect(order[0]).toBe(false); expect(order).toEqual([...order].sort((a, b) => +a - +b)) }
   })
   it('every subtopic belongs to exactly one lesson part', () => {
@@ -51,11 +57,15 @@ describe('content', () => {
       }
     }
   })
+  it('every function in a lesson is called by the code below it', () => {
+    const ex = examples(lessons)
+    for (const l of lessons) for (const p of [{ title: 'genel', body: l.body }, ...l.parts]) for (const m of p.body.matchAll(/^```matlab\nfunction\b(?:[^=(\n]*=)?\s*(\w+)/gm)) expect(ex.some(e => e.id.startsWith(`${l.id}, ${p.title},`) && e.files[m[1] + '.m'] && usedNames(e.code).has(m[1])), `${l.id}, ${p.title}: ${m[1]}`).toBe(true)
+  })
   it('examples repeat visible tests', () => {
-    for (const q of all) for (const e of q.examples ?? []) expect(q.tests!.some(t => !t.hidden && (t.setup ?? '') === e.in && (t.out === undefined || t.out === e.out)), q.id).toBe(true)
+    for (const q of all) for (const e of q.examples ?? []) expect(q.tests!.some(t => !t.hidden && (t.setup ?? t.call ?? '') === e.in && (t.out === undefined || t.out === e.out)), q.id).toBe(true)
   })
   it('no features that one of the two engines lacks', () => {
-    const code = [...every.flatMap(q => [q.code, q.solution ?? '', ...(q.tests ?? []).flatMap(t => [t.setup ?? '', t.call ?? '', ...Object.values(t.vars ?? {})])]), ...examples(lessons).map(e => e.code)]
+    const code = [...every.flatMap(q => [q.code, q.solution ?? '', ...(q.tests ?? []).flatMap(t => [t.setup ?? '', t.call ?? '', ...Object.values(t.vars ?? {})])]), ...examples(lessons).flatMap(e => [e.code, ...Object.values(e.files)])]
     for (const c of code) {
       const n = usedNames(c)
       for (const bad of ['string', 'table', 'datetime', 'contains', 'tf', 'arguments', 'histogram', 'printf', 'endif', 'endfunction', 'strings', 'exportgraphics']) expect(n.has(bad), bad + '\n' + c).toBe(false)
@@ -73,10 +83,11 @@ describe('on the engine', () => {
   it('solutions pass, starter code and mistakes do not, lessons print what they say, errors are explained', () => {
     expect(r.findings).toEqual([]); expect(r.counts.soru).toBe(every.filter(q => !isAnswerType(q.type)).length)
   })
-  it('the engine was only restarted after the endless loop and after quit', () => { expect(engine.starts).toBe(3) })
+  // one typical mistake (Newton's method without a limit) never ends either
+  it('the engine was only restarted after the endless loops and after quit', () => { expect(engine.starts).toBe(4) })
   it('the lessons show the output exactly as Octave writes it', async () => {
     if ((await engine.get()).choice.kind !== 'octave') return
-    for (const e of examples(lessons)) { const x = await run(await engine.get(), null, e.code); if (e.out !== null) expect(normalize(x.out), e.id).toBe(normalize(e.out)); else if (!e.error) expect(normalize(x.out), e.id).toBe('') }
+    for (const e of examples(lessons)) { const x = await run(await engine.get(), null, e.code, e.files); if (e.out !== null) expect(normalize(x.out), e.id).toBe(normalize(e.out)); else if (!e.error) expect(normalize(x.out), e.id).toBe('') }
   }, 120_000)
   it('the functions offered while typing exist', async () => {
     const x = await run(await engine.get(), null, `f = {${FUNCTIONS.map(f => `'${f.name}'`).join(', ')}};\nfor k = 1:numel(f)\n    if ~exist(f{k})\n        disp(f{k})\n    end\nend\n`)
@@ -88,9 +99,10 @@ describe('on the engine', () => {
     return Object.fromEntries(Object.entries(a.vars).map(([k, v]) => [k, v!.v!.length === 1 ? v!.v![0] : v!.v!]))
   }
   it('calculations agree with a second, independent way', async () => {
+    // a question has either a calculation in independent.ts or a second solution on another way, which the self test above ran on every test
     const numeric = all.filter(q => q.tests?.some(t => t.vars) && q.tests.every(t => !t.out)).map(q => q.id)
-    // the others only store the given numbers, there is nothing to calculate
-    expect(numeric.filter(id => !INDEPENDENT[id]).sort()).toEqual(['deg-ilk', 'deg-kimlik', 'vek-olustur', 'vek-sutun'])
+    // the others only store given numbers or repair a typo, there is nothing to calculate
+    expect(numeric.filter(id => !INDEPENDENT[id] && !checks.second?.[id]).sort()).toEqual(['cok-unutulan-hold', 'deg-ilk', 'deg-kimlik', 'deg-rakamla-baslayan', 'hat-try', 'hat-yazim', 'ind-artim', 'ind-duzelt', 'kos-tek-esit', 'vek-olustur', 'vek-sutun', 'vek-virgul'])
     for (const [id, f] of Object.entries(INDEPENDENT)) for (const t of all.find(q => q.id === id)!.tests!) {
       const second = f(await given(t.setup ?? '')), want = (await (await engine.get()).run({ op: 'check', files: { 'main.m': '' }, steps: [{ setup: t.setup, script: 'main', vars: t.vars }], limitMs: 5000 })).answers[0].want
       expect(Object.keys(second).sort()).toEqual(Object.keys(want).sort())
@@ -104,10 +116,10 @@ describe('on the engine', () => {
   }, 120_000)
   it('the example tables show the values of the tests', async () => {
     for (const q of all) for (const e of q.examples ?? []) {
-      const t = q.tests!.find(t => !t.hidden && (t.setup ?? '') === e.in)!
+      const t = q.tests!.find(t => !t.hidden && (t.setup ?? t.call ?? '') === e.in)!
       if (!t.vars) continue
-      const want = (await (await engine.get()).run({ op: 'check', files: { 'main.m': '' }, steps: [{ setup: t.setup, script: 'main', vars: t.vars }], limitMs: 5000 })).answers[0].want as Record<string, Value>
-      for (const line of e.out.split('\n')) { const [name, text] = line.split(' = '); expect(valueText(want[name]), q.id).toBe(text) }
+      const want = (await (await engine.get()).run({ op: 'check', files: { 'main.m': '' }, steps: [{ setup: t.call ? undefined : t.setup, script: 'main', vars: t.vars }], limitMs: 5000 })).answers[0].want as Record<string, Value>
+      for (const line of e.out.split('\n')) { const at = line.indexOf(' = '), name = line.slice(0, at), text = line.slice(at + 3); expect(valueText(want[name]), q.id).toBe(text) }
     }
   }, 120_000)
 })

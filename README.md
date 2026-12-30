@@ -20,7 +20,15 @@ The question is on the left, the editor and the terminal are on the right. The c
 - Brings wrong answers back after 1, 3, 7 and 21 days
 - Keeps notes, bookmarks, drafts and statistics on the computer, with export and import
 
-Right now there are 40 questions in 4 topics: variables, operators and built-in functions, scripts and output, vectors. Every topic has an overview and shorter lessons for its subtopics, 22 in total. The questions are written so that they work in MATLAB and in Octave without extra packages. After a solved question, the app links to a MATLAB Cody problem with the same idea, if there is one.
+There are 500 questions in 28 topics, 304 on the main path and 196 for extra practice. The topics are split into five parts:
+
+- MATLAB basics: from variables to matrices, logical arrays and text
+- Programming: conditions, loops, functions, vectorization, cell arrays and structs, debugging
+- Plotting: line plots, multiple plots, surfaces
+- Numerical methods: linear systems, curve fitting, root finding, derivatives and integrals, differential equations, statistics
+- Engineering: complex numbers and phasors, circuits, signals and FFT, data from files
+
+Every topic has an overview and shorter lessons for its subtopics, 220 in total. The questions are written so that they work in MATLAB and in Octave without extra packages. After a solved question, the app links to a MATLAB Cody problem with the same idea, if there is one.
 
 ## Installation
 

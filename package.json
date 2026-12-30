@@ -1,7 +1,7 @@
 {
   "name": "wait4uslab",
   "productName": "Wait4usLab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "MATLAB öğrenmek için masaüstü çalışma ortamı",
   "author": "İlker Bedir",
   "license": "GPL-3.0-only",

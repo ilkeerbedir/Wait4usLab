@@ -1,0 +1,2775 @@
+{
+ "id": "muhendislik",
+ "title": "Mühendislik",
+ "topics": [
+  {
+   "id": "fazorler",
+   "questions": [
+    {
+     "id": "faz-kutup",
+     "type": "script",
+     "title": "Genlik ve açı",
+     "difficulty": "Kolay",
+     "subtopic": "Genlik ve açı",
+     "body": "`z` karmaşık sayısı hazır geliyor. Genliğini `r`, derece olarak açısını `aci` değişkenine koy.",
+     "examples": [
+      {
+       "in": "z = 3 + 4i;",
+       "out": "r = 5\naci = 53.13"
+      },
+      {
+       "in": "z = -1;",
+       "out": "r = 1\naci = 180"
+      }
+     ],
+     "code": "% z hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "z = 3 + 4i;",
+       "vars": {
+        "r": "5",
+        "aci": "53.130102354156"
+       }
+      },
+      {
+       "setup": "z = -1;",
+       "vars": {
+        "r": "1",
+        "aci": "180"
+       }
+      },
+      {
+       "setup": "z = 2 - 2i;",
+       "hidden": true,
+       "vars": {
+        "r": "2.82842712474619",
+        "aci": "-45"
+       }
+      }
+     ],
+     "hints": [
+      "Karmaşık sayının başlangıç noktasına uzaklığı `abs` ile bulunur.",
+      "`angle` radyan verir."
+     ],
+     "why": "z = 3 + 4i için genlik 5, açı 53.13 derece. `atan(b / a)` ile yapılsaydı -1 için 0 derece çıkardı, `angle` bölgeyi doğru bulur.",
+     "solution": "r = abs(z);\naci = angle(z) * 180 / pi;\n"
+    },
+    {
+     "id": "faz-kartezyen",
+     "type": "script",
+     "title": "Kutupsaldan karteziyene",
+     "difficulty": "Kolay",
+     "subtopic": "Karteziyen ve kutupsal",
+     "body": "Genliği `r`, açısı `d` derece olan karmaşık sayıyı `z` değişkenine oluştur.",
+     "examples": [
+      {
+       "in": "r = 10; d = 90;",
+       "out": "z = 6.1232e-16 + 10i"
+      },
+      {
+       "in": "r = 2; d = 0;",
+       "out": "z = 2"
+      }
+     ],
+     "code": "% r ve d hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "r = 10; d = 90;",
+       "vars": {
+        "z": "6.12323399573677e-16+10i"
+       }
+      },
+      {
+       "setup": "r = 2; d = 0;",
+       "vars": {
+        "z": "2"
+       }
+      },
+      {
+       "setup": "r = 5; d = -30;",
+       "hidden": true,
+       "vars": {
+        "z": "4.33012701892219-2.5i"
+       }
+      }
+     ],
+     "hints": [
+      "Euler: e^(iθ) = cosθ + i·sinθ. θ hangi birimde olmalı?",
+      "`r * exp(1i * d * pi / 180)`"
+     ],
+     "why": "Sanal birim için `1i` yazmak en güvenlisidir, `i` bir döngü değişkeni olarak kullanılmış olabilir.",
+     "solution": "z = r * exp(1i * d * pi / 180);\n"
+    },
+    {
+     "id": "faz-carpim",
+     "type": "output",
+     "title": "i’nin karesi",
+     "difficulty": "Kolay",
+     "subtopic": "Karmaşık sayılar",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "z = (1 + 2i) * (3 - 1i);\ndisp(real(z))\ndisp(imag(z))\n",
+     "answer": "5\n5",
+     "hints": [
+      "Dağıt: 3 - i + 6i - 2i²",
+      "i² = -1"
+     ],
+     "why": "3 + 5i + 2 = 5 + 5i. Karmaşık sayılarla dört işlem, sıradan sayılarla aynı işaretlerle yapılır."
+    },
+    {
+     "id": "faz-1i",
+     "type": "mcq",
+     "title": "Neden 1i?",
+     "difficulty": "Orta",
+     "subtopic": "Karmaşık sayılar",
+     "body": "Bir betikte `for i = 1:3 ... end` döngüsünden sonra `z = 2 + 3*i` yazıldı. `z` ne olur?",
+     "code": "for i = 1:3\nend\nz = 2 + 3*i;\n",
+     "options": [
+      "2 + 3i karmaşık sayısı",
+      "11",
+      "Hata verir",
+      "5"
+     ],
+     "answer": 1,
+     "hints": [
+      "Döngü bitince `i` değişkeni silinir mi?",
+      "i’nin son değeri 3."
+     ],
+     "why": "`i` artık 3 değerini taşıyan sıradan bir değişkendir. `3i` ya da `1i` diye bitişik yazılan sanal birim ise hiçbir zaman değişmez."
+    },
+    {
+     "id": "faz-empedans",
+     "type": "script",
+     "title": "Seri RLC empedansı",
+     "difficulty": "Orta",
+     "subtopic": "Empedans",
+     "body": "`R` (ohm), `L` (H), `C` (F) seri bağlı ve frekans `f` (Hz). Toplam empedansı `Z` karmaşık sayısına hesapla: R + iωL + 1/(iωC), ω = 2πf.",
+     "examples": [
+      {
+       "in": "R = 100; L = 0.1; C = 1e-5; f = 50;",
+       "out": "Z = 100 - 286.89i"
+      },
+      {
+       "in": "R = 10; L = 0.01; C = 1e-6; f = 1000;",
+       "out": "Z = 10 - 96.323i"
+      }
+     ],
+     "code": "% R, L, C ve f hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "R = 100; L = 0.1; C = 1e-5; f = 50;",
+       "vars": {
+        "Z": "100-286.893959647893i"
+       }
+      },
+      {
+       "setup": "R = 10; L = 0.01; C = 1e-6; f = 1000;",
+       "vars": {
+        "Z": "10-96.3230900200995i"
+       }
+      },
+      {
+       "setup": "R = 50; L = 0.2; C = 2e-6; f = 60;",
+       "hidden": true,
+       "vars": {
+        "Z": "50-1250.89296874631i"
+       }
+      }
+     ],
+     "hints": [
+      "Önce açısal frekansı hesapla.",
+      "Bobin 1i*w*L, kondansatör 1/(1i*w*C). Paydayı paranteze al."
+     ],
+     "why": "Kondansatörün empedansı eksi, bobininki artı sanal kısım verir. Eşit oldukları frekansta birbirini götürürler, buna rezonans denir.",
+     "solution": "w = 2 * pi * f;\nZ = R + 1i * w * L + 1 / (1i * w * C);\n"
+    },
+    {
+     "id": "faz-toplam",
+     "type": "script",
+     "title": "İki sinüsü topla",
+     "difficulty": "Orta",
+     "subtopic": "Fazör",
+     "body": "v1 = `A1`·cos(ωt + `d1`) ve v2 = `A2`·cos(ωt + `d2`) aynı frekansta, açılar derece. Toplamın genliğini `A`, açısını (derece) `d` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "A1 = 3; d1 = 0; A2 = 4; d2 = 90;",
+       "out": "A = 5\nd = 53.13"
+      },
+      {
+       "in": "A1 = 1; d1 = 0; A2 = 1; d2 = 60;",
+       "out": "A = 1.7321\nd = 30"
+      }
+     ],
+     "code": "% A1, d1, A2 ve d2 hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "A1 = 3; d1 = 0; A2 = 4; d2 = 90;",
+       "vars": {
+        "A": "5",
+        "d": "53.130102354156"
+       }
+      },
+      {
+       "setup": "A1 = 1; d1 = 0; A2 = 1; d2 = 60;",
+       "vars": {
+        "A": "1.73205080756888",
+        "d": "30"
+       }
+      },
+      {
+       "setup": "A1 = 10; d1 = 45; A2 = 5; d2 = -120;",
+       "hidden": true,
+       "vars": {
+        "A": "5.32986091479817",
+        "d": "30.9480868857739"
+       }
+      }
+     ],
+     "hints": [
+      "Her sinüsü bir karmaşık sayıya çevir: genlik ve açı.",
+      "Karmaşık sayıları topla, sonucun genliğini ve açısını al."
+     ],
+     "why": "Genlikler doğrudan toplanmaz: 3 ile 4’ün toplamı burada 5. Fazörler, aynı frekanstaki sinüslerin trigonometri yazmadan toplanmasını sağlar.",
+     "solution": "V = A1 * exp(1i * d1 * pi / 180) + A2 * exp(1i * d2 * pi / 180);\nA = abs(V);\nd = angle(V) * 180 / pi;\n"
+    },
+    {
+     "id": "faz-akim",
+     "type": "script",
+     "title": "Akımın genliği ve gecikmesi",
+     "difficulty": "Orta",
+     "subtopic": "Empedans",
+     "body": "Genliği `Vm` volt olan sinüs kaynağı (açısı 0) `Z` empedansına bağlı. Akımın genliğini `Im`, derece olarak açısını `d` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "Vm = 10; Z = 3 + 4i;",
+       "out": "Im = 2\nd = -53.13"
+      },
+      {
+       "in": "Vm = 5; Z = 100;",
+       "out": "Im = 0.05\nd = 0"
+      }
+     ],
+     "code": "% Vm ve Z hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "Vm = 10; Z = 3 + 4i;",
+       "vars": {
+        "Im": "2",
+        "d": "-53.130102354156"
+       }
+      },
+      {
+       "setup": "Vm = 5; Z = 100;",
+       "vars": {
+        "Im": "0.05",
+        "d": "0"
+       }
+      },
+      {
+       "setup": "Vm = 325; Z = 50 - 50i;",
+       "hidden": true,
+       "vars": {
+        "Im": "4.59619407771256",
+        "d": "45"
+       }
+      }
+     ],
+     "hints": [
+      "Ohm yasası karmaşık sayılarla da geçerli.",
+      "I = V / Z, sonra `abs` ve `angle`."
+     ],
+     "why": "Empedansın açısı artıysa (bobin) akım geride kalır, eksiyse (kondansatör) öne geçer.",
+     "solution": "I = Vm / Z;\nIm = abs(I);\nd = angle(I) * 180 / pi;\n"
+    },
+    {
+     "id": "faz-tirnak",
+     "type": "truefalse",
+     "title": "Tek tırnak ve karmaşık sayılar",
+     "difficulty": "Orta",
+     "subtopic": "Karmaşık sayılar",
+     "body": "Karmaşık elemanlı bir `z` satır vektörü için `z'` yalnızca satırı sütuna çevirir.",
+     "code": "z = [1+2i, 3];\ny = z';\n",
+     "answer": 1,
+     "hints": [
+      "`'` matematikte hangi işlemin karşılığı?",
+      "İlk elemanın sanal kısmının işaretine bak."
+     ],
+     "why": "`z'` hem çevirir hem **eşleniğini** alır. Yalnızca çevirmek için noktalı hali kullanılır: `z.'`"
+    },
+    {
+     "id": "faz-dalga",
+     "type": "script",
+     "title": "Fazörden zaman işaretine",
+     "difficulty": "Orta",
+     "subtopic": "Fazör",
+     "body": "`V` karmaşık fazörü, `f` frekansı ve `t` zaman vektörü hazır geliyor. v(t) = gerçek kısım( V · e^(iωt) ) işaretini `v` vektörüne hesapla.",
+     "examples": [
+      {
+       "in": "V = 5; f = 1; t = 0:0.25:1;",
+       "out": "v = [5 3.0616e-16 -5 -9.1849e-16 5]"
+      },
+      {
+       "in": "V = 3 + 4i; f = 50; t = linspace(0, 0.02, 5);",
+       "out": "v = [3 -4 -3 4 3]"
+      }
+     ],
+     "code": "% V, f ve t hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "V = 5; f = 1; t = 0:0.25:1;",
+       "vars": {
+        "v": "[5 3.06161699786838e-16 -5 -9.18485099360515e-16 5]"
+       }
+      },
+      {
+       "setup": "V = 3 + 4i; f = 50; t = linspace(0, 0.02, 5);",
+       "vars": {
+        "v": "[3 -4 -3 4 3]"
+       }
+      },
+      {
+       "setup": "V = -2i; f = 2; t = [0 0.1 0.2];",
+       "hidden": true,
+       "vars": {
+        "v": "[0 1.90211303259031 1.17557050458495]"
+       }
+      }
+     ],
+     "hints": [
+      "Fazörü dönen bir oka çevirip gölgesini alıyorsun.",
+      "`real(V * exp(1i * w * t))`"
+     ],
+     "why": "Sonuç, genliği abs(V) ve başlangıç açısı angle(V) olan bir kosinüstür.",
+     "solution": "v = real(V * exp(1i * 2 * pi * f * t));\n"
+    },
+    {
+     "id": "faz-guc",
+     "type": "script",
+     "title": "Karmaşık güç",
+     "difficulty": "Zor",
+     "subtopic": "Güç",
+     "body": "`V` ve `I` tepe değerli fazörler. Karmaşık gücü S = V · I* / 2 ile hesapla (I* eşlenik). Gerçek gücü `P`, tepkin gücü `Q`, güç çarpanını `pf` (P / |S|) değişkenine koy.",
+     "examples": [
+      {
+       "in": "V = 10; I = 2;",
+       "out": "P = 10\nQ = 0\npf = 1"
+      },
+      {
+       "in": "V = 325; I = 4 - 3i;",
+       "out": "P = 650\nQ = 487.5\npf = 0.8"
+      }
+     ],
+     "code": "% V ve I hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "V = 10; I = 2;",
+       "vars": {
+        "P": "10",
+        "Q": "0",
+        "pf": "1"
+       }
+      },
+      {
+       "setup": "V = 325; I = 4 - 3i;",
+       "vars": {
+        "P": "650",
+        "Q": "487.5",
+        "pf": "0.8"
+       }
+      },
+      {
+       "setup": "V = 100i; I = 1 + 1i;",
+       "hidden": true,
+       "vars": {
+        "P": "50",
+        "Q": "50",
+        "pf": "0.707106781186547"
+       }
+      }
+     ],
+     "hints": [
+      "Eşlenik `conj`.",
+      "`real(S)` ve `imag(S)`"
+     ],
+     "why": "Eşlenik alınmasaydı açılar toplanırdı, oysa güç gerilim ile akım arasındaki açı **farkına** bağlıdır.",
+     "solution": "S = V * conj(I) / 2;\nP = real(S);\nQ = imag(S);\npf = P / abs(S);\n"
+    },
+    {
+     "id": "faz-hangi-ceyrek",
+     "type": "read",
+     "title": "Açı hangi değer?",
+     "difficulty": "Kolay",
+     "subtopic": "Genlik ve açı",
+     "body": "`angle(-1 - 1i) * 180 / pi` kaçtır?",
+     "code": "a = angle(-1 - 1i) * 180 / pi;\n",
+     "options": [
+      "45",
+      "135",
+      "-135",
+      "-45"
+     ],
+     "answer": 2,
+     "hints": [
+      "Nokta hangi bölgede: sol alt.",
+      "`angle` -180 ile 180 arasında bir değer verir."
+     ],
+     "why": "Sol alt bölge -90 ile -180 arasındadır. 225 derece ile -135 aynı yöndür."
+    },
+    {
+     "id": "faz-kok",
+     "type": "script",
+     "title": "Karmaşık kökler",
+     "difficulty": "Orta",
+     "subtopic": "Karmaşık sayılar",
+     "body": "x² + 2x + 5 = 0 denkleminin sanal kısmı artı olan kökünü `z` değişkenine koy.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "vars": {
+        "z": "-1+2i"
+       }
+      }
+     ],
+     "hints": [
+      "`roots` karmaşık kökleri de verir.",
+      "Mantıksal indeksle sanal kısmı artı olanı seç."
+     ],
+     "why": "Gerçek katsayılı polinomların karmaşık kökleri hep eşlenik çiftler halinde gelir: -1 ± 2i.",
+     "solution": "r = roots([1 2 5]);\nz = r(imag(r) > 0);\n",
+     "extra": true
+    },
+    {
+     "id": "faz-paralel",
+     "type": "script",
+     "title": "Paralel empedans",
+     "difficulty": "Orta",
+     "subtopic": "Empedans",
+     "body": "`Z1` ve `Z2` empedansları paralel. Eşdeğerini `Z`, genliğini `m` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "Z1 = 100; Z2 = 100i;",
+       "out": "Z = 50 + 50i\nm = 70.711"
+      },
+      {
+       "in": "Z1 = 10 + 5i; Z2 = 10 - 5i;",
+       "out": "Z = 6.25\nm = 6.25"
+      }
+     ],
+     "code": "% Z1 ve Z2 hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "Z1 = 100; Z2 = 100i;",
+       "vars": {
+        "Z": "50+50i",
+        "m": "70.7106781186548"
+       }
+      },
+      {
+       "setup": "Z1 = 10 + 5i; Z2 = 10 - 5i;",
+       "vars": {
+        "Z": "6.25",
+        "m": "6.25"
+       }
+      },
+      {
+       "setup": "Z1 = 50; Z2 = -20i;",
+       "hidden": true,
+       "vars": {
+        "Z": "6.89655172413793-17.2413793103448i",
+        "m": "18.5695338177052"
+       }
+      }
+     ],
+     "hints": [
+      "Direnç formülünün aynısı.",
+      "Z1·Z2 / (Z1 + Z2)"
+     ],
+     "why": "100 ohm direnç ile 100 ohm’luk bobin paralelken genlik 50 değil 70.7 olur, çünkü akımlar aynı anda tepeye çıkmaz.",
+     "solution": "Z = Z1 * Z2 / (Z1 + Z2);\nm = abs(Z);\n",
+     "extra": true
+    },
+    {
+     "id": "faz-real-imag",
+     "type": "output",
+     "title": "Parçalarını al",
+     "difficulty": "Kolay",
+     "subtopic": "Karmaşık sayılar",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "z = 4 - 7i;\ndisp(real(z))\ndisp(imag(z))\ndisp(imag(conj(z)))\n",
+     "answer": "4\n-7\n7",
+     "hints": [
+      "Sanal kısım işaretiyle birlikte gelir.",
+      "Eşlenik, sanal kısmın işaretini değiştirir."
+     ],
+     "why": "`imag` sanal birimi değil önündeki gerçek sayıyı verir. z çarpı eşleniği genliğin karesidir: 65.",
+     "extra": true
+    },
+    {
+     "id": "faz-duzlem",
+     "type": "plot",
+     "title": "Karmaşık düzlemde göster",
+     "difficulty": "Orta",
+     "subtopic": "Karteziyen ve kutupsal",
+     "body": "`z` karmaşık vektörü hazır geliyor. Noktaları karmaşık düzlemde kırmızı dairelerle göster: yatayda gerçek, dikeyde sanal kısım. Eksen adları `Re` ve `Im`, ızgara açık.",
+     "code": "% z hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "xlabel": "Re",
+        "ylabel": "Im",
+        "grid": true,
+        "items": [
+         {
+          "x": "[1 -1 0 2]",
+          "y": "[1 2 -1 0]",
+          "style": "none",
+          "marker": "o",
+          "color": "r"
+         }
+        ]
+       },
+       "setup": "z = [1+1i, -1+2i, -1i, 2];"
+      }
+     ],
+     "hints": [
+      "Her sayı bir nokta: (gerçek, sanal).",
+      "`plot(real(z), imag(z), ...)`"
+     ],
+     "why": "`plot(z)` yazmak da karmaşık vektörlerde aynı işi yapar, ama eksenleri açıkça yazmak daha okunaklı.",
+     "solution": "plot(real(z), imag(z), 'ro')\nxlabel('Re')\nylabel('Im')\ngrid on\n",
+     "extra": true
+    },
+    {
+     "id": "faz-birim-kokler",
+     "type": "script",
+     "title": "Birim çemberde eşit aralık",
+     "difficulty": "Zor",
+     "subtopic": "Karteziyen ve kutupsal",
+     "body": "z^`n` = 1 denkleminin `n` kökünü 1xn `z` satır vektörüne koy: z(k) = e^(2πi(k-1)/n), k = 1...n.",
+     "examples": [
+      {
+       "in": "n = 2;",
+       "out": "z = [1 + 0i, -1 + 1.2246e-16i]"
+      },
+      {
+       "in": "n = 4;",
+       "out": "z = [1 + 0i, 6.1232e-17 + 1i, -1 + 1.2246e-16i, -1.837e-16 - 1i]"
+      }
+     ],
+     "code": "% n hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "n = 2;",
+       "vars": {
+        "z": "[1+0i -1+1.22464679914735e-16i]"
+       }
+      },
+      {
+       "setup": "n = 4;",
+       "vars": {
+        "z": "[1+0i 6.12323399573677e-17+1i -1+1.22464679914735e-16i -1.83697019872103e-16-1i]"
+       }
+      },
+      {
+       "setup": "n = 7;",
+       "hidden": true,
+       "vars": {
+        "z": "[1+0i 0.623489801858734+0.78183148246803i -0.222520933956314+0.974927912181824i -0.900968867902419+0.433883739117558i -0.900968867902419-0.433883739117558i -0.222520933956315-0.974927912181824i 0.623489801858733-0.78183148246803i]"
+       }
+      }
+     ],
+     "hints": [
+      "Açılar 0’dan başlayıp 2π/n artıyor.",
+      "Bütün açıları bir vektörde oluşturup `exp` uygula."
+     ],
+     "why": "Kökler birim çemberi n eşit parçaya böler. Fourier dönüşümünün temelinde bu sayılar vardır.",
+     "solution": "z = exp(2i * pi * (0:n-1) / n);\n",
+     "extra": true
+    },
+    {
+     "id": "faz-kompanze",
+     "type": "script",
+     "title": "Güç çarpanını düzelt",
+     "difficulty": "Zor",
+     "subtopic": "Güç",
+     "body": "Etkin gerilimi `V`, frekansı `f` olan şebekeye gerçek gücü `P`, tepkin gücü `Q` olan bobinli bir yük bağlı. Tepkin gücü tamamen götürecek paralel kondansatörü `C` (farad), düzeltmeden önceki güç çarpanını `pf` değişkenine hesapla. Kondansatörün tepkin gücü V² · ωC.",
+     "examples": [
+      {
+       "in": "V = 230; f = 50; P = 1000; Q = 1000;",
+       "out": "C = 6.0172e-05\npf = 0.70711"
+      },
+      {
+       "in": "V = 230; f = 50; P = 3000; Q = 4000;",
+       "out": "C = 0.00024069\npf = 0.6"
+      }
+     ],
+     "code": "% V, f, P ve Q hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "V = 230; f = 50; P = 1000; Q = 1000;",
+       "vars": {
+        "C": "0.0000601720011689585",
+        "pf": "0.707106781186547"
+       }
+      },
+      {
+       "setup": "V = 230; f = 50; P = 3000; Q = 4000;",
+       "vars": {
+        "C": "0.000240688004675834",
+        "pf": "0.6"
+       }
+      },
+      {
+       "setup": "V = 120; f = 60; P = 500; Q = 200;",
+       "hidden": true,
+       "vars": {
+        "C": "0.0000368414220120128",
+        "pf": "0.928476690885259"
+       }
+      }
+     ],
+     "hints": [
+      "V² · ωC = Q eşitliğinden C’yi çek.",
+      "Görünen güç |P + iQ|."
+     ],
+     "why": "Kondansatör, bobinin istediği tepkin gücü yerinde sağlar. Hattan çekilen akım ve kayıp azalır, yükün gerçek gücü değişmez.",
+     "solution": "pf = P / abs(P + 1i * Q);\nC = Q / (2 * pi * f * V ^ 2);\n",
+     "extra": true
+    },
+    {
+     "id": "faz-toplama-kosul",
+     "type": "mcq",
+     "title": "Fazör ne zaman işe yaramaz?",
+     "difficulty": "Orta",
+     "subtopic": "Fazör",
+     "body": "5·cos(100t) ile 3·cos(200t) işaretlerini fazörle toplayabilir misin?",
+     "code": "t = linspace(0, 0.2, 200);\nv = 5 * cos(100 * t) + 3 * cos(200 * t);\n",
+     "options": [
+      "Evet, sonuç 8·cos(150t)",
+      "Hayır, frekansları farklı",
+      "Evet, ama açılar derece olmalı",
+      "Hayır, genlikleri farklı"
+     ],
+     "answer": 1,
+     "hints": [
+      "Fazör yazarken hangi bilgi atılıyor, herkeste ortak kabul ediliyor?",
+      "İki ok farklı hızda dönüyorsa aralarındaki açı sabit kalır mı?"
+     ],
+     "why": "Fazör, ortak bir frekansı varsayar. Farklı frekanslarda toplam tek bir sinüs değildir, zaman vektörüyle toplamak ya da her frekansı ayrı ele almak gerekir.",
+     "extra": true
+    }
+   ]
+  },
+  {
+   "id": "devreler",
+   "questions": [
+    {
+     "id": "dev-bolucu",
+     "type": "script",
+     "title": "Gerilim bölücü",
+     "difficulty": "Kolay",
+     "subtopic": "Temel devreler",
+     "body": "`E` volt kaynak, seri bağlı `R1` ve `R2` dirençleri. `R2` üzerindeki gerilimi `V2`, devre akımını `I` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "E = 12; R1 = 1000; R2 = 2000;",
+       "out": "I = 0.004\nV2 = 8"
+      },
+      {
+       "in": "E = 5; R1 = 220; R2 = 220;",
+       "out": "I = 0.011364\nV2 = 2.5"
+      }
+     ],
+     "code": "% E, R1 ve R2 hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "E = 12; R1 = 1000; R2 = 2000;",
+       "vars": {
+        "I": "0.004",
+        "V2": "8"
+       }
+      },
+      {
+       "setup": "E = 5; R1 = 220; R2 = 220;",
+       "vars": {
+        "I": "0.0113636363636364",
+        "V2": "2.5"
+       }
+      },
+      {
+       "setup": "E = 9; R1 = 4700; R2 = 330;",
+       "hidden": true,
+       "vars": {
+        "I": "0.00178926441351889",
+        "V2": "0.590457256461233"
+       }
+      }
+     ],
+     "hints": [
+      "Seri dirençlerde akım aynı.",
+      "Önce akım, sonra Ohm yasası."
+     ],
+     "why": "V2 = E · R2 / (R1 + R2). Büyük dirençte gerilimin büyük kısmı düşer.",
+     "solution": "I = E / (R1 + R2);\nV2 = I * R2;\n"
+    },
+    {
+     "id": "dev-dugum",
+     "type": "script",
+     "title": "Tek düğüm",
+     "difficulty": "Orta",
+     "subtopic": "Düğüm yöntemi",
+     "body": "Bir düğüme üç kol bağlı: `R1` üzerinden `E1` kaynağı, `R2` üzerinden `E2` kaynağı, `R3` üzerinden toprak. Düğüm gerilimini `V` değişkenine hesapla: (V - E1)/R1 + (V - E2)/R2 + V/R3 = 0.",
+     "examples": [
+      {
+       "in": "E1 = 10; E2 = 5; R1 = 1000; R2 = 1000; R3 = 1000;",
+       "out": "V = 5"
+      },
+      {
+       "in": "E1 = 12; E2 = 0; R1 = 100; R2 = 200; R3 = 300;",
+       "out": "V = 6.5455"
+      }
+     ],
+     "code": "% E1, E2, R1, R2 ve R3 hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "E1 = 10; E2 = 5; R1 = 1000; R2 = 1000; R3 = 1000;",
+       "vars": {
+        "V": "5"
+       }
+      },
+      {
+       "setup": "E1 = 12; E2 = 0; R1 = 100; R2 = 200; R3 = 300;",
+       "vars": {
+        "V": "6.54545454545454"
+       }
+      },
+      {
+       "setup": "E1 = 9; E2 = 3; R1 = 47; R2 = 330; R3 = 1e6;",
+       "hidden": true,
+       "vars": {
+        "V": "8.25164991222775"
+       }
+      }
+     ],
+     "hints": [
+      "V’li terimleri sola, kaynakları sağa topla.",
+      "V · (1/R1 + 1/R2 + 1/R3) = E1/R1 + E2/R2"
+     ],
+     "why": "İletkenliklerin toplamı çarpı düğüm gerilimi, düğüme giren kaynak akımlarına eşittir. Birden çok düğümde bu satırlar matris olur.",
+     "solution": "G = 1 / R1 + 1 / R2 + 1 / R3;\nV = (E1 / R1 + E2 / R2) / G;\n"
+    },
+    {
+     "id": "dev-iki-dugum",
+     "type": "script",
+     "title": "İki düğümlü devre",
+     "difficulty": "Zor",
+     "subtopic": "Düğüm yöntemi",
+     "body": "`E` kaynağı `R1` ile 1. düğüme bağlı. 1. düğümden toprağa `R2`, 1. düğümden 2. düğüme `R3`, 2. düğümden toprağa `R4` var. İletkenlik matrisini kurup düğüm gerilimlerini 2x1 `V` vektörüne hesapla.",
+     "examples": [
+      {
+       "in": "E = 10; R1 = 1000; R2 = 1000; R3 = 1000; R4 = 1000;",
+       "out": "V = [4; 2]"
+      }
+     ],
+     "code": "% E, R1, R2, R3 ve R4 hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "E = 10; R1 = 1000; R2 = 1000; R3 = 1000; R4 = 1000;",
+       "vars": {
+        "V": "[4; 2]"
+       }
+      },
+      {
+       "setup": "E = 5; R1 = 100; R2 = 220; R3 = 330; R4 = 470;",
+       "hidden": true,
+       "vars": {
+        "V": "[3.16546762589928; 1.85971223021583]"
+       }
+      }
+     ],
+     "hints": [
+      "1. düğüm: (V1 - E)/R1 + V1/R2 + (V1 - V2)/R3 = 0",
+      "2. düğüm: (V2 - V1)/R3 + V2/R4 = 0. V1 ve V2 katsayılarını topla."
+     ],
+     "why": "Köşegende o düğüme bağlı bütün iletkenlikler, köşegen dışında iki düğüm arasındaki iletkenliğin eksilisi vardır. Matris bu yüzden simetriktir.",
+     "solution": "G = [1/R1 + 1/R2 + 1/R3, -1/R3; -1/R3, 1/R3 + 1/R4];\nJ = [E / R1; 0];\nV = G \\ J;\n"
+    },
+    {
+     "id": "dev-cevre",
+     "type": "script",
+     "title": "Çevre akımları",
+     "difficulty": "Zor",
+     "subtopic": "Çevre yöntemi",
+     "body": "İki çevreli devre: `E1`, `R1` ve ortak `R3` birinci çevrede; `R2`, ortak `R3` ve `E2` ikinci çevrede. Denklemler: (R1 + R3)·I1 - R3·I2 = E1 ve -R3·I1 + (R2 + R3)·I2 = -E2. Akımları 2x1 `I` vektörüne, ortak koldaki akımı (I1 - I2) `I3` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "E1 = 10; E2 = 5; R1 = 100; R2 = 100; R3 = 200;",
+       "out": "I = [0.04; 0.01]\nI3 = 0.03"
+      }
+     ],
+     "code": "% E1, E2, R1, R2 ve R3 hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "E1 = 10; E2 = 5; R1 = 100; R2 = 100; R3 = 200;",
+       "vars": {
+        "I": "[0.04; 0.00999999999999999]",
+        "I3": "0.03"
+       }
+      },
+      {
+       "setup": "E1 = 12; E2 = 9; R1 = 47; R2 = 68; R3 = 150;",
+       "hidden": true,
+       "vars": {
+        "I": "[0.0619192017998631; 0.00132055169715349]",
+        "I3": "0.0605986501027096"
+       }
+      }
+     ],
+     "hints": [
+      "Denklemler hazır verilmiş, matrise dökmen yeterli.",
+      "Sağ taraf `[E1; -E2]`."
+     ],
+     "why": "Direnç matrisi de simetriktir. Akımlardan biri eksi çıkarsa seçtiğin yön gerçekte terstir, sonuç yine doğrudur.",
+     "solution": "A = [R1 + R3, -R3; -R3, R2 + R3];\nb = [E1; -E2];\nI = A \\ b;\nI3 = I(1) - I(2);\n"
+    },
+    {
+     "id": "dev-seri-paralel",
+     "type": "output",
+     "title": "Eşdeğer direnç",
+     "difficulty": "Kolay",
+     "subtopic": "Temel devreler",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "R1 = 60;\nR2 = 40;\nR3 = 40;\np = R2 * R3 / (R2 + R3);\nRe = R1 + p;\ndisp(Re)\ndisp(8 / Re * 1000)\n",
+     "answer": "80\n100",
+     "hints": [
+      "40 ile 40 paralel: 20.",
+      "8 V / 80 ohm = 0.1 A"
+     ],
+     "why": "Paralel kol 20 ohm, seriyle birlikte 80 ohm. 8 V’ta 0.1 A yani 100 mA akar."
+    },
+    {
+     "id": "dev-maks-guc",
+     "type": "script",
+     "title": "En çok güç",
+     "difficulty": "Orta",
+     "subtopic": "Güç ve verim",
+     "body": "İç direnci `Ri`, gerilimi `E` olan kaynağa `RL` satır vektöründeki yükler tek tek bağlanıyor. Her yükteki gücü `P` vektörüne, en çok güç alan yükün değerini `Rm` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "E = 10; Ri = 50; RL = [10 25 50 100 200];",
+       "out": "P = [0.27778 0.44444 0.5 0.44444 0.32]\nRm = 50"
+      },
+      {
+       "in": "E = 5; Ri = 8; RL = [2 4 8 16];",
+       "out": "P = [0.5 0.69444 0.78125 0.69444]\nRm = 8"
+      }
+     ],
+     "code": "% E, Ri ve RL hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "E = 10; Ri = 50; RL = [10 25 50 100 200];",
+       "vars": {
+        "P": "[0.277777777777778 0.444444444444444 0.5 0.444444444444444 0.32]",
+        "Rm": "50"
+       }
+      },
+      {
+       "setup": "E = 5; Ri = 8; RL = [2 4 8 16];",
+       "vars": {
+        "P": "[0.5 0.694444444444445 0.78125 0.694444444444445]",
+        "Rm": "8"
+       }
+      },
+      {
+       "setup": "E = 12; Ri = 100; RL = 10:10:300;",
+       "hidden": true,
+       "vars": {
+        "P": "[0.11900826446281 0.2 0.255621301775148 0.293877551020408 0.32 0.3375 0.34878892733564 0.355555555555556 0.359002770083102 0.36 0.359183673469388 0.35702479338843 0.353875236294896 0.35 0.3456 0.340828402366864 0.335802469135802 0.330612244897959 0.325326991676576 0.32 0.314672216441207 0.309375 0.304132231404959 0.298961937716263 0.293877551020408 0.288888888888889 0.28400292184076 0.279224376731302 0.274556213017752 0.27]",
+        "Rm": "100"
+       }
+      }
+     ],
+     "hints": [
+      "Akım her yük için ayrı: E ./ (Ri + RL).",
+      "P = I² · RL, noktalı işaretlerle. Yer için `max`’ın ikinci sonucu."
+     ],
+     "why": "En çok güç yük iç dirence eşitken aktarılır. O noktada verim ise yalnızca %50’dir.",
+     "solution": "I = E ./ (Ri + RL);\nP = I .^ 2 .* RL;\n[p, k] = max(P);\nRm = RL(k);\n"
+    },
+    {
+     "id": "dev-toplamsallik",
+     "type": "mcq",
+     "title": "Kaynakları tek tek almak",
+     "difficulty": "Kolay",
+     "subtopic": "Toplamsallık",
+     "body": "Toplamsallık (süperpozisyon) yönteminde bir gerilim kaynağını devre dışı bırakmak için ne yaparsın?",
+     "code": "E1 = 10; E2 = 5;\nR1 = 100; R2 = 100; R3 = 100;\n",
+     "options": [
+      "Yerine açık devre koyarım",
+      "Yerine kısa devre (0 V) koyarım",
+      "Yerine 1 ohm koyarım",
+      "Direncini sonsuz yaparım"
+     ],
+     "answer": 1,
+     "hints": [
+      "Gerilimi 0 olan bir kaynak nasıl davranır?",
+      "Akım kaynağı için cevap farklı olurdu."
+     ],
+     "why": "0 V’luk kaynak bir teldir. Akım kaynağını kapatmak ise 0 A, yani açık devre demektir."
+    },
+    {
+     "id": "dev-thevenin",
+     "type": "script",
+     "title": "Thévenin eşdeğeri",
+     "difficulty": "Orta",
+     "subtopic": "Eşdeğer devre",
+     "body": "`E` kaynağı, `R1` ve `R2` bir gerilim bölücü. Çıkış `R2` uçlarından alınıyor. Thévenin gerilimini `Vth`, direncini `Rth` ve uçlara `RL` bağlanınca yük gerilimini `VL` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "E = 12; R1 = 1000; R2 = 1000; RL = 1000;",
+       "out": "Vth = 6\nRth = 500\nVL = 4"
+      },
+      {
+       "in": "E = 10; R1 = 100; R2 = 300; RL = 75;",
+       "out": "Vth = 7.5\nRth = 75\nVL = 3.75"
+      }
+     ],
+     "code": "% E, R1, R2 ve RL hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "E = 12; R1 = 1000; R2 = 1000; RL = 1000;",
+       "vars": {
+        "Vth": "6",
+        "Rth": "500",
+        "VL": "4"
+       }
+      },
+      {
+       "setup": "E = 10; R1 = 100; R2 = 300; RL = 75;",
+       "vars": {
+        "Vth": "7.5",
+        "Rth": "75",
+        "VL": "3.75"
+       }
+      },
+      {
+       "setup": "E = 5; R1 = 2200; R2 = 3300; RL = 1e4;",
+       "hidden": true,
+       "vars": {
+        "Vth": "3",
+        "Rth": "1320",
+        "VL": "2.65017667844523"
+       }
+      }
+     ],
+     "hints": [
+      "Vth, yük yokken çıkış gerilimi.",
+      "Rth için kaynağı kısa devre yap: R1 ile R2 paralel kalır."
+     ],
+     "why": "Eşdeğeri bir kez bulunca her yük için yeniden devre çözmezsin. Yük bağlanınca gerilimin düştüğüne dikkat et.",
+     "solution": "Vth = E * R2 / (R1 + R2);\nRth = R1 * R2 / (R1 + R2);\nVL = Vth * RL / (Rth + RL);\n"
+    },
+    {
+     "id": "dev-rc-dolum",
+     "type": "script",
+     "title": "Dolma eğrisi",
+     "difficulty": "Orta",
+     "subtopic": "Geçici rejim",
+     "body": "RC devresinde kondansatör 0’dan başlayıp `E` gerilimine doluyor: v = E·(1 - e^(-t/RC)). `t` vektörü için `v` değerlerini ve gerilimin E’nin %90’ına ulaştığı anı `t90` değişkenine (formülle) hesapla.",
+     "examples": [
+      {
+       "in": "E = 5; R = 1000; C = 1e-6; t = [0 0.001 0.002];",
+       "out": "v = [0 3.1606 4.3233]\nt90 = 0.0023026"
+      },
+      {
+       "in": "E = 12; R = 4700; C = 1e-5; t = 0:0.02:0.1;",
+       "out": "v = [0 4.1589 6.8765 8.6522 9.8125 10.571]\nt90 = 0.10822"
+      }
+     ],
+     "code": "% E, R, C ve t hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "E = 5; R = 1000; C = 1e-6; t = [0 0.001 0.002];",
+       "vars": {
+        "v": "[0 3.16060279414279 4.32332358381694]",
+        "t90": "0.00230258509299405"
+       }
+      },
+      {
+       "setup": "E = 12; R = 4700; C = 1e-5; t = 0:0.02:0.1;",
+       "vars": {
+        "v": "[0 4.15893446742701 6.87647427615799 8.65217492012762 9.8124570130941 10.5706110070292]",
+        "t90": "0.10822149937072"
+       }
+      },
+      {
+       "setup": "E = 3; R = 10; C = 0.1; t = 1;",
+       "hidden": true,
+       "vars": {
+        "v": "1.89636167648567",
+        "t90": "2.30258509299405"
+       }
+      }
+     ],
+     "hints": [
+      "0.9 = 1 - e^(-t/RC) eşitliğinden t’yi çek.",
+      "t = -RC · ln(0.1)"
+     ],
+     "why": "%90’a ulaşmak yaklaşık 2.3 zaman sabiti sürer. Doğal logaritma MATLAB’da `log`.",
+     "solution": "v = E * (1 - exp(-t / (R * C)));\nt90 = -R * C * log(1 - 0.9);\n"
+    },
+    {
+     "id": "dev-birim",
+     "type": "fix",
+     "title": "Birim karışması",
+     "difficulty": "Kolay",
+     "subtopic": "Güç ve verim",
+     "body": "Bir dirençten 20 mA akıyor ve üzerinde 5 V var. Güç 0.1 W olmalı ama betik 100 buluyor. Akımı amper olarak kullanıp düzelt. Değişken adları kalsın.",
+     "code": "I_mA = 20;\nV = 5;\nP = V * I_mA;\n",
+     "tests": [
+      {
+       "vars": {
+        "P": "0.1"
+       }
+      }
+     ],
+     "hints": [
+      "5 · 20 neyin birimi?",
+      "mA değerini 1000’e böl."
+     ],
+     "why": "V · mA = mW. Değişken adına birimi yazmak (`I_mA`) bu tür hataları görünür kılar.",
+     "solution": "I_mA = 20;\nV = 5;\nP = V * I_mA / 1000;\n"
+    },
+    {
+     "id": "dev-alcak",
+     "type": "script",
+     "title": "Alçak geçiren süzgeç",
+     "difficulty": "Orta",
+     "subtopic": "Frekans yanıtı",
+     "body": "RC alçak geçiren süzgeçte H = 1 / (1 + iωRC). `R`, `C` ve `f` frekans vektörü hazır geliyor. Kazancı dB olarak `K` vektörüne ve kesim frekansını (1 / (2πRC)) `fc` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "R = 1000; C = 1e-6; f = [10 100 1000];",
+       "out": "K = [-0.017112 -1.4451 -16.072]\nfc = 159.15"
+      },
+      {
+       "in": "R = 1600; C = 1e-7; f = 10 .^ (1:5);",
+       "out": "K = [-0.0004389 -0.043672 -3.0334 -20.089 -40.046]\nfc = 994.72"
+      }
+     ],
+     "code": "% R, C ve f hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "R = 1000; C = 1e-6; f = [10 100 1000];",
+       "vars": {
+        "K": "[-0.0171115043445809 -1.44507011620529 -16.0722352658055]",
+        "fc": "159.154943091895"
+       }
+      },
+      {
+       "setup": "R = 1600; C = 1e-7; f = 10 .^ (1:5);",
+       "vars": {
+        "K": "[-0.000438896450242259 -0.043671549977071 -3.03335936198134 -20.0887577216469 -40.0464267180749]",
+        "fc": "994.718394324346"
+       }
+      },
+      {
+       "setup": "R = 100; C = 1e-5; f = 159.155;",
+       "hidden": true,
+       "vars": {
+        "K": "-3.01030150952126",
+        "fc": "159.154943091895"
+       }
+      }
+     ],
+     "hints": [
+      "Önce karmaşık H, sonra genliği, sonra dB.",
+      "`20 * log10(abs(H))`. Vektöre bölerken nokta."
+     ],
+     "why": "Kesim frekansında kazanç -3.01 dB’dir. Üstünde her 10 katlık frekans artışında kazanç 20 dB düşer.",
+     "solution": "H = 1 ./ (1 + 2i * pi * f * R * C);\nK = 20 * log10(abs(H));\nfc = 1 / (2 * pi * R * C);\n"
+    },
+    {
+     "id": "dev-led",
+     "type": "script",
+     "title": "LED direnci",
+     "difficulty": "Kolay",
+     "subtopic": "Temel devreler",
+     "body": "`E` volt kaynak, üzerinde `Vd` volt düşen bir LED ve akımın `I_mA` miliamper olması isteniyor. Gereken seri direnci `R`, dirençte harcanan gücü `P` (W) değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "E = 5; Vd = 2; I_mA = 10;",
+       "out": "R = 300\nP = 0.03"
+      },
+      {
+       "in": "E = 12; Vd = 3.2; I_mA = 20;",
+       "out": "R = 440\nP = 0.176"
+      }
+     ],
+     "code": "% E, Vd ve I_mA hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "E = 5; Vd = 2; I_mA = 10;",
+       "vars": {
+        "R": "300",
+        "P": "0.03"
+       }
+      },
+      {
+       "setup": "E = 12; Vd = 3.2; I_mA = 20;",
+       "vars": {
+        "R": "440",
+        "P": "0.176"
+       }
+      },
+      {
+       "setup": "E = 3.3; Vd = 1.8; I_mA = 5;",
+       "hidden": true,
+       "vars": {
+        "R": "300",
+        "P": "0.0075"
+       }
+      }
+     ],
+     "hints": [
+      "Dirence kalan gerilim E - Vd.",
+      "Akımı ampere çevir."
+     ],
+     "why": "P, dirençte harcanan güçtür. 0.25 W’lık bir direnç için sınırın altında kalıp kalmadığına bakılır.",
+     "solution": "I = I_mA / 1000;\nR = (E - Vd) / I;\nP = (E - Vd) * I;\n",
+     "extra": true
+    },
+    {
+     "id": "dev-e12",
+     "type": "script",
+     "title": "En yakın standart direnç",
+     "difficulty": "Zor",
+     "subtopic": "Temel devreler",
+     "body": "Hesaplanan `R` için (1 ile 10 kΩ arası) E12 serisinden en yakın değeri `Rs` değişkenine bul. Seri: 10 12 15 18 22 27 33 39 47 56 68 82, bunların 10’un kuvvetleriyle çarpımları. Eşitlikte küçük olanı al.",
+     "examples": [
+      {
+       "in": "R = 300;",
+       "out": "Rs = 270"
+      },
+      {
+       "in": "R = 95;",
+       "out": "Rs = 100"
+      }
+     ],
+     "code": "% R hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "R = 300;",
+       "vars": {
+        "Rs": "270"
+       }
+      },
+      {
+       "setup": "R = 95;",
+       "vars": {
+        "Rs": "100"
+       }
+      },
+      {
+       "setup": "R = 5000;",
+       "hidden": true,
+       "vars": {
+        "Rs": "4700"
+       }
+      },
+      {
+       "setup": "R = 1.3;",
+       "hidden": true,
+       "vars": {
+        "Rs": "1.2"
+       }
+      }
+     ],
+     "hints": [
+      "Bütün olası değerleri tek bir vektörde topla.",
+      "Farkların mutlak değerinin en küçüğünün yerini bul."
+     ],
+     "why": "300 ohm hesaplanınca rafta 270 ve 330 vardır, ikisi de 30 uzaktadır ve küçük olan ilk sıradadır.",
+     "solution": "e = [10 12 15 18 22 27 33 39 47 56 68 82];\nhepsi = [e / 10, e, e * 10, e * 100, 10000];\n[u, k] = min(abs(hepsi - R));\nRs = hepsi(k);\n",
+     "extra": true
+    },
+    {
+     "id": "dev-bode",
+     "type": "plot",
+     "title": "Kazanç eğrisi",
+     "difficulty": "Orta",
+     "subtopic": "Frekans yanıtı",
+     "body": "R = 1000, C = 1e-7 için H = 1/(1 + iωRC) süzgecinin dB kazancını f = 10 .^ (1:0.1:6) frekanslarında logaritmik yatay eksenle çiz. Eksen adları `f (Hz)` ve `Kazanc (dB)`, ızgara açık.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "xlabel": "f (Hz)",
+        "ylabel": "Kazanc (dB)",
+        "grid": true,
+        "xscale": "log",
+        "items": [
+         {
+          "x": "10 .^ (1:0.1:6)",
+          "y": "-10 * log10(1 + (2 * pi * 10 .^ (1:0.1:6) * 1e-4) .^ 2)"
+         }
+        ]
+       }
+      }
+     ],
+     "hints": [
+      "Önce bütün frekanslarda H.",
+      "`semilogx(f, 20 * log10(abs(H)))`"
+     ],
+     "why": "Kesim frekansına kadar düz, sonra onlukta 20 dB düşen iki doğru görürsün. Bode diyagramı bu görünüştür.",
+     "solution": "f = 10 .^ (1:0.1:6);\nH = 1 ./ (1 + 2i * pi * f * 1000 * 1e-7);\nsemilogx(f, 20 * log10(abs(H)))\nxlabel('f (Hz)')\nylabel('Kazanc (dB)')\ngrid on\n",
+     "extra": true
+    },
+    {
+     "id": "dev-rezonans",
+     "type": "script",
+     "title": "Rezonans frekansı",
+     "difficulty": "Orta",
+     "subtopic": "Frekans yanıtı",
+     "body": "Seri RLC devresinde `R`, `L`, `C` ve `f` frekans vektörü hazır geliyor. Empedansın genliğinin en küçük olduğu frekansı `f` içinden bulup `fr` değişkenine koy. Formülle bulunan 1/(2π√(LC)) değerini de `f0` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "R = 10; L = 0.01; C = 1e-6; f = 100:100:5000;",
+       "out": "fr = 1600\nf0 = 1591.5"
+      }
+     ],
+     "code": "% R, L, C ve f hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "R = 10; L = 0.01; C = 1e-6; f = 100:100:5000;",
+       "vars": {
+        "fr": "1600",
+        "f0": "1591.54943091895"
+       }
+      },
+      {
+       "setup": "R = 50; L = 1e-3; C = 1e-7; f = 1000:500:40000;",
+       "hidden": true,
+       "vars": {
+        "fr": "16000",
+        "f0": "15915.4943091895"
+       }
+      }
+     ],
+     "hints": [
+      "Empedansı bütün frekanslarda hesapla, noktalı bölme gerekir.",
+      "`min(abs(Z))` ikinci sonuç olarak yeri verir."
+     ],
+     "why": "Rezonansta bobin ile kondansatör birbirini götürür, geriye yalnızca R kalır. Tarama sonucu, vektörün adımı kadar yaklaşıktır.",
+     "solution": "w = 2 * pi * f;\nZ = R + 1i * w * L + 1 ./ (1i * w * C);\n[m, k] = min(abs(Z));\nfr = f(k);\nf0 = 1 / (2 * pi * sqrt(L * C));\n",
+     "extra": true
+    },
+    {
+     "id": "dev-verim",
+     "type": "script",
+     "title": "Hattaki kayıp",
+     "difficulty": "Orta",
+     "subtopic": "Güç ve verim",
+     "body": "`P` watt güç `V` volt gerilimle, toplam direnci `Rh` olan bir hattan gönderiliyor. Hattaki kaybı `Pk` (W), yüke ulaşan gücün oranını `n` (0-1) değişkenine hesapla. Akım P / V.",
+     "examples": [
+      {
+       "in": "P = 1000; V = 100; Rh = 1;",
+       "out": "Pk = 100\nn = 0.9"
+      },
+      {
+       "in": "P = 1000; V = 1000; Rh = 1;",
+       "out": "Pk = 1\nn = 0.999"
+      }
+     ],
+     "code": "% P, V ve Rh hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "P = 1000; V = 100; Rh = 1;",
+       "vars": {
+        "Pk": "100",
+        "n": "0.9"
+       }
+      },
+      {
+       "setup": "P = 1000; V = 1000; Rh = 1;",
+       "vars": {
+        "Pk": "1",
+        "n": "0.999"
+       }
+      },
+      {
+       "setup": "P = 5e6; V = 34500; Rh = 10;",
+       "hidden": true,
+       "vars": {
+        "Pk": "210039.907582441",
+        "n": "0.957992018483512"
+       }
+      }
+     ],
+     "hints": [
+      "Kayıp akımın karesiyle artar.",
+      "n = (P - Pk) / P"
+     ],
+     "why": "Gerilimi 10 katına çıkarmak kaybı 100’de birine indirir. Enerji bu yüzden yüksek gerilimle taşınır.",
+     "solution": "I = P / V;\nPk = I ^ 2 * Rh;\nn = (P - Pk) / P;\n",
+     "extra": true
+    },
+    {
+     "id": "dev-matris-oku",
+     "type": "read",
+     "title": "Matristen devreyi oku",
+     "difficulty": "Orta",
+     "subtopic": "Düğüm yöntemi",
+     "body": "İletkenlik matrisi G = [0.03 -0.01; -0.01 0.02]. 1. ile 2. düğüm arasında kaç ohm’luk direnç var?",
+     "code": "G = [0.03 -0.01; -0.01 0.02];\n",
+     "options": [
+      "0.01 ohm",
+      "100 ohm",
+      "50 ohm",
+      "Bağlı değiller"
+     ],
+     "answer": 1,
+     "hints": [
+      "Köşegen dışındaki eleman iki düğüm arasındaki iletkenliğin eksilisi.",
+      "R = 1 / 0.01"
+     ],
+     "why": "G(1,2) = -1/R12 olduğu için R12 = 100 ohm. Köşegen dışı 0 olsaydı düğümler doğrudan bağlı olmazdı.",
+     "extra": true
+    },
+    {
+     "id": "dev-merdiven",
+     "type": "script",
+     "title": "Merdiven devresi",
+     "difficulty": "Zor",
+     "subtopic": "Çevre yöntemi",
+     "body": "`n` basamaklı merdiven: her basamakta seri `R` ve ardından toprağa paralel `R`. Son basamağın ucu açık. Girişten görülen direnci `Rg` değişkenine döngüyle hesapla: sondan başla, Rg = R + R; sonra her basamakta Rg = R + R·Rg/(R + Rg).",
+     "examples": [
+      {
+       "in": "R = 1; n = 1;",
+       "out": "Rg = 2"
+      },
+      {
+       "in": "R = 100; n = 2;",
+       "out": "Rg = 166.67"
+      }
+     ],
+     "code": "% R ve n hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "R = 1; n = 1;",
+       "vars": {
+        "Rg": "2"
+       }
+      },
+      {
+       "setup": "R = 100; n = 2;",
+       "vars": {
+        "Rg": "166.666666666667"
+       }
+      },
+      {
+       "setup": "R = 1; n = 20;",
+       "hidden": true,
+       "vars": {
+        "Rg": "1.61803398874989"
+       }
+      }
+     ],
+     "hints": [
+      "Son basamak: seri R ve toprağa R, yani 2R.",
+      "Önceki basamakların direnci toprağa giden R ile paralel, sonra seri R eklenir."
+     ],
+     "why": "Basamak sayısı arttıkça sonuç R · 1.618’e, altın orana yaklaşır.",
+     "solution": "Rg = 2 * R;\nfor k = 2:n\n    Rg = R + R * Rg / (R + Rg);\nend\n",
+     "extra": true
+    }
+   ]
+  },
+  {
+   "id": "sinyaller",
+   "questions": [
+    {
+     "id": "sin-zaman",
+     "type": "script",
+     "title": "Zaman ekseni",
+     "difficulty": "Kolay",
+     "subtopic": "Örnekleme",
+     "body": "Saniyede `fs` örnek alan bir cihazla `N` örnek kaydedildi. İlk örnek t = 0 anında. Örneklerin anlarını 1xN `t` satır vektörüne koy.",
+     "examples": [
+      {
+       "in": "fs = 10; N = 5;",
+       "out": "t = [0 0.1 0.2 0.3 0.4]"
+      },
+      {
+       "in": "fs = 1000; N = 4;",
+       "out": "t = [0 0.001 0.002 0.003]"
+      }
+     ],
+     "code": "% fs ve N hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "fs = 10; N = 5;",
+       "vars": {
+        "t": "[0 0.1 0.2 0.3 0.4]"
+       }
+      },
+      {
+       "setup": "fs = 1000; N = 4;",
+       "vars": {
+        "t": "[0 0.001 0.002 0.003]"
+       }
+      },
+      {
+       "setup": "fs = 44100; N = 100;",
+       "hidden": true,
+       "vars": {
+        "t": "[0 0.0000226757369614512 0.0000453514739229025 0.0000680272108843537 0.000090702947845805 0.000113378684807256 0.000136054421768707 0.000158730158730159 0.00018140589569161 0.000204081632653061 0.000226757369614512 0.000249433106575964 0.000272108843537415 0.000294784580498866 0.000317460317460317 0.000340136054421769 0.00036281179138322 0.000385487528344671 0.000408163265306122 0.000430839002267574 0.000453514739229025 0.000476190476190476 0.000498866213151927 0.000521541950113379 0.00054421768707483 0.000566893424036281 0.000589569160997732 0.000612244897959184 0.000634920634920635 0.000657596371882086 0.000680272108843537 0.000702947845804989 0.00072562358276644 0.000748299319727891 0.000770975056689342 0.000793650793650794 0.000816326530612245 0.000839002267573696 0.000861678004535147 0.000884353741496599 0.00090702947845805 0.000929705215419501 0.000952380952380952 0.000975056689342404 0.000997732426303855 0.00102040816326531 0.00104308390022676 0.00106575963718821 0.00108843537414966 0.00111111111111111 0.00113378684807256 0.00115646258503401 0.00117913832199546 0.00120181405895692 0.00122448979591837 0.00124716553287982 0.00126984126984127 0.00129251700680272 0.00131519274376417 0.00133786848072562 0.00136054421768707 0.00138321995464853 0.00140589569160998 0.00142857142857143 0.00145124716553288 0.00147392290249433 0.00149659863945578 0.00151927437641723 0.00154195011337868 0.00156462585034014 0.00158730158730159 0.00160997732426304 0.00163265306122449 0.00165532879818594 0.00167800453514739 0.00170068027210884 0.00172335600907029 0.00174603174603175 0.0017687074829932 0.00179138321995465 0.0018140589569161 0.00183673469387755 0.001859410430839 0.00188208616780045 0.0019047619047619 0.00192743764172336 0.00195011337868481 0.00197278911564626 0.00199546485260771 0.00201814058956916 0.00204081632653061 0.00206349206349206 0.00208616780045351 0.00210884353741497 0.00213151927437642 0.00215419501133787 0.00217687074829932 0.00219954648526077 0.00222222222222222 0.00224489795918367]"
+       }
+      }
+     ],
+     "hints": [
+      "İki örnek arasında kaç saniye var?",
+      "Sıra numaraları 0, 1, ..., N-1. Hepsini fs’ye böl."
+     ],
+     "why": "Son an (N-1)/fs’dir, N/fs değil. `linspace(0, N/fs, N)` yazmak adımı biraz bozar ve frekansların kaymasına yol açar.",
+     "solution": "t = (0:N-1) / fs;\n"
+    },
+    {
+     "id": "sin-uret",
+     "type": "script",
+     "title": "Sinüs üret",
+     "difficulty": "Kolay",
+     "subtopic": "Sinyal üretmek",
+     "body": "`f` frekansında, `A` genliğinde, `fs` örnekleme hızıyla `T` saniyelik bir sinüs oluştur. Örnek sayısı N = fs · T, ilk örnek t = 0. Sonucu 1xN `x` vektörüne koy.",
+     "examples": [
+      {
+       "in": "f = 1; A = 2; fs = 8; T = 1;",
+       "out": "x = [0 1.4142 2 1.4142 2.4493e-16 -1.4142 -2 -1.4142]"
+      },
+      {
+       "in": "f = 50; A = 1; fs = 1000; T = 0.02;",
+       "out": "x = [0 0.30902 0.58779 0.80902 0.95106 1 0.95106 0.80902 0.58779 0.30902 1.2246e-16 -0.30902 -0.58779 -0.80902 -0.95106 -1 -0.95106 -0.80902 -0.58779 -0.30902]"
+      }
+     ],
+     "code": "% f, A, fs ve T hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "f = 1; A = 2; fs = 8; T = 1;",
+       "vars": {
+        "x": "[0 1.41421356237309 2 1.4142135623731 2.44929359829471e-16 -1.41421356237309 -2 -1.4142135623731]"
+       }
+      },
+      {
+       "setup": "f = 50; A = 1; fs = 1000; T = 0.02;",
+       "vars": {
+        "x": "[0 0.309016994374947 0.587785252292473 0.809016994374947 0.951056516295154 1 0.951056516295154 0.809016994374947 0.587785252292473 0.309016994374948 1.22464679914735e-16 -0.309016994374947 -0.587785252292473 -0.809016994374947 -0.951056516295154 -1 -0.951056516295154 -0.809016994374947 -0.587785252292473 -0.309016994374948]"
+       }
+      },
+      {
+       "setup": "f = 5; A = 3; fs = 100; T = 0.5;",
+       "hidden": true,
+       "vars": {
+        "x": "[0 0.927050983124842 1.76335575687742 2.42705098312484 2.85316954888546 3 2.85316954888546 2.42705098312484 1.76335575687742 0.927050983124843 3.67394039744206e-16 -0.927050983124842 -1.76335575687742 -2.42705098312484 -2.85316954888546 -3 -2.85316954888546 -2.42705098312484 -1.76335575687742 -0.927050983124843 -7.34788079488412e-16 0.927050983124841 1.76335575687742 2.42705098312484 2.85316954888546 3 2.85316954888546 2.42705098312484 1.76335575687742 0.927050983124843 1.10218211923262e-15 -0.927050983124841 -1.76335575687742 -2.42705098312484 -2.85316954888546 -3 -2.85316954888546 -2.42705098312484 -1.76335575687742 -0.927050983124844 -1.46957615897682e-15 0.927050983124841 1.76335575687742 2.42705098312484 2.85316954888546 3 2.85316954888546 2.42705098312484 1.76335575687742 0.927050983124844]"
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 1e-8,
+      "rel": 0.000001
+     },
+     "hints": [
+      "Önce zaman ekseni.",
+      "A · sin(2πft)"
+     ],
+     "why": "Frekans hertz olarak verildiği için 2π ile çarpılır. Bu iki satır neredeyse her sinyal betiğinin başında bulunur.",
+     "solution": "t = (0:fs * T - 1) / fs;\nx = A * sin(2 * pi * f * t);\n"
+    },
+    {
+     "id": "sin-nyquist",
+     "type": "mcq",
+     "title": "Ne kadar sık ölçmeli?",
+     "difficulty": "Kolay",
+     "subtopic": "Örnekleme",
+     "body": "İçindeki en yüksek frekans 400 Hz olan bir işareti doğru kaydetmek için örnekleme hızı en az ne olmalı?",
+     "code": "fmax = 400;\n",
+     "options": [
+      "400 Hz",
+      "800 Hz’den fazla",
+      "200 Hz",
+      "40 Hz"
+     ],
+     "answer": 1,
+     "hints": [
+      "Bir salınımın hem tepesini hem çukurunu yakalaman gerekir.",
+      "Nyquist: fs > 2 · fmax"
+     ],
+     "why": "Örnekleme hızı en yüksek frekansın iki katından büyük olmalı. Uygulamada pay bırakılır, ses 20 kHz’e kadar duyulduğu halde 44.1 kHz ile kaydedilir."
+    },
+    {
+     "id": "sin-genlik",
+     "type": "script",
+     "title": "Tek yanlı genlik",
+     "difficulty": "Orta",
+     "subtopic": "FFT",
+     "body": "`x` satır vektörünün FFT’sini al, uzunluğu `N` çift. Genlikleri |X| / N olarak hesapla, ilk N/2 + 1 tanesini al ve ilk ile son hariç 2 ile çarp. Sonucu 1x(N/2+1) `g` vektörüne koy.",
+     "examples": [
+      {
+       "in": "x = 3 * cos(2 * pi * 2 * (0:7) / 8);",
+       "out": "g = [9.1849e-17 2.5979e-16 3 2.5979e-16 9.1849e-17]"
+      },
+      {
+       "in": "x = 1 + 2 * sin(2 * pi * 3 * (0:15) / 16);",
+       "out": "g = [1 1.8213e-16 2.2377e-16 2 4.9651e-16 3.014e-16 2.2377e-16 6.1506e-16 2.2204e-16]"
+      }
+     ],
+     "code": "% x hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "x = 3 * cos(2 * pi * 2 * (0:7) / 8);",
+       "vars": {
+        "g": "[9.18485099360515e-17 2.59786816870648e-16 3 2.59786816870648e-16 9.18485099360515e-17]"
+       }
+      },
+      {
+       "setup": "x = 1 + 2 * sin(2 * pi * 3 * (0:15) / 16);",
+       "vars": {
+        "g": "[1 1.82130036816586e-16 2.2377260456559e-16 2 4.96506830649455e-16 3.01402790643482e-16 2.2377260456559e-16 6.15059343758798e-16 2.22044604925031e-16]"
+       }
+      },
+      {
+       "setup": "x = [1 0 0 0];",
+       "hidden": true,
+       "vars": {
+        "g": "[0.25 0.5 0.25]"
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 1e-9,
+      "rel": 0.000001
+     },
+     "hints": [
+      "Adımları sırayla yaz: `fft`, `abs`, N’ye bölme.",
+      "İkinci yarı ilkinin aynadaki görüntüsüdür. Onu atınca kalanları 2 ile çarparsın."
+     ],
+     "why": "3 genlikli kosinüs, `g` içinde tam 3 olarak görünür. 2 ile çarpmayı unutursan her genlik yarı çıkar.",
+     "solution": "N = numel(x);\nX = abs(fft(x)) / N;\ng = X(1:N/2+1);\ng(2:end-1) = 2 * g(2:end-1);\n"
+    },
+    {
+     "id": "sin-frekans-ekseni",
+     "type": "script",
+     "title": "Spektrumun yatay ekseni",
+     "difficulty": "Orta",
+     "subtopic": "Frekans ekseni",
+     "body": "`N` (çift) örnekli ve `fs` hızında alınmış bir kaydın tek yanlı spektrumu için frekans eksenini 1x(N/2+1) `f` vektörüne oluştur.",
+     "examples": [
+      {
+       "in": "N = 8; fs = 8;",
+       "out": "f = [0 1 2 3 4]"
+      },
+      {
+       "in": "N = 100; fs = 1000;",
+       "out": "f = [0 10 20 30 40 50 60 70 80 90 100 110 120 130 140 150 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330 340 350 360 370 380 390 400 410 420 430 440 450 460 470 480 490 500]"
+      }
+     ],
+     "code": "% N ve fs hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "N = 8; fs = 8;",
+       "vars": {
+        "f": "[0 1 2 3 4]"
+       }
+      },
+      {
+       "setup": "N = 100; fs = 1000;",
+       "vars": {
+        "f": "[0 10 20 30 40 50 60 70 80 90 100 110 120 130 140 150 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310 320 330 340 350 360 370 380 390 400 410 420 430 440 450 460 470 480 490 500]"
+       }
+      },
+      {
+       "setup": "N = 64; fs = 44100;",
+       "hidden": true,
+       "vars": {
+        "f": "[0 689.0625 1378.125 2067.1875 2756.25 3445.3125 4134.375 4823.4375 5512.5 6201.5625 6890.625 7579.6875 8268.75 8957.8125 9646.875 10335.9375 11025 11714.0625 12403.125 13092.1875 13781.25 14470.3125 15159.375 15848.4375 16537.5 17226.5625 17915.625 18604.6875 19293.75 19982.8125 20671.875 21360.9375 22050]"
+       }
+      }
+     ],
+     "hints": [
+      "k. eleman hangi frekansa karşılık gelir? İlki 0 Hz.",
+      "Adım fs / N, son değer fs / 2."
+     ],
+     "why": "Frekans çözünürlüğü fs / N = 1 / kayıt süresidir. Daha ince ayırmak için daha **uzun** kaydetmek gerekir.",
+     "solution": "f = (0:N/2) * fs / N;\n"
+    },
+    {
+     "id": "sin-baskin",
+     "type": "script",
+     "title": "Baskın frekans",
+     "difficulty": "Orta",
+     "subtopic": "Frekans ekseni",
+     "body": "`x` kaydı (uzunluğu çift) ve `fs` hazır geliyor. 0 Hz hariç, spektrumda genliği en büyük olan frekansı `fb` değişkenine bul.",
+     "examples": [
+      {
+       "in": "fs = 100; x = sin(2 * pi * 12 * (0:99) / fs);",
+       "out": "fb = 12"
+      },
+      {
+       "in": "fs = 1000; x = 5 + cos(2 * pi * 50 * (0:199) / fs) + 0.4 * sin(2 * pi * 120 * (0:199) / fs);",
+       "out": "fb = 50"
+      }
+     ],
+     "code": "% fs ve x hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "fs = 100; x = sin(2 * pi * 12 * (0:99) / fs);",
+       "vars": {
+        "fb": "12"
+       }
+      },
+      {
+       "setup": "fs = 1000; x = 5 + cos(2 * pi * 50 * (0:199) / fs) + 0.4 * sin(2 * pi * 120 * (0:199) / fs);",
+       "vars": {
+        "fb": "50"
+       }
+      },
+      {
+       "setup": "fs = 50; x = 3 * sin(2 * pi * 4 * (0:49) / fs) + 2 * sin(2 * pi * 9 * (0:49) / fs);",
+       "hidden": true,
+       "vars": {
+        "fb": "4"
+       }
+      }
+     ],
+     "hints": [
+      "İlk yarıda en büyük genliğin yerini bul. İlk eleman ortalamadır, onu saf dışı bırak.",
+      "Yer k ise frekans (k - 1) · fs / N."
+     ],
+     "why": "MATLAB 1’den saydığı için k = 1, 0 Hz demektir. Bir eksiltmeyi unutmak bütün frekansları bir adım kaydırır.",
+     "solution": "N = numel(x);\nX = abs(fft(x));\nX = X(1:N/2+1);\nX(1) = 0;\n[g, k] = max(X);\nfb = (k - 1) * fs / N;\n"
+    },
+    {
+     "id": "sin-dc",
+     "type": "output",
+     "title": "FFT’nin ilk elemanı",
+     "difficulty": "Kolay",
+     "subtopic": "FFT",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "x = [2 4 6 8];\nX = fft(x);\ndisp(X(1))\ndisp(X(1) / numel(x))\n",
+     "answer": "20\n5",
+     "hints": [
+      "İlk eleman bütün örneklerin toplamı.",
+      "N’ye bölünce ne çıkar?"
+     ],
+     "why": "k = 0 için üstel terim 1’dir, geriye toplam kalır. N’ye bölünce ortalama, yani işaretin DC bileşeni çıkar."
+    },
+    {
+     "id": "sin-hareketli",
+     "type": "script",
+     "title": "filter ile yumuşat",
+     "difficulty": "Orta",
+     "subtopic": "Süzgeçler",
+     "body": "`x` kaydını 4 noktalı hareketli ortalama süzgecinden geçir: y(n) = (x(n) + x(n-1) + x(n-2) + x(n-3)) / 4, olmayan geçmiş değerler 0. Sonucu `y` vektörüne koy.",
+     "examples": [
+      {
+       "in": "x = [4 4 4 4 4];",
+       "out": "y = [1 2 3 4 4]"
+      },
+      {
+       "in": "x = [0 0 8 0 0 0 0];",
+       "out": "y = [0 0 2 2 2 2 0]"
+      }
+     ],
+     "code": "% x hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "x = [4 4 4 4 4];",
+       "vars": {
+        "y": "[1 2 3 4 4]"
+       }
+      },
+      {
+       "setup": "x = [0 0 8 0 0 0 0];",
+       "vars": {
+        "y": "[0 0 2 2 2 2 0]"
+       }
+      },
+      {
+       "setup": "x = 1:6;",
+       "hidden": true,
+       "vars": {
+        "y": "[0.25 0.75 1.5 2.5 3.5 4.5]"
+       }
+      }
+     ],
+     "hints": [
+      "`filter(b, a, x)`: b giriş katsayıları, a çıkış katsayıları.",
+      "b = [1 1 1 1] / 4, a = 1"
+     ],
+     "why": "Çıkış girişle aynı uzunluktadır. İlk üç değer düşük çıkar, çünkü süzgeç henüz dolmamıştır.",
+     "solution": "y = filter(ones(1, 4) / 4, 1, x);\n"
+    },
+    {
+     "id": "sin-gurultu-sil",
+     "type": "script",
+     "title": "Bir frekansı sil",
+     "difficulty": "Zor",
+     "subtopic": "Süzgeçler",
+     "body": "`x` kaydında (N çift, `fs`) istenmeyen `fk` frekansı var, tam olarak bir FFT noktasına denk geliyor. FFT’de bu frekansı ve aynadaki eşini 0 yapıp geri dön. Sonucu gerçek değerli `y` satır vektörüne koy.",
+     "code": "% fs, fk ve x hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "fs = 100; fk = 25; x = sin(2 * pi * 5 * (0:19) / 100) + 0.5 * sin(2 * pi * 25 * (0:19) / 100);",
+       "vars": {
+        "y": "[-2.3603722410707e-17 0.309016994374947 0.587785252292473 0.809016994374947 0.951056516295153 1 0.951056516295154 0.809016994374947 0.587785252292473 0.309016994374948 -4.35948317587844e-16 -0.309016994374947 -0.587785252292473 -0.809016994374947 -0.951056516295155 -1 -0.951056516295154 -0.809016994374948 -0.587785252292473 -0.309016994374948]"
+       }
+      },
+      {
+       "setup": "fs = 1000; fk = 50; x = 2 + cos(2 * pi * 50 * (0:99) / 1000);",
+       "hidden": true,
+       "vars": {
+        "y": "[2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2]"
+       }
+      }
+     ],
+     "hints": [
+      "fk hangi sırada? k = fk · N / fs, MATLAB’da bir fazlası.",
+      "Aynadaki eşi N - k + 1 sırasında."
+     ],
+     "why": "Yalnızca birini sıfırlasaydın sonuç karmaşık olurdu ve istenmeyen bileşenin yarısı kalırdı.",
+     "solution": "N = numel(x);\nX = fft(x);\nk = round(fk * N / fs);\nX(k + 1) = 0;\nX(N - k + 1) = 0;\ny = real(ifft(X));\n"
+    },
+    {
+     "id": "sin-uzun-kayit",
+     "type": "truefalse",
+     "title": "Daha ince frekans ayrımı",
+     "difficulty": "Orta",
+     "subtopic": "Frekans ekseni",
+     "body": "Aynı süre içinde örnekleme hızını iki katına çıkarmak, birbirine yakın iki frekansı ayırt etmeyi kolaylaştırır.",
+     "code": "T = 2;\nfs1 = 100;\nfs2 = 200;\ndf1 = fs1 / (fs1 * T);\ndf2 = fs2 / (fs2 * T);\n",
+     "answer": 1,
+     "hints": [
+      "Frekans adımı fs / N. N = fs · T olduğuna göre?",
+      "fs sadeleşiyor."
+     ],
+     "why": "Adım 1 / T’dir ve yalnızca kayıt süresine bağlıdır. Örnekleme hızını artırmak görülebilen **en yüksek** frekansı artırır."
+    },
+    {
+     "id": "sin-spektrum",
+     "type": "plot",
+     "title": "Spektrumu çiz",
+     "difficulty": "Zor",
+     "subtopic": "FFT",
+     "body": "fs = 64, N = 64 örnekle x = 2·sin(2π·6t) + sin(2π·15t) işaretini oluştur. Tek yanlı genlik spektrumunu `stem` ile çiz: yatayda 0-32 Hz, dikeyde genlik. Eksen adları `f (Hz)` ve `Genlik`.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "xlabel": "f (Hz)",
+        "ylabel": "Genlik",
+        "items": [
+         {
+          "type": "stem",
+          "x": "0:32",
+          "y": "2 * ((0:32) == 6) + ((0:32) == 15)"
+         }
+        ]
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 1e-9,
+      "rel": 0.000001
+     },
+     "hints": [
+      "Dört adım: zaman, işaret, genlik, frekans ekseni.",
+      "Genlik adımlarını daha önce yazdın: böl, yarısını al, ortadakileri 2 ile çarp."
+     ],
+     "why": "Zaman grafiğinde karmaşık görünen işaret, frekans grafiğinde iki çubuğa iner: 6 Hz’de 2, 15 Hz’de 1.",
+     "solution": "fs = 64;\nN = 64;\nt = (0:N-1) / fs;\nx = 2 * sin(2 * pi * 6 * t) + sin(2 * pi * 15 * t);\ng = abs(fft(x)) / N;\ng = g(1:N/2+1);\ng(2:end-1) = 2 * g(2:end-1);\nf = (0:N/2) * fs / N;\nstem(f, g)\nxlabel('f (Hz)')\nylabel('Genlik')\n"
+    },
+    {
+     "id": "sin-kare",
+     "type": "script",
+     "title": "Kare dalga",
+     "difficulty": "Orta",
+     "subtopic": "Sinyal üretmek",
+     "body": "`t` hazır geliyor. Periyodu `T`, değeri periyodun ilk yarısında 1, ikinci yarısında -1 olan kare dalgayı `x` vektörüne oluştur.",
+     "examples": [
+      {
+       "in": "T = 1; t = 0:0.25:1.75;",
+       "out": "x = [1 1 -1 -1 1 1 -1 -1]"
+      },
+      {
+       "in": "T = 2; t = [0 0.9 1.1 2.5 3.5];",
+       "out": "x = [1 1 -1 1 -1]"
+      }
+     ],
+     "code": "% T ve t hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "T = 1; t = 0:0.25:1.75;",
+       "vars": {
+        "x": "[1 1 -1 -1 1 1 -1 -1]"
+       }
+      },
+      {
+       "setup": "T = 2; t = [0 0.9 1.1 2.5 3.5];",
+       "vars": {
+        "x": "[1 1 -1 1 -1]"
+       }
+      },
+      {
+       "setup": "T = 0.02; t = [0.001 0.011 0.021 0.039];",
+       "hidden": true,
+       "vars": {
+        "x": "[1 -1 1 -1]"
+       }
+      }
+     ],
+     "hints": [
+      "`mod(t, T)` her periyotta 0’dan başlayan zamanı verir.",
+      "Yarıyı geçtiyse -1, geçmediyse 1."
+     ],
+     "why": "Tekrarlayan işaretler `mod` ile üretilir. sin’in işaretini almak tam geçiş noktalarında 0 verir.",
+     "solution": "x = 1 - 2 * (mod(t, T) >= T / 2);\n",
+     "extra": true
+    },
+    {
+     "id": "sin-fourier",
+     "type": "script",
+     "title": "Fourier serisiyle kare dalga",
+     "difficulty": "Zor",
+     "subtopic": "Sinyal üretmek",
+     "body": "Kare dalganın ilk `N` teriminin toplamını hesapla: x(t) = (4/π) · Σ sin((2k-1)·t) / (2k-1), k = 1...N. `t` satır vektörü hazır geliyor. Sonuç `x` satır vektörü olsun.",
+     "examples": [
+      {
+       "in": "N = 1; t = [0 pi/2 pi];",
+       "out": "x = [0 1.2732 1.5593e-16]"
+      },
+      {
+       "in": "N = 3; t = linspace(0, 2*pi, 7);",
+       "out": "x = [0 0.88213 0.88213 4.6778e-16 -0.88213 -0.88213 -9.3556e-16]"
+      }
+     ],
+     "code": "% N ve t hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "N = 1; t = [0 pi/2 pi];",
+       "vars": {
+        "x": "[0 1.27323954473516 1.55926873300775e-16]"
+       }
+      },
+      {
+       "setup": "N = 3; t = linspace(0, 2*pi, 7);",
+       "vars": {
+        "x": "[0 0.882126232674867 0.882126232674867 4.67780619902325e-16 -0.882126232674867 -0.882126232674867 -9.3556123980465e-16]"
+       }
+      },
+      {
+       "setup": "N = 25; t = [0.5 1.5 4];",
+       "hidden": true,
+       "vars": {
+        "x": "[0.97388306221695 0.988246175554577 -0.992064546439595]"
+       }
+      }
+     ],
+     "hints": [
+      "Her terim bütün `t` için bir vektör. Onları biriktir.",
+      "Yalnızca tek sayılar: 1, 3, 5... yani 2k - 1."
+     ],
+     "why": "Terim sayısı arttıkça kenarlar dikleşir. Köşelerdeki taşma ise hiç kaybolmaz, buna Gibbs olayı denir.",
+     "solution": "x = zeros(1, numel(t));\nfor k = 1:N\n    n = 2 * k - 1;\n    x = x + sin(n * t) / n;\nend\nx = 4 / pi * x;\n",
+     "extra": true
+    },
+    {
+     "id": "sin-rms",
+     "type": "script",
+     "title": "Kaydın etkin değeri",
+     "difficulty": "Kolay",
+     "subtopic": "Sinyal üretmek",
+     "body": "`x` örneklerinin etkin (RMS) değerini `r`, tepeden tepeye değerini `pp` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "x = [3 -3 3 -3];",
+       "out": "r = 3\npp = 6"
+      },
+      {
+       "in": "x = [0 1 0 -1];",
+       "out": "r = 0.70711\npp = 2"
+      }
+     ],
+     "code": "% x hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "x = [3 -3 3 -3];",
+       "vars": {
+        "r": "3",
+        "pp": "6"
+       }
+      },
+      {
+       "setup": "x = [0 1 0 -1];",
+       "vars": {
+        "r": "0.707106781186548",
+        "pp": "2"
+       }
+      },
+      {
+       "setup": "x = [1 2 3 4 5];",
+       "hidden": true,
+       "vars": {
+        "r": "3.3166247903554",
+        "pp": "4"
+       }
+      }
+     ],
+     "hints": [
+      "Karesi, ortalaması, karekökü.",
+      "En büyük ile en küçüğün farkı."
+     ],
+     "why": "Sinüs için RMS, tepenin 0.707 katıdır. Tam sayıda periyot almazsan sonuç kayar.",
+     "solution": "r = sqrt(mean(x .^ 2));\npp = max(x) - min(x);\n",
+     "extra": true
+    },
+    {
+     "id": "sin-ortusme",
+     "type": "read",
+     "title": "Yanlış görünen frekans",
+     "difficulty": "Zor",
+     "subtopic": "Örnekleme",
+     "body": "100 Hz ile örneklenen 90 Hz’lik bir kosinüs, spektrumda hangi frekansta görünür?",
+     "code": "fs = 100;\nt = (0:99) / fs;\nx = cos(2 * pi * 90 * t);\n",
+     "options": [
+      "90 Hz",
+      "10 Hz",
+      "45 Hz",
+      "Hiç görünmez"
+     ],
+     "answer": 1,
+     "hints": [
+      "Görülebilen en yüksek frekans fs / 2 = 50 Hz.",
+      "90, 100’e göre 10 eksik."
+     ],
+     "why": "Hızlı işaret, seyrek örneklerde yavaş bir işarete benzer. Buna örtüşme (aliasing) denir ve kayıttan sonra düzeltilemez, bu yüzden örneklemeden önce süzgeç kullanılır.",
+     "extra": true
+    },
+    {
+     "id": "sin-iki-genlik",
+     "type": "script",
+     "title": "İstenen frekansın genliği",
+     "difficulty": "Orta",
+     "subtopic": "Frekans ekseni",
+     "body": "`x` kaydı (N çift, `fs`) ve `f0` hazır geliyor. `f0`, 0 ile fs/2 arasında tam bir FFT noktası. Bu frekanstaki tek yanlı genliği `g` değişkenine hesapla.",
+     "code": "% fs, f0 ve x hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "fs = 100; f0 = 10; x = 3 * sin(2 * pi * 10 * (0:99) / 100) + cos(2 * pi * 20 * (0:99) / 100);",
+       "vars": {
+        "g": "3"
+       }
+      },
+      {
+       "setup": "fs = 8; f0 = 1; x = 5 * cos(2 * pi * (0:7) / 8 + 1);",
+       "vars": {
+        "g": "5"
+       }
+      },
+      {
+       "setup": "fs = 100; f0 = 20; x = 3 * sin(2 * pi * 10 * (0:99) / 100) + cos(2 * pi * 20 * (0:99) / 100);",
+       "hidden": true,
+       "vars": {
+        "g": "1"
+       }
+      }
+     ],
+     "hints": [
+      "Frekanstan sıra numarasına: f0 · N / fs, artı 1.",
+      "2 · |X(k)| / N"
+     ],
+     "why": "`round` gerekli, çünkü kesirli hesapta 10 yerine 9.9999 çıkabilir ve indeks hata verir.",
+     "solution": "N = numel(x);\nX = fft(x);\nk = round(f0 * N / fs) + 1;\ng = 2 * abs(X(k)) / N;\n",
+     "extra": true
+    },
+    {
+     "id": "sin-rc-filtre",
+     "type": "script",
+     "title": "Birinci mertebe süzgeç",
+     "difficulty": "Orta",
+     "subtopic": "Süzgeçler",
+     "body": "y(n) = a · x(n) + (1 - a) · y(n-1), y(0) = 0 süzgecini `x` kaydına uygula. `a` hazır geliyor. Sonuç `y` vektörü.",
+     "examples": [
+      {
+       "in": "a = 0.5; x = [1 1 1 1];",
+       "out": "y = [0.5 0.75 0.875 0.9375]"
+      },
+      {
+       "in": "a = 0.1; x = [10 0 0];",
+       "out": "y = [1 0.9 0.81]"
+      }
+     ],
+     "code": "% a ve x hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "a = 0.5; x = [1 1 1 1];",
+       "vars": {
+        "y": "[0.5 0.75 0.875 0.9375]"
+       }
+      },
+      {
+       "setup": "a = 0.1; x = [10 0 0];",
+       "vars": {
+        "y": "[1 0.9 0.81]"
+       }
+      },
+      {
+       "setup": "a = 0.25; x = [1 -1 1 -1 1];",
+       "hidden": true,
+       "vars": {
+        "y": "[0.25 -0.0625 0.203125 -0.09765625 0.1767578125]"
+       }
+      }
+     ],
+     "hints": [
+      "Döngüyle yazabilirsin: her çıkış öncekini kullanır.",
+      "`filter` ile: çıkışlı terimleri sola al, y(n) - (1-a)·y(n-1) = a·x(n)."
+     ],
+     "why": "a küçüldükçe daha çok yumuşatır ama değişimleri gecikmeyle izler. RC süzgecinin sayısal karşılığıdır.",
+     "solution": "y = filter(a, [1, -(1 - a)], x);\n",
+     "extra": true
+    },
+    {
+     "id": "sin-ifft",
+     "type": "output",
+     "title": "Gidip dönmek",
+     "difficulty": "Kolay",
+     "subtopic": "FFT",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "x = [1 5 2 0];\ny = real(ifft(fft(x)));\ndisp(round(y))\ndisp(numel(fft(x)))\n",
+     "answer": "1 5 2 0\n4",
+     "hints": [
+      "`ifft`, `fft`’nin tersidir.",
+      "FFT girişle aynı sayıda değer verir."
+     ],
+     "why": "Dönüşüm bilgi kaybettirmez. `real`, yuvarlamadan kalan 10⁻¹⁷ büyüklüğündeki sanal kısımları atar.",
+     "extra": true
+    }
+   ]
+  },
+  {
+   "id": "dosyalar",
+   "questions": [
+    {
+     "id": "dos-csv",
+     "type": "script",
+     "title": "Sayı tablosunu oku",
+     "difficulty": "Kolay",
+     "subtopic": "Sayı tablosu okumak",
+     "body": "`olcum.csv` dosyasında başlık yok, her satırda iki sayı var: zaman ve gerilim, virgülle ayrılmış. Zamanları `t`, gerilimleri `v` sütun vektörüne al. Testlerde satır sayısı değişir.\n\n```\n0,1.5\n1,2.5\n2,3.0\n```",
+     "code": "% olcum.csv hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "fid = fopen('olcum.csv', 'w'); fprintf(fid, '%s', ['0,1.5' char(10) '1,2.5' char(10) '2,3.0' char(10)]); fclose(fid); clear fid ans",
+       "vars": {
+        "t": "[0; 1; 2]",
+        "v": "[1.5; 2.5; 3]"
+       }
+      },
+      {
+       "setup": "fid = fopen('olcum.csv', 'w'); fprintf(fid, '%s', ['5,-1' char(10) '6,0.25' char(10) '7,8' char(10) '9,100' char(10)]); fclose(fid); clear fid ans",
+       "hidden": true,
+       "vars": {
+        "t": "[5; 6; 7; 9]",
+        "v": "[-1; 0.25; 8; 100]"
+       }
+      }
+     ],
+     "hints": [
+      "`csvread` bütün tabloyu tek bir matris olarak verir.",
+      "Sütun seçmek: `A(:, 1)`"
+     ],
+     "why": "Dosya adı tek tırnak içinde yazılır ve dosyanın çalıştığın klasörde olması gerekir.",
+     "solution": "A = csvread('olcum.csv');\nt = A(:, 1);\nv = A(:, 2);\n"
+    },
+    {
+     "id": "dos-baslik",
+     "type": "script",
+     "title": "Başlıklı dosya",
+     "difficulty": "Kolay",
+     "subtopic": "Başlık satırı",
+     "body": "`sensor.csv` dosyasının ilk satırı başlık, sonrakiler sayı. Başlığı atlayıp sayıları `A` matrisine al. İkinci sütunun ortalamasını `m` değişkenine hesapla.\n\n```\nzaman,sicaklik,nem\n0,21.5,40\n10,22.0,41\n```",
+     "code": "% sensor.csv hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "fid = fopen('sensor.csv', 'w'); fprintf(fid, '%s', ['zaman,sicaklik,nem' char(10) '0,21.5,40' char(10) '10,22.0,41' char(10)]); fclose(fid); clear fid ans",
+       "vars": {
+        "A": "[0 21.5 40; 10 22 41]",
+        "m": "21.75"
+       }
+      },
+      {
+       "setup": "fid = fopen('sensor.csv', 'w'); fprintf(fid, '%s', ['zaman,sicaklik,nem' char(10) '0,10,1' char(10) '1,20,2' char(10) '2,60,3' char(10)]); fclose(fid); clear fid ans",
+       "hidden": true,
+       "vars": {
+        "A": "[0 10 1; 1 20 2; 2 60 3]",
+        "m": "30"
+       }
+      }
+     ],
+     "hints": [
+      "`dlmread(dosya, ayraç, satır, sütun)`: kaç satır atlanacak?",
+      "Satır ve sütun burada 0’dan sayılır. Bir satır atlamak için 1, 0."
+     ],
+     "why": "Buradaki 1, \"ilk satırı atla\" demektir. `csvread(dosya, 1, 0)` aynı işi yapar.",
+     "solution": "A = dlmread('sensor.csv', ',', 1, 0);\nm = mean(A(:, 2));\n"
+    },
+    {
+     "id": "dos-fopen",
+     "type": "mcq",
+     "title": "Dosya açılamazsa",
+     "difficulty": "Kolay",
+     "subtopic": "Dosyayı satır satır okumak",
+     "body": "`fid = fopen('yok.txt');` satırında dosya bulunamazsa ne olur?",
+     "code": "fid = fopen('yok.txt');\n",
+     "options": [
+      "Betik hemen hata verip durur",
+      "`fid` -1 olur ve kod devam eder",
+      "`fid` boş dizi olur",
+      "Dosya boş olarak oluşturulur"
+     ],
+     "answer": 1,
+     "hints": [
+      "`fopen` başarılıysa kaçtan büyük bir sayı verir?",
+      "Sonraki `fgetl` satırında çıkan hata neyi anlatıyor olabilir?"
+     ],
+     "why": "Hata burada değil, dosyayı kullanmaya kalkınca çıkar. `if fid == -1, error(...)` yazmak sebebi hemen gösterir."
+    },
+    {
+     "id": "dos-satirlar",
+     "type": "script",
+     "title": "Satırları say",
+     "difficulty": "Orta",
+     "subtopic": "Dosyayı satır satır okumak",
+     "body": "`notlar.txt` metin dosyasını satır satır oku. Satır sayısını `n`, en uzun satırın karakter sayısını `enb` değişkenine koy. Boş satırlar da sayılır.",
+     "code": "% notlar.txt hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "fid = fopen('notlar.txt', 'w'); fprintf(fid, '%s', ['motor tamam' char(10) 'pil' char(10) '' char(10) 'kablo eksik, tekrar bak' char(10)]); fclose(fid); clear fid ans",
+       "vars": {
+        "n": "4",
+        "enb": "23"
+       }
+      },
+      {
+       "setup": "fid = fopen('notlar.txt', 'w'); fprintf(fid, '%s', ['a' char(10)]); fclose(fid); clear fid ans",
+       "hidden": true,
+       "vars": {
+        "n": "1",
+        "enb": "1"
+       }
+      }
+     ],
+     "hints": [
+      "`fgetl` dosya bitince metin değil -1 verir.",
+      "`while ischar(s)` ve döngünün sonunda bir satır daha oku."
+     ],
+     "why": "Sonraki satırı döngünün **sonunda** okumak önemli. Unutursan aynı satırda sonsuza kadar kalırsın.",
+     "solution": "fid = fopen('notlar.txt');\nn = 0;\nenb = 0;\ns = fgetl(fid);\nwhile ischar(s)\n    n = n + 1;\n    enb = max(enb, length(s));\n    s = fgetl(fid);\nend\nfclose(fid);\n"
+    },
+    {
+     "id": "dos-yaz",
+     "type": "script",
+     "title": "Sonuçları dosyaya yaz",
+     "difficulty": "Orta",
+     "subtopic": "Dosyaya yazmak",
+     "body": "`t` ve `v` satır vektörleri hazır geliyor. `sonuc.txt` dosyasına her satıra bir ölçüm yaz: `t` tam sayı, bir boşluk, `v` iki basamaklı. Son iki satır dosyayı geri okuyup `metin` değişkenine koyuyor, onları silme.",
+     "code": "% t ve v hazır geliyor\n\n\nmetin = fileread('sonuc.txt');\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "t = [0 1 2]; v = [1.5 2.25 3];",
+       "vars": {
+        "metin": "['0 1.50' char(10) '1 2.25' char(10) '2 3.00' char(10)]"
+       }
+      },
+      {
+       "setup": "t = 7; v = 0.126;",
+       "hidden": true,
+       "vars": {
+        "metin": "['7 0.13' char(10)]"
+       }
+      }
+     ],
+     "hints": [
+      "Yazmak için `fopen(..., 'w')`.",
+      "`fprintf`’in ilk değeri dosya numarası olursa ekrana değil dosyaya yazar."
+     ],
+     "why": "Dosyayı kapatmazsan son satırlar diske yazılmamış olabilir. `fclose` satırını `fopen` ile birlikte yaz.",
+     "solution": "fid = fopen('sonuc.txt', 'w');\nfor k = 1:numel(t)\n    fprintf(fid, '%d %.2f\\n', t(k), v(k));\nend\nfclose(fid);\n\nmetin = fileread('sonuc.txt');\n"
+    },
+    {
+     "id": "dos-fgetl",
+     "type": "output",
+     "title": "İlk satır, ikinci satır",
+     "difficulty": "Kolay",
+     "subtopic": "Dosyayı satır satır okumak",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "fid = fopen('x.txt', 'w');\nfprintf(fid, 'bir\\niki\\nuc\\n');\nfclose(fid);\nfid = fopen('x.txt');\na = fgetl(fid);\nb = fgetl(fid);\nfclose(fid);\ndisp([b a])\n",
+     "answer": "ikibir",
+     "hints": [
+      "Her `fgetl` kaldığı yerden bir satır okur.",
+      "Köşeli parantez metinleri yapıştırır."
+     ],
+     "why": "Dosyada bir okuma yeri vardır ve her okumada ilerler. Başa dönmek için `frewind(fid)` ya da yeniden `fopen` gerekir."
+    },
+    {
+     "id": "dos-eksik",
+     "type": "script",
+     "title": "-999 yazan sensör",
+     "difficulty": "Orta",
+     "subtopic": "Veriyi temizlemek",
+     "body": "`veri.csv` dosyasında tek sütun var, sensör okuyamadığında -999 yazmış. Geçerli ölçümleri sütun olarak `v`, kaç ölçümün eksik olduğunu `n` değişkenine al.\n\n```\n21.5\n-999\n22.1\n```",
+     "code": "% veri.csv hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "fid = fopen('veri.csv', 'w'); fprintf(fid, '%s', ['21.5' char(10) '-999' char(10) '22.1' char(10)]); fclose(fid); clear fid ans",
+       "vars": {
+        "v": "[21.5; 22.1]",
+        "n": "1"
+       }
+      },
+      {
+       "setup": "fid = fopen('veri.csv', 'w'); fprintf(fid, '%s', ['-999' char(10) '5' char(10) '-999' char(10) '-4' char(10) '-999' char(10)]); fclose(fid); clear fid ans",
+       "hidden": true,
+       "vars": {
+        "v": "[5; -4]",
+        "n": "3"
+       }
+      },
+      {
+       "setup": "fid = fopen('veri.csv', 'w'); fprintf(fid, '%s', ['1' char(10) '2' char(10)]); fclose(fid); clear fid ans",
+       "hidden": true,
+       "vars": {
+        "v": "[1; 2]",
+        "n": "0"
+       }
+      }
+     ],
+     "hints": [
+      "Önce say, sonra sil.",
+      "`v(v == -999) = [];`"
+     ],
+     "why": "-999 gibi işaret değerleri ortalamayı bozar ve grafikte kocaman bir çukur çizer. Dosyayı okur okumaz temizle.",
+     "solution": "v = csvread('veri.csv');\nn = sum(v == -999);\nv(v == -999) = [];\n"
+    },
+    {
+     "id": "dos-karisik",
+     "type": "script",
+     "title": "Metin ve sayı bir arada",
+     "difficulty": "Zor",
+     "subtopic": "Karışık sütunlar",
+     "body": "`parcalar.csv` dosyasında başlık yok, her satırda bir ad ve bir adet var. Adları nx1 `ad` hücre dizisine, adetleri nx1 `adet` vektörüne al.\n\n```\ndirenc,120\nled,45\n```",
+     "code": "% parcalar.csv hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "fid = fopen('parcalar.csv', 'w'); fprintf(fid, '%s', ['direnc,120' char(10) 'led,45' char(10)]); fclose(fid); clear fid ans",
+       "vars": {
+        "ad": "{'direnc'; 'led'}",
+        "adet": "[120; 45]"
+       }
+      },
+      {
+       "setup": "fid = fopen('parcalar.csv', 'w'); fprintf(fid, '%s', ['motor,2' char(10) 'kablo,30' char(10) 'vida,400' char(10) 'pil,8' char(10)]); fclose(fid); clear fid ans",
+       "hidden": true,
+       "vars": {
+        "ad": "{'motor'; 'kablo'; 'vida'; 'pil'}",
+        "adet": "[2; 30; 400; 8]"
+       }
+      }
+     ],
+     "hints": [
+      "`csvread` metin okuyamaz. Sütunların türünü söyleyen bir fonksiyon gerekir.",
+      "`textscan(fid, '%s %f', 'Delimiter', ',')` her sütun için bir hücre verir."
+     ],
+     "why": "`c{1}` ilk sütun (hücre dizisi), `c{2}` ikinci sütun (sayı vektörü). MATLAB’da aynı işi `readtable` da yapar, ama burada her iki motorda çalışan yolu kullandık.",
+     "solution": "fid = fopen('parcalar.csv');\nc = textscan(fid, '%s %f', 'Delimiter', ',');\nfclose(fid);\nad = c{1};\nadet = c{2};\n"
+    },
+    {
+     "id": "dos-ondalik",
+     "type": "fix",
+     "title": "Virgüllü ondalıklar",
+     "difficulty": "Zor",
+     "subtopic": "Veriyi temizlemek",
+     "body": "`tr.txt` dosyasında Türkçe biçimde sayılar var, her satırda bir tane: `3,5`. Betik onları iki ayrı sütun sanıyor. Düzelt: sayılar `v` sütun vektöründe olmalı.",
+     "code": "% tr.txt hazır geliyor\nv = csvread('tr.txt');\n",
+     "tests": [
+      {
+       "setup": "fid = fopen('tr.txt', 'w'); fprintf(fid, '%s', ['3,5' char(10) '0,25' char(10) '12' char(10)]); fclose(fid); clear fid ans",
+       "vars": {
+        "v": "[3.5; 0.25; 12]"
+       }
+      },
+      {
+       "setup": "fid = fopen('tr.txt', 'w'); fprintf(fid, '%s', ['-1,5' char(10) '7,125' char(10)]); fclose(fid); clear fid ans",
+       "hidden": true,
+       "vars": {
+        "v": "[-1.5; 7.125]"
+       }
+      }
+     ],
+     "hints": [
+      "Virgülü noktaya çevirmek için dosyayı önce metin olarak oku.",
+      "`fileread`, `strrep`, `sscanf(s, '%f')`"
+     ],
+     "why": "Ayraç ile ondalık işareti aynı karakterse `csvread` ayırt edemez ve hata da vermez. Dosyayı açıp ilk satırına bakmak bu yüzden iyi bir alışkanlıktır.",
+     "solution": "s = fileread('tr.txt');\ns = strrep(s, ',', '.');\nv = sscanf(s, '%f');\n"
+    },
+    {
+     "id": "dos-mat",
+     "type": "truefalse",
+     "title": "Değişkenleri saklamak",
+     "difficulty": "Kolay",
+     "subtopic": "MAT dosyaları",
+     "body": "`save('is.mat', 'x')` ile kaydedilen `x`, sonra `load('is.mat')` ile aynı adla geri gelir.",
+     "code": "x = [1 2; 3 4];\nsave('is.mat', 'x')\nclear x\nload('is.mat')\ndisp(x)\n",
+     "answer": 0,
+     "hints": [
+      "`save` değişkenin adını da saklar mı?",
+      "`clear` sonrası `x` nereden geliyor?"
+     ],
+     "why": ".mat dosyası değişkenleri adları, boyutları ve türleriyle tutar. Uzun hesapların sonucunu saklamak için en kolay yoldur."
+    },
+    {
+     "id": "dos-ozet",
+     "type": "script",
+     "title": "Dosyadan rapora",
+     "difficulty": "Zor",
+     "subtopic": "Dosyaya yazmak",
+     "body": "`guc.csv` başlıksız iki sütun: zaman (s) ve güç (W). Harcanan enerjiyi yamuk kuralıyla `E` (joule), en yüksek gücün anını `tm` değişkenine hesapla. Sonra `rapor.txt` dosyasına tek satır yaz: `Enerji: 12.5 J` biçiminde, bir basamaklı. Son satır raporu `metin` değişkenine okuyor.",
+     "code": "% guc.csv hazır geliyor\n\n\nmetin = fileread('rapor.txt');\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "fid = fopen('guc.csv', 'w'); fprintf(fid, '%s', ['0,0' char(10) '1,10' char(10) '2,10' char(10) '3,5' char(10)]); fclose(fid); clear fid ans",
+       "vars": {
+        "E": "22.5",
+        "tm": "1",
+        "metin": "['Enerji: 22.5 J' char(10)]"
+       }
+      },
+      {
+       "setup": "fid = fopen('guc.csv', 'w'); fprintf(fid, '%s', ['0,2' char(10) '0.5,8' char(10) '2,4' char(10)]); fclose(fid); clear fid ans",
+       "hidden": true,
+       "vars": {
+        "E": "11.5",
+        "tm": "0.5",
+        "metin": "['Enerji: 11.5 J' char(10)]"
+       }
+      }
+     ],
+     "hints": [
+      "Üç iş var: oku, hesapla, yaz. Sırayla ilerle.",
+      "Enerji `trapz(t, P)`, an için `max`’ın ikinci sonucu."
+     ],
+     "why": "Ölçüm betiklerinin çoğu bu üç parçadan oluşur. Parçaları ayrı tutarsan yeni bir dosya geldiğinde yalnızca adını değiştirirsin.",
+     "solution": "A = csvread('guc.csv');\nt = A(:, 1);\nP = A(:, 2);\nE = trapz(t, P);\n[p, k] = max(P);\ntm = t(k);\nfid = fopen('rapor.txt', 'w');\nfprintf(fid, 'Enerji: %.1f J\\n', E);\nfclose(fid);\n\nmetin = fileread('rapor.txt');\n"
+    },
+    {
+     "id": "dos-csvwrite",
+     "type": "script",
+     "title": "Matrisi kaydet",
+     "difficulty": "Kolay",
+     "subtopic": "Dosyaya yazmak",
+     "body": "`A` matrisi hazır geliyor. Virgülle ayrılmış olarak `cikti.csv` dosyasına yaz. Son satır dosyayı geri okuyup `B` değişkenine koyuyor.",
+     "code": "% A hazır geliyor\n\n\nB = csvread('cikti.csv');\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "A = [1 2; 3 4];",
+       "vars": {
+        "B": "[1 2; 3 4]"
+       }
+      },
+      {
+       "setup": "A = [10 20 30];",
+       "hidden": true,
+       "vars": {
+        "B": "[10 20 30]"
+       }
+      }
+     ],
+     "hints": [
+      "Okumak için `csvread` vardı. Yazmak için?",
+      "`csvwrite(dosya, matris)`"
+     ],
+     "why": "MATLAB’ın yeni sürümlerinde önerilen karşılığı `writematrix`. `csvwrite` eski ama her iki motorda da çalışır ve 5 anlamlı basamakla yazar.",
+     "solution": "csvwrite('cikti.csv', A)\n\nB = csvread('cikti.csv');\n",
+     "extra": true
+    },
+    {
+     "id": "dos-noktali",
+     "type": "script",
+     "title": "Başka ayraçlar",
+     "difficulty": "Orta",
+     "subtopic": "Sayı tablosu okumak",
+     "body": "`tablo.txt` dosyasında sayılar noktalı virgülle ayrılmış. Her satırın toplamını sütun olarak `s` değişkenine hesapla.\n\n```\n1;2;3\n4;5;6\n```",
+     "code": "% tablo.txt hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "fid = fopen('tablo.txt', 'w'); fprintf(fid, '%s', ['1;2;3' char(10) '4;5;6' char(10)]); fclose(fid); clear fid ans",
+       "vars": {
+        "s": "[6; 15]"
+       }
+      },
+      {
+       "setup": "fid = fopen('tablo.txt', 'w'); fprintf(fid, '%s', ['10;0.5' char(10) '-1;1' char(10) '2;2' char(10)]); fclose(fid); clear fid ans",
+       "hidden": true,
+       "vars": {
+        "s": "[10.5; 0; 4]"
+       }
+      }
+     ],
+     "hints": [
+      "`csvread` yalnızca virgülle ayrılmış dosyalar içindir.",
+      "`dlmread(dosya, ';')`"
+     ],
+     "why": "Virgülü ondalık işareti olarak kullanan ülkelerde CSV dosyaları noktalı virgülle ayrılır.",
+     "solution": "A = dlmread('tablo.txt', ';');\ns = sum(A, 2);\n",
+     "extra": true
+    },
+    {
+     "id": "dos-cok-dosya",
+     "type": "script",
+     "title": "Üç dosyayı birleştir",
+     "difficulty": "Zor",
+     "subtopic": "Birden çok dosya",
+     "body": "`gun1.csv`, `gun2.csv` ve `gun3.csv` dosyalarının her birinde tek sütun ölçüm var, uzunlukları farklı. Her günün ortalamasını 1x3 `m` vektörüne, bütün ölçümlerin sayısını `n` değişkenine hesapla.",
+     "code": "% gun1.csv, gun2.csv ve gun3.csv hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "fid = fopen('gun1.csv', 'w'); fprintf(fid, '%s', ['1' char(10) '2' char(10) '3' char(10)]); fclose(fid); clear fid ans; fid = fopen('gun2.csv', 'w'); fprintf(fid, '%s', ['10' char(10)]); fclose(fid); clear fid ans; fid = fopen('gun3.csv', 'w'); fprintf(fid, '%s', ['4' char(10) '6' char(10)]); fclose(fid); clear fid ans",
+       "vars": {
+        "m": "[2 10 5]",
+        "n": "6"
+       }
+      },
+      {
+       "setup": "fid = fopen('gun1.csv', 'w'); fprintf(fid, '%s', ['5' char(10)]); fclose(fid); clear fid ans; fid = fopen('gun2.csv', 'w'); fprintf(fid, '%s', ['1' char(10) '0' char(10)]); fclose(fid); clear fid ans; fid = fopen('gun3.csv', 'w'); fprintf(fid, '%s', ['2' char(10) '2' char(10) '2' char(10) '6' char(10)]); fclose(fid); clear fid ans",
+       "hidden": true,
+       "vars": {
+        "m": "[5 0.5 3]",
+        "n": "7"
+       }
+      }
+     ],
+     "hints": [
+      "Dosya adlarını döngüde üret.",
+      "`sprintf('gun%d.csv', k)`"
+     ],
+     "why": "Dosyalara düzenli adlar vermek bu döngüyü mümkün kılar. Sayısı belli değilse `dir('gun*.csv')` klasördeki adları listeler.",
+     "solution": "m = zeros(1, 3);\nn = 0;\nfor k = 1:3\n    v = csvread(sprintf('gun%d.csv', k));\n    m(k) = mean(v);\n    n = n + numel(v);\nend\n",
+     "extra": true
+    },
+    {
+     "id": "dos-anahtar",
+     "type": "script",
+     "title": "Ayar dosyası",
+     "difficulty": "Zor",
+     "subtopic": "Karışık sütunlar",
+     "body": "`ayar.txt` dosyasında her satır `ad=sayı` biçiminde. Bunları `a` adlı bir struct’a al: alan adı soldaki yazı, değeri sayı.\n\n```\nR=470\nC=0.001\n```",
+     "code": "% ayar.txt hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "fid = fopen('ayar.txt', 'w'); fprintf(fid, '%s', ['R=470' char(10) 'C=0.001' char(10)]); fclose(fid); clear fid ans",
+       "vars": {
+        "a": "struct('R', 470, 'C', 0.001)"
+       }
+      },
+      {
+       "setup": "fid = fopen('ayar.txt', 'w'); fprintf(fid, '%s', ['kazanc=2.5' char(10) 'fs=1000' char(10) 'N=64' char(10)]); fclose(fid); clear fid ans",
+       "hidden": true,
+       "vars": {
+        "a": "struct('kazanc', 2.5, 'fs', 1000, 'N', 64)"
+       }
+      }
+     ],
+     "hints": [
+      "Her satırı `=` işaretinden ikiye böl.",
+      "Alan adı değişkenden gelince `a.(ad) = deger`."
+     ],
+     "why": "Ayarları koddan ayırmak, aynı betiği başka değerlerle çalıştırmayı kolaylaştırır. Yeni bir ayar eklenince kod değişmez.",
+     "solution": "fid = fopen('ayar.txt');\ns = fgetl(fid);\nwhile ischar(s)\n    p = strsplit(s, '=');\n    a.(p{1}) = str2double(p{2});\n    s = fgetl(fid);\nend\nfclose(fid);\n",
+     "extra": true
+    },
+    {
+     "id": "dos-w-a",
+     "type": "read",
+     "title": "Üzerine yazmak",
+     "difficulty": "Orta",
+     "subtopic": "Dosyaya yazmak",
+     "body": "Bir betik her çalıştığında `fopen('kayit.txt', 'w')` ile bir satır yazıyor. Beş kez çalıştırınca dosyada kaç satır olur?",
+     "code": "fid = fopen('kayit.txt', 'w');\nfprintf(fid, 'olcum\\n');\nfclose(fid);\n",
+     "options": [
+      "5",
+      "1",
+      "0",
+      "Hata verir"
+     ],
+     "answer": 1,
+     "hints": [
+      "`'w'` dosyayı açarken eskisine ne yapar?",
+      "Eklemek için `'a'` (append) vardır."
+     ],
+     "why": "`'w'` dosyayı baştan yazar, eski içerik silinir. Kayıt biriktirmek için `'a'` kullan.",
+     "extra": true
+    },
+    {
+     "id": "dos-ciz",
+     "type": "plot",
+     "title": "Dosyadan grafik",
+     "difficulty": "Orta",
+     "subtopic": "Birden çok dosya",
+     "body": "`isi.csv` başlıksız iki sütun: zaman ve sıcaklık. Dosyayı oku ve sıcaklığı zamana göre çiz. Eksen adları `t (s)` ve `T (C)`.",
+     "code": "% isi.csv hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "xlabel": "t (s)",
+        "ylabel": "T (C)",
+        "items": [
+         {
+          "x": "[0 10 20 30]",
+          "y": "[20 35 44 50]"
+         }
+        ]
+       },
+       "setup": "fid = fopen('isi.csv', 'w'); fprintf(fid, '%s', ['0,20' char(10) '10,35' char(10) '20,44' char(10) '30,50' char(10)]); fclose(fid); clear fid ans"
+      }
+     ],
+     "hints": [
+      "Önce matris, sonra sütunları seç.",
+      "`plot(A(:, 1), A(:, 2))`"
+     ],
+     "why": "Dosya okuma ile çizim aynı betikte olunca yeni ölçümde yalnızca dosya değişir, grafik kendiliğinden yenilenir.",
+     "solution": "A = csvread('isi.csv');\nplot(A(:, 1), A(:, 2))\nxlabel('t (s)')\nylabel('T (C)')\n",
+     "extra": true
+    },
+    {
+     "id": "dos-save-ad",
+     "type": "output",
+     "title": "Yalnızca bir değişken",
+     "difficulty": "Orta",
+     "subtopic": "MAT dosyaları",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "a = 1;\nb = 2;\nsave('k.mat', 'a')\nclear\nload('k.mat')\ndisp(exist('a', 'var'))\ndisp(exist('b', 'var'))\n",
+     "answer": "1\n0",
+     "hints": [
+      "`save` hangi değişkenleri yazdı?",
+      "`clear` ikisini de siliyor."
+     ],
+     "why": "Ad yazmazsan `save('k.mat')` bütün çalışma alanını kaydeder. `s = load('k.mat')` yazarsan değişkenler dağılmaz, bir struct’ın alanları olur.",
+     "extra": true
+    }
+   ]
+  }
+ ]
+}

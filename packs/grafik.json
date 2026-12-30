@@ -1,0 +1,1826 @@
+{
+ "id": "grafik",
+ "title": "Grafik",
+ "topics": [
+  {
+   "id": "cizgi",
+   "questions": [
+    {
+     "id": "ciz-ilk",
+     "type": "plot",
+     "title": "İlk grafiğin",
+     "difficulty": "Kolay",
+     "subtopic": "plot",
+     "body": "`t` ve `v` hazır geliyor. Yatayda `t`, dikeyde `v` olacak şekilde çizgi grafiğini çiz.",
+     "code": "% t ve v hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "items": [
+         {
+          "x": "0:4",
+          "y": "[0 3 4 3 0]"
+         }
+        ]
+       },
+       "setup": "t = 0:4; v = [0 3 4 3 0];"
+      }
+     ],
+     "hints": [
+      "İki vektörü sırayla alan tek bir komut yeter.",
+      "Önce yatay eksendeki değerler yazılır."
+     ],
+     "why": "`plot(t, v)` noktaları (t(1), v(1)), (t(2), v(2))... diye alır ve düz çizgilerle birleştirir.",
+     "solution": "plot(t, v)\n"
+    },
+    {
+     "id": "ciz-parabol",
+     "type": "plot",
+     "title": "Parabol",
+     "difficulty": "Kolay",
+     "subtopic": "plot",
+     "body": "x’i -3 ile 3 arasında 61 eşit aralıklı noktada al ve y = x² - 4 eğrisini çiz.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "items": [
+         {
+          "x": "linspace(-3, 3, 61)",
+          "y": "linspace(-3, 3, 61) .^ 2 - 4"
+         }
+        ]
+       }
+      }
+     ],
+     "hints": [
+      "Önce noktalar, sonra o noktalardaki değerler, en son çizim.",
+      "`linspace(-3, 3, 61)` ve `.^`"
+     ],
+     "why": "MATLAB formülü değil noktaları çizer. Bu yüzden önce x noktalarını kendin üretirsin.",
+     "solution": "x = linspace(-3, 3, 61);\ny = x .^ 2 - 4;\nplot(x, y)\n"
+    },
+    {
+     "id": "ciz-etiket",
+     "type": "plot",
+     "title": "Eksenlere ad ver",
+     "difficulty": "Kolay",
+     "subtopic": "Eksen yazıları",
+     "body": "Hazır gelen `t` ve `v` verisini çiz. Başlık `Kondansator`, yatay eksen `t (s)`, dikey eksen `v (V)` olsun.",
+     "code": "% t ve v hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "title": "Kondansator",
+        "xlabel": "t (s)",
+        "ylabel": "v (V)",
+        "items": [
+         {
+          "x": "0:5",
+          "y": "[0 6.3 8.6 9.5 9.8 9.9]"
+         }
+        ]
+       },
+       "setup": "t = 0:5; v = [0 6.3 8.6 9.5 9.8 9.9];"
+      }
+     ],
+     "hints": [
+      "Yazılar çizimden önce mi sonra mı gelmeli?",
+      "`title`, `xlabel`, `ylabel`"
+     ],
+     "why": "`plot` yeni bir çizim başlatırken eski yazıları siler. Bu yüzden yazılar her zaman `plot` satırından sonra gelir.",
+     "solution": "plot(t, v)\ntitle('Kondansator')\nxlabel('t (s)')\nylabel('v (V)')\n"
+    },
+    {
+     "id": "ciz-stil",
+     "type": "plot",
+     "title": "Kırmızı ve kesikli",
+     "difficulty": "Kolay",
+     "subtopic": "Çizgi stili",
+     "body": "`x` ve `y` hazır geliyor. Grafiği kırmızı, kesikli çizgiyle ve ızgara açık olarak çiz.",
+     "code": "% x ve y hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "grid": true,
+        "items": [
+         {
+          "x": "1:4",
+          "y": "[2 1 4 3]",
+          "style": "--",
+          "color": "r"
+         }
+        ]
+       },
+       "setup": "x = 1:4; y = [2 1 4 3];"
+      }
+     ],
+     "hints": [
+      "Üçüncü değer bir biçim metnidir: renk ve çizgi türü.",
+      "Kırmızı `r`, kesikli `--`. Izgara ayrı bir komut."
+     ],
+     "why": "`'r--'` renk ile çizgi türünü birlikte söyler. Sırası önemli değildir, `'--r'` da olur.",
+     "solution": "plot(x, y, 'r--')\ngrid on\n"
+    },
+    {
+     "id": "ciz-koseli",
+     "type": "mcq",
+     "title": "Neden köşeli çıktı?",
+     "difficulty": "Kolay",
+     "subtopic": "Nokta sayısı",
+     "body": "`x = 0:6; plot(x, sin(x))` yumuşak bir eğri yerine köşeli bir çizgi verdi. Sebebi nedir?",
+     "code": "x = 0:6;\nplot(x, sin(x))\n",
+     "options": [
+      "`sin` tam sayılarla çalışmaz",
+      "Yalnızca 7 nokta var ve aralarına düz çizgi çekiliyor",
+      "`plot` yerine `curve` kullanılmalı",
+      "x radyan değil"
+     ],
+     "answer": 1,
+     "hints": [
+      "MATLAB iki nokta arasında ne çizer?",
+      "Nokta sayısını artırırsan ne olur?"
+     ],
+     "why": "`plot` noktaları düz çizgilerle birleştirir. `linspace(0, 6, 200)` ile noktalar sıklaşınca göz köşeleri görmez."
+    },
+    {
+     "id": "ciz-isaret",
+     "type": "plot",
+     "title": "Yalnızca ölçüm noktaları",
+     "difficulty": "Kolay",
+     "subtopic": "Çizgi stili",
+     "body": "`T` ve `R` ölçüm noktaları hazır geliyor. Noktaları birleştirmeden, her birini mavi bir daireyle göster.",
+     "code": "% T ve R hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "items": [
+         {
+          "x": "[10 20 30 40]",
+          "y": "[108 117 124 133]",
+          "style": "none",
+          "marker": "o",
+          "color": "b"
+         }
+        ]
+       },
+       "setup": "T = [10 20 30 40]; R = [108 117 124 133];"
+      }
+     ],
+     "hints": [
+      "Biçim metninde çizgi türü yazmazsan ama işaretçi yazarsan ne olur?",
+      "Mavi `b`, daire `o`."
+     ],
+     "why": "İşaretçi yazıp çizgi türü yazmayınca yalnızca noktalar çizilir. Ölçümler noktayla, modeller çizgiyle gösterilir.",
+     "solution": "plot(T, R, 'bo')\n"
+    },
+    {
+     "id": "ciz-sinir",
+     "type": "plot",
+     "title": "Eksen sınırları",
+     "difficulty": "Orta",
+     "subtopic": "Eksen sınırları",
+     "body": "`t` ve `s` hazır geliyor. Çiz, yatay ekseni 0 ile 2, dikey ekseni -1.5 ile 1.5 arasında göster.",
+     "code": "% t ve s hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "xlim": [
+         0,
+         2
+        ],
+        "ylim": [
+         -1.5,
+         1.5
+        ],
+        "items": [
+         {
+          "x": "0:0.05:4",
+          "y": "sin(2 * pi * (0:0.05:4))"
+         }
+        ]
+       },
+       "setup": "t = 0:0.05:4; s = sin(2 * pi * t);"
+      }
+     ],
+     "hints": [
+      "Verinin tamamı çizilecek, yalnızca görünen pencere küçülecek.",
+      "`axis([xmin xmax ymin ymax])`"
+     ],
+     "why": "Sınırlar veriyi silmez, yalnızca görünen bölgeyi seçer. `xlim` ve `ylim` ile ayrı ayrı da verebilirsin.",
+     "solution": "plot(t, s)\naxis([0 2 -1.5 1.5])\n"
+    },
+    {
+     "id": "ciz-boyut",
+     "type": "fix",
+     "title": "Çizilmeyen grafik",
+     "difficulty": "Orta",
+     "subtopic": "Nokta sayısı",
+     "body": "Betik \"Vectors must be the same length\" hatası veriyor. `x` ile `y` aynı sayıda noktaya sahip olmalı. Düzelt: `x`, 0 ile 2 arasında `y` ile aynı sayıda nokta olsun.",
+     "examples": [
+      {
+       "in": "y = [1 4 9 16 25];",
+       "out": "x = [0 0.5 1 1.5 2]"
+      }
+     ],
+     "code": "% y hazır geliyor\nx = 0:0.1:2;\nplot(x, y)\n",
+     "tests": [
+      {
+       "setup": "y = [1 4 9 16 25];",
+       "vars": {
+        "x": "[0 0.5 1 1.5 2]"
+       }
+      },
+      {
+       "setup": "y = [3 1 2];",
+       "hidden": true,
+       "vars": {
+        "x": "[0 1 2]"
+       }
+      }
+     ],
+     "hints": [
+      "`0:0.1:2` kaç nokta üretir?",
+      "Nokta sayısını `numel(y)` ile ver."
+     ],
+     "why": "`plot` her x için bir y ister. Uzunluğu veriden almak, ölçüm sayısı değişince de çalışır.",
+     "solution": "x = linspace(0, 2, numel(y));\nplot(x, y)\n"
+    },
+    {
+     "id": "ciz-stem",
+     "type": "plot",
+     "title": "Ayrık değerler",
+     "difficulty": "Orta",
+     "subtopic": "Başka çizim türleri",
+     "body": "`n` = 0, 1, ..., 8 için x(n) = 0.8ⁿ değerlerini ayrık çubuklarla (`stem`) çiz. Yatay eksenin adı `n` olsun.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "xlabel": "n",
+        "items": [
+         {
+          "x": "0:8",
+          "y": "0.8 .^ (0:8)",
+          "type": "stem"
+         }
+        ]
+       }
+      }
+     ],
+     "hints": [
+      "Tabanı sabit, üssü değişen bir kuvvet.",
+      "`plot` yerine `stem` yaz, kullanımı aynı."
+     ],
+     "why": "`stem` noktaların arasını doldurmaz. Yalnızca belli anlarda değeri olan (ayrık) işaretler böyle gösterilir.",
+     "solution": "n = 0:8;\nx = 0.8 .^ n;\nstem(n, x)\nxlabel('n')\n"
+    },
+    {
+     "id": "ciz-log",
+     "type": "plot",
+     "title": "Frekans ekseni",
+     "difficulty": "Orta",
+     "subtopic": "Logaritmik eksen",
+     "body": "`f` ve `H` hazır geliyor. Yatay ekseni logaritmik olacak şekilde çiz ve ızgarayı aç.",
+     "code": "% f ve H hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "grid": true,
+        "xscale": "log",
+        "yscale": "linear",
+        "items": [
+         {
+          "x": "10 .^ (0:5)",
+          "y": "[0 0 -0.4 -10 -30 -50]"
+         }
+        ]
+       },
+       "setup": "f = 10 .^ (0:5); H = [0 0 -0.4 -10 -30 -50];"
+      }
+     ],
+     "hints": [
+      "`plot` ile çizersen 1, 10 ve 100 Hz noktaları nereye sıkışır?",
+      "x ekseni logaritmik olan komut `semilogx`."
+     ],
+     "why": "Logaritmik eksende her 10 kat eşit uzunlukta görünür. Frekans yanıtları bu yüzden `semilogx` ile çizilir.",
+     "solution": "semilogx(f, H)\ngrid on\n"
+    },
+    {
+     "id": "ciz-tek-girdi",
+     "type": "read",
+     "title": "Tek vektörle plot",
+     "difficulty": "Orta",
+     "subtopic": "plot",
+     "body": "`plot([5 8 6])` çizince yatay eksendeki değerler ne olur?",
+     "code": "v = [5 8 6];\nplot(v)\n",
+     "options": [
+      "0, 1, 2",
+      "1, 2, 3",
+      "5, 8, 6",
+      "Hata verir"
+     ],
+     "answer": 1,
+     "hints": [
+      "x verilmedi. MATLAB noktaların yerini nereden bilebilir?",
+      "Saymaya kaçtan başlıyordu?"
+     ],
+     "why": "x verilmezse sıra numaraları kullanılır: 1, 2, 3. Zaman ekseni gerekiyorsa x’i mutlaka yaz."
+    },
+    {
+     "id": "ciz-kalin",
+     "type": "plot",
+     "title": "Kalın çizgi",
+     "difficulty": "Kolay",
+     "subtopic": "Çizgi stili",
+     "body": "`x` ve `y` hazır geliyor. Çizgi kalınlığı 2 olacak şekilde çiz.",
+     "code": "% x ve y hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "items": [
+         {
+          "x": "0:3",
+          "y": "[1 0 2 5]",
+          "width": 2
+         }
+        ]
+       },
+       "setup": "x = 0:3; y = [1 0 2 5];"
+      }
+     ],
+     "hints": [
+      "Kalınlık, ad ve değer çifti olarak yazılır.",
+      "`'LineWidth', 2`"
+     ],
+     "why": "Biçim metniyle verilemeyen özellikler ad-değer çiftleriyle yazılır. İstersen birkaç tanesini art arda ekleyebilirsin.",
+     "solution": "plot(x, y, 'LineWidth', 2)\n",
+     "extra": true
+    },
+    {
+     "id": "ciz-bar",
+     "type": "plot",
+     "title": "Aylık tüketim",
+     "difficulty": "Kolay",
+     "subtopic": "Başka çizim türleri",
+     "body": "`ay` ve `kwh` hazır geliyor. Çubuk grafik (`bar`) çiz, başlığı `Tuketim` olsun.",
+     "code": "% ay ve kwh hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "title": "Tuketim",
+        "items": [
+         {
+          "x": "1:6",
+          "y": "[210 190 180 140 120 160]",
+          "type": "bar"
+         }
+        ]
+       },
+       "setup": "ay = 1:6; kwh = [210 190 180 140 120 160];"
+      }
+     ],
+     "hints": [
+      "Kullanımı `plot` ile aynı.",
+      "Komutun adı `bar`."
+     ],
+     "why": "Çubuklar, birbirinden bağımsız sayıları karşılaştırmak için uygundur. Zamanla sürekli değişen büyüklüklerde çizgi daha iyidir.",
+     "solution": "bar(ay, kwh)\ntitle('Tuketim')\n",
+     "extra": true
+    },
+    {
+     "id": "ciz-daire",
+     "type": "plot",
+     "title": "Çember çiz",
+     "difficulty": "Orta",
+     "subtopic": "Eksen sınırları",
+     "body": "Yarıçapı 2 olan, merkezi (0, 0) noktasındaki çemberi `t = linspace(0, 2*pi, 100)` açılarıyla çiz: x = 2cos(t), y = 2sin(t). Eksen ölçekleri eşit olsun.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "items": [
+         {
+          "x": "2 * cos(linspace(0, 2*pi, 100))",
+          "y": "2 * sin(linspace(0, 2*pi, 100))"
+         }
+        ]
+       }
+      }
+     ],
+     "hints": [
+      "Eğri, x’in bir fonksiyonu değil. İki koordinat da açıya bağlı.",
+      "`plot(x, y)` ve ardından `axis equal`."
+     ],
+     "why": "Ölçekler eşit olmazsa çember elips görünür. Bir x değerine iki y düştüğü için y = f(x) biçiminde çizilemezdi.",
+     "solution": "t = linspace(0, 2*pi, 100);\nx = 2 * cos(t);\ny = 2 * sin(t);\nplot(x, y)\naxis equal\n",
+     "extra": true
+    },
+    {
+     "id": "ciz-tepe",
+     "type": "script",
+     "title": "Tepe noktasını işaretle",
+     "difficulty": "Zor",
+     "subtopic": "plot",
+     "body": "`x` ve `y` hazır geliyor. En büyük y değerini `ym`, o noktanın x değerini `xm` değişkenine koy. Eğriyi ve tepe noktasını kırmızı daireyle aynı grafiğe çiz.",
+     "examples": [
+      {
+       "in": "x = 0:5; y = [0 2 7 6 1 0];",
+       "out": "xm = 2\nym = 7"
+      }
+     ],
+     "code": "% x ve y hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "x = 0:5; y = [0 2 7 6 1 0];",
+       "vars": {
+        "xm": "2",
+        "ym": "7"
+       }
+      },
+      {
+       "setup": "x = linspace(-1, 1, 5); y = [4 1 0 1 2];",
+       "hidden": true,
+       "vars": {
+        "xm": "-1",
+        "ym": "4"
+       }
+      }
+     ],
+     "hints": [
+      "`max` yeri de verir.",
+      "`plot` bir seferde birden çok (x, y, biçim) üçlüsü alabilir."
+     ],
+     "why": "`max(y)` y’nin en büyüğünü verir, x’teki yerini bulmak için ikinci sonuç gerekir. `max(x)` başka bir şeydir.",
+     "solution": "[ym, k] = max(y);\nxm = x(k);\nplot(x, y, 'b', xm, ym, 'ro')\n",
+     "extra": true
+    },
+    {
+     "id": "ciz-sira",
+     "type": "truefalse",
+     "title": "Yazı önce, çizim sonra",
+     "difficulty": "Kolay",
+     "subtopic": "Eksen yazıları",
+     "body": "`title('A')` satırından sonra `plot(1:3)` yazılırsa başlık grafikte kalır.",
+     "code": "title('A')\nplot(1:3)\n",
+     "answer": 1,
+     "hints": [
+      "Yeni bir `plot`, eski çizimi ne yapar?",
+      "Başlık da eski çizimin bir parçası sayılır mı?"
+     ],
+     "why": "`plot` varsayılan olarak ekseni baştan kurar, başlık ve etiketler silinir.",
+     "extra": true
+    },
+    {
+     "id": "ciz-sonen",
+     "type": "plot",
+     "title": "Sönen salınım",
+     "difficulty": "Orta",
+     "subtopic": "Nokta sayısı",
+     "body": "0 ile 10 arasında 201 noktada y = e^(-0.3t) · cos(3t) eğrisini çiz. Yatay eksenin adı `t`, başlık `Sonen salinim` olsun.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "xlabel": "t",
+        "title": "Sonen salinim",
+        "items": [
+         {
+          "x": "linspace(0, 10, 201)",
+          "y": "exp(-0.3 * linspace(0, 10, 201)) .* cos(3 * linspace(0, 10, 201))"
+         }
+        ]
+       }
+      }
+     ],
+     "hints": [
+      "İki vektörün çarpımında nokta gerekir.",
+      "`exp(-0.3 * t) .* cos(3 * t)`"
+     ],
+     "why": "Üstel kısım zarfı, kosinüs salınımı verir. Yaylar ve RLC devreleri böyle söner.",
+     "solution": "t = linspace(0, 10, 201);\ny = exp(-0.3 * t) .* cos(3 * t);\nplot(t, y)\nxlabel('t')\ntitle('Sonen salinim')\n",
+     "extra": true
+    },
+    {
+     "id": "ciz-hangi-tur",
+     "type": "mcq",
+     "title": "Hangi çizim türü?",
+     "difficulty": "Kolay",
+     "subtopic": "Başka çizim türleri",
+     "body": "Bir çarpanın 1 Hz ile 1 MHz arasındaki frekanslara göre değişimini göstermek istiyorsun. Hangisi en okunaklı olur?",
+     "code": "f = 10 .^ (0:6);\n",
+     "options": [
+      "`plot(f, H)`",
+      "`bar(f, H)`",
+      "`semilogx(f, H)`",
+      "`stem(H, f)`"
+     ],
+     "answer": 2,
+     "hints": [
+      "Doğrusal eksende 1 Hz ile 1 kHz arası kaç piksele düşer?",
+      "Her onluk aralığa eşit yer veren eksen hangisi?"
+     ],
+     "why": "Değerler birçok onluğa yayılıyorsa logaritmik eksen kullanılır. Doğrusal eksende ilk beş onluk sol kenara yapışır.",
+     "extra": true
+    }
+   ]
+  },
+  {
+   "id": "coklu-grafik",
+   "questions": [
+    {
+     "id": "cok-hold",
+     "type": "plot",
+     "title": "İki eğri bir arada",
+     "difficulty": "Kolay",
+     "subtopic": "hold",
+     "body": "`x` 0 ile 2π arasında 50 noktayla hazır geliyor. sin(x) ve cos(x) eğrilerini aynı grafikte göster.",
+     "code": "% x hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "items": [
+         {
+          "x": "linspace(0, 2*pi, 50)",
+          "y": "sin(linspace(0, 2*pi, 50))"
+         },
+         {
+          "x": "linspace(0, 2*pi, 50)",
+          "y": "cos(linspace(0, 2*pi, 50))"
+         }
+        ]
+       },
+       "setup": "x = linspace(0, 2*pi, 50);"
+      }
+     ],
+     "hints": [
+      "İkinci `plot` ilkini siler. Bunu ne engeller?",
+      "İki `plot` arasına `hold on`."
+     ],
+     "why": "`hold on` sonraki çizimleri mevcut eksene ekler. `hold off` ile normal davranışa dönersin.",
+     "solution": "plot(x, sin(x))\nhold on\nplot(x, cos(x))\nhold off\n"
+    },
+    {
+     "id": "cok-tek-plot",
+     "type": "plot",
+     "title": "Tek satırda iki eğri",
+     "difficulty": "Kolay",
+     "subtopic": "Tek plot, birden çok çizgi",
+     "body": "`t`, `a` ve `b` hazır geliyor. Tek bir `plot` komutuyla `a`’yı düz mavi, `b`’yi kesikli kırmızı çiz.",
+     "code": "% t, a ve b hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "items": [
+         {
+          "x": "0:3",
+          "y": "[1 2 3 4]",
+          "style": "-",
+          "color": "b"
+         },
+         {
+          "x": "0:3",
+          "y": "[4 3 2 1]",
+          "style": "--",
+          "color": "r"
+         }
+        ]
+       },
+       "setup": "t = 0:3; a = [1 2 3 4]; b = [4 3 2 1];"
+      }
+     ],
+     "hints": [
+      "`plot`, (x, y, biçim) üçlülerini art arda alabilir.",
+      "İkinci eğri için `t` bir kez daha yazılır."
+     ],
+     "why": "Eğrileri tek komutta çizince `hold` gerekmez. Her eğrinin kendi x verisi olabilir.",
+     "solution": "plot(t, a, 'b-', t, b, 'r--')\n"
+    },
+    {
+     "id": "cok-legend",
+     "type": "plot",
+     "title": "Hangisi hangisi?",
+     "difficulty": "Kolay",
+     "subtopic": "Açıklama kutusu",
+     "body": "`t`, `giris` ve `cikis` hazır geliyor. İkisini aynı grafikte çiz, açıklama kutusunda sırasıyla `giris` ve `cikis` yazsın.",
+     "code": "% t, giris ve cikis hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "legend": [
+         "giris",
+         "cikis"
+        ],
+        "items": [
+         {
+          "x": "0:4",
+          "y": "[0 1 1 1 1]"
+         },
+         {
+          "x": "0:4",
+          "y": "[0 0.4 0.7 0.8 0.9]"
+         }
+        ]
+       },
+       "setup": "t = 0:4; giris = [0 1 1 1 1]; cikis = [0 0.4 0.7 0.8 0.9];"
+      }
+     ],
+     "hints": [
+      "Açıklama yazılarının sırası neye göre?",
+      "`legend` metinleri çizim sırasıyla alır."
+     ],
+     "why": "`legend` yazıları eğrilere çizildikleri sırayla dağıtılır. Sırayı karıştırırsan grafik yanlış bilgi verir ve kimse fark etmez.",
+     "solution": "plot(t, giris, t, cikis)\nlegend('giris', 'cikis')\n"
+    },
+    {
+     "id": "cok-subplot",
+     "type": "plot",
+     "title": "Alt alta iki alan",
+     "difficulty": "Orta",
+     "subtopic": "subplot",
+     "body": "`t`, `v` ve `akim` hazır geliyor. Pencereyi alt alta iki alana böl. Üstte `v`, başlığı `Gerilim`; altta `akim`, başlığı `Akim` olsun.",
+     "code": "% t, v ve akim hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "panels": [
+         {
+          "title": "Gerilim",
+          "items": [
+           {
+            "x": "0:3",
+            "y": "[5 5 4 3]"
+           }
+          ]
+         },
+         {
+          "title": "Akim",
+          "items": [
+           {
+            "x": "0:3",
+            "y": "[0 2 3 1]"
+           }
+          ]
+         }
+        ]
+       },
+       "setup": "t = 0:3; v = [5 5 4 3]; akim = [0 2 3 1];"
+      }
+     ],
+     "hints": [
+      "`subplot(satır, sütun, sıra)`: kaç satır, kaç sütun?",
+      "`subplot(2, 1, 1)` ve `subplot(2, 1, 2)`."
+     ],
+     "why": "`subplot` hem alanı oluşturur hem de sonraki komutların nereye çizileceğini seçer. Her alanın kendi başlığı ve etiketleri vardır.",
+     "solution": "subplot(2, 1, 1)\nplot(t, v)\ntitle('Gerilim')\nsubplot(2, 1, 2)\nplot(t, akim)\ntitle('Akim')\n"
+    },
+    {
+     "id": "cok-subplot-sira",
+     "type": "mcq",
+     "title": "Kaçıncı alan?",
+     "difficulty": "Orta",
+     "subtopic": "subplot",
+     "body": "`subplot(2, 3, 4)` hangi alanı seçer?",
+     "code": "subplot(2, 3, 4)\n",
+     "options": [
+      "1. satır, 4. sütun",
+      "2. satır, 1. sütun",
+      "2. satır, 2. sütun",
+      "4. satır, 1. sütun"
+     ],
+     "answer": 1,
+     "hints": [
+      "2 satır, 3 sütun: toplam 6 alan.",
+      "Sayma soldan sağa, sonra bir alt satıra."
+     ],
+     "why": "Alanlar satır satır sayılır: 1, 2, 3 üstte, 4, 5, 6 altta. Matris indekslemesi ise sütun sütun sayar, ikisini karıştırma."
+    },
+    {
+     "id": "cok-model-olcum",
+     "type": "plot",
+     "title": "Ölçüm ve model",
+     "difficulty": "Orta",
+     "subtopic": "hold",
+     "body": "Ölçümler `x` ve `y` olarak hazır geliyor. Ölçümleri siyah dairelerle, y = 2x + 1 modelini aynı `x` noktalarında kırmızı düz çizgiyle aynı grafikte göster.",
+     "code": "% x ve y hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "items": [
+         {
+          "x": "0:4",
+          "y": "[1.2 2.8 5.1 7.3 8.8]",
+          "style": "none",
+          "marker": "o",
+          "color": "k"
+         },
+         {
+          "x": "0:4",
+          "y": "[1 3 5 7 9]",
+          "style": "-",
+          "color": "r"
+         }
+        ]
+       },
+       "setup": "x = 0:4; y = [1.2 2.8 5.1 7.3 8.8];"
+      }
+     ],
+     "hints": [
+      "İki çizim, iki farklı biçim.",
+      "Siyah `k`, kırmızı `r`."
+     ],
+     "why": "Ölçümü nokta, modeli çizgi olarak göstermek bir alışkanlıktır: okuyan hangisinin gerçek veri olduğunu hemen anlar.",
+     "solution": "plot(x, y, 'ko')\nhold on\nplot(x, 2 * x + 1, 'r-')\nhold off\n"
+    },
+    {
+     "id": "cok-unutulan-hold",
+     "type": "fix",
+     "title": "Kaybolan eğri",
+     "difficulty": "Kolay",
+     "subtopic": "hold",
+     "body": "Üç eğri çizilmesi gerekiyor ama ekranda yalnızca sonuncusu kalıyor. Düzelt. `n` ekrandaki çizgi sayısı, 3 olmalı.",
+     "code": "x = 0:5;\nplot(x, x)\nplot(x, 2 * x)\nplot(x, 3 * x)\nn = numel(get(gca, 'children'));\n",
+     "tests": [
+      {
+       "vars": {
+        "n": "3"
+       }
+      }
+     ],
+     "hints": [
+      "Her `plot` neyi siliyor?",
+      "`hold on` ilk çizimden sonra bir kez yazılır."
+     ],
+     "why": "`hold on` bir kez yazılınca `hold off` gelene kadar geçerlidir. Her çizimden önce tekrarlamak gerekmez.",
+     "solution": "x = 0:5;\nplot(x, x)\nhold on\nplot(x, 2 * x)\nplot(x, 3 * x)\nhold off\nn = numel(get(gca, 'children'));\n"
+    },
+    {
+     "id": "cok-dongu",
+     "type": "plot",
+     "title": "Döngüyle eğri ailesi",
+     "difficulty": "Orta",
+     "subtopic": "Döngüyle çizim",
+     "body": "a = 1, 2, 3 için y = e^(-a·x) eğrilerini aynı grafikte çiz. `x` hazır geliyor. Döngü kullan.",
+     "code": "% x hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "items": [
+         {
+          "x": "0:0.1:2",
+          "y": "exp(-(0:0.1:2))"
+         },
+         {
+          "x": "0:0.1:2",
+          "y": "exp(-2 * (0:0.1:2))"
+         },
+         {
+          "x": "0:0.1:2",
+          "y": "exp(-3 * (0:0.1:2))"
+         }
+        ]
+       },
+       "setup": "x = 0:0.1:2;"
+      }
+     ],
+     "use": [
+      "for"
+     ],
+     "hints": [
+      "`hold on` döngünün neresinde olmalı?",
+      "Döngü değişkeni doğrudan formüle girebilir."
+     ],
+     "why": "`hold on` döngüden önce yazılınca her tur eskisinin üstüne ekler. Renkleri MATLAB sırayla kendisi değiştirir.",
+     "solution": "hold on\nfor a = 1:3\n    plot(x, exp(-a * x))\nend\nhold off\n"
+    },
+    {
+     "id": "cok-figure",
+     "type": "truefalse",
+     "title": "Yeni pencere",
+     "difficulty": "Kolay",
+     "subtopic": "figure ve kaydetme",
+     "body": "`plot(1:3)` satırından sonra `figure` ve `plot(4:6)` yazılırsa ilk grafik silinir.",
+     "code": "plot(1:3)\nfigure\nplot(4:6)\n",
+     "answer": 1,
+     "hints": [
+      "`figure` ne yapar?",
+      "İkinci `plot` hangi pencereye çizer?"
+     ],
+     "why": "`figure` yeni ve boş bir pencere açar, ilki olduğu gibi kalır. Yazmasaydın ikinci çizim ilkinin yerine geçerdi."
+    },
+    {
+     "id": "cok-matris",
+     "type": "read",
+     "title": "Matris çizmek",
+     "difficulty": "Orta",
+     "subtopic": "Tek plot, birden çok çizgi",
+     "body": "`Y` 100x3 bir matris ise `plot(t, Y)` kaç çizgi çizer? `t` 100 elemanlı.",
+     "code": "t = (1:100)';\nY = [t, 2*t, 3*t];\nplot(t, Y)\n",
+     "options": [
+      "1",
+      "3",
+      "100",
+      "300"
+     ],
+     "answer": 1,
+     "hints": [
+      "Her sütun ayrı bir sensörse kaç sensör var?",
+      "`plot` matrisin sütunlarına bakar."
+     ],
+     "why": "Matrisin her sütunu ayrı bir çizgi olur. Ölçüm tablosunu böylece tek komutla çizebilirsin."
+    },
+    {
+     "id": "cok-iki-yan",
+     "type": "plot",
+     "title": "Yan yana, ayrı ölçek",
+     "difficulty": "Zor",
+     "subtopic": "subplot",
+     "body": "`f` ve `H` hazır geliyor. Yan yana iki alan aç. Solda `plot` ile doğrusal, sağda `semilogx` ile logaritmik eksende çiz. İkisinde de yatay eksenin adı `f (Hz)` olsun.",
+     "code": "% f ve H hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "panels": [
+         {
+          "xlabel": "f (Hz)",
+          "xscale": "linear",
+          "items": [
+           {
+            "x": "10 .^ (0:4)",
+            "y": "[1 1 0.9 0.3 0.05]"
+           }
+          ]
+         },
+         {
+          "xlabel": "f (Hz)",
+          "xscale": "log",
+          "items": [
+           {
+            "x": "10 .^ (0:4)",
+            "y": "[1 1 0.9 0.3 0.05]"
+           }
+          ]
+         }
+        ]
+       },
+       "setup": "f = 10 .^ (0:4); H = [1 1 0.9 0.3 0.05];"
+      }
+     ],
+     "hints": [
+      "Yan yana demek kaç satır, kaç sütun?",
+      "`subplot(1, 2, 1)` ve `subplot(1, 2, 2)`. Etiketi iki alanda da yazmalısın."
+     ],
+     "why": "Etiketler alana özeldir, bir kez yazmak yetmez. Yan yana iki ölçek, logaritmik eksenin ne kazandırdığını gösterir.",
+     "solution": "subplot(1, 2, 1)\nplot(f, H)\nxlabel('f (Hz)')\nsubplot(1, 2, 2)\nsemilogx(f, H)\nxlabel('f (Hz)')\n"
+    },
+    {
+     "id": "cok-esik",
+     "type": "plot",
+     "title": "Eşik çizgisi",
+     "difficulty": "Orta",
+     "subtopic": "hold",
+     "body": "`t` ve `T` hazır geliyor. Sıcaklığı çiz ve 60 değerinde, `t`’nin başından sonuna uzanan yatay kesikli siyah bir çizgi ekle.",
+     "code": "% t ve T hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "items": [
+         {
+          "x": "0:5",
+          "y": "[40 52 63 70 66 58]"
+         },
+         {
+          "x": "[0 5]",
+          "y": "[60 60]",
+          "style": "--",
+          "color": "k"
+         }
+        ]
+       },
+       "setup": "t = 0:5; T = [40 52 63 70 66 58];"
+      }
+     ],
+     "hints": [
+      "Bir doğru çizmek için kaç nokta yeter?",
+      "x değerleri `[t(1) t(end)]`, y değerleri `[60 60]`."
+     ],
+     "why": "İki nokta bir doğruyu belirler. Sınır değerlerini böyle göstermek, ölçümün ne zaman aştığını hemen okutur.",
+     "solution": "plot(t, T)\nhold on\nplot([t(1) t(end)], [60 60], 'k--')\nhold off\n",
+     "extra": true
+    },
+    {
+     "id": "cok-legend-dongu",
+     "type": "plot",
+     "title": "Kendini yazan açıklama",
+     "difficulty": "Zor",
+     "subtopic": "Döngüyle çizim",
+     "body": "k = 1, 2, 3 için y = k · x doğrularını döngüyle çiz. Açıklama kutusunda `k=1`, `k=2`, `k=3` yazsın. `x` hazır geliyor.",
+     "code": "% x hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "legend": [
+         "k=1",
+         "k=2",
+         "k=3"
+        ],
+        "items": [
+         {
+          "x": "0:4",
+          "y": "0:4"
+         },
+         {
+          "x": "0:4",
+          "y": "2 * (0:4)"
+         },
+         {
+          "x": "0:4",
+          "y": "3 * (0:4)"
+         }
+        ]
+       },
+       "setup": "x = 0:4;"
+      }
+     ],
+     "hints": [
+      "Yazıları bir hücre dizisinde biriktirebilirsin.",
+      "`legend` bir hücre dizisi de alır. Yazı için `sprintf('k=%d', k)`."
+     ],
+     "why": "Yazıları hesaplanan değerlerden üretmek, eğri sayısı değişince açıklamanın yanlış kalmasını önler.",
+     "solution": "ad = cell(1, 3);\nhold on\nfor k = 1:3\n    plot(x, k * x)\n    ad{k} = sprintf('k=%d', k);\nend\nhold off\nlegend(ad)\n",
+     "extra": true
+    },
+    {
+     "id": "cok-iki-yil",
+     "type": "plot",
+     "title": "İki yıl, tek komut",
+     "difficulty": "Orta",
+     "subtopic": "Tek plot, birden çok çizgi",
+     "body": "İki yılın üç aylık tüketimi `A` ve `B` satır vektörlerinde. İki yılı iki ayrı çizgi olarak, `plot` komutunu yalnızca bir kez ve matris vererek çiz. `ay` da hazır geliyor.",
+     "code": "% ay, A ve B hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "items": [
+         {
+          "x": "1:3",
+          "y": "[10 12 9]"
+         },
+         {
+          "x": "1:3",
+          "y": "[8 14 11]"
+         }
+        ]
+       },
+       "setup": "ay = 1:3; A = [10 12 9]; B = [8 14 11];"
+      }
+     ],
+     "hints": [
+      "`plot` matrisin sütunlarını ayrı çizgi yapar. Satır vektörlerini nasıl sütuna çevirirsin?",
+      "`[A' B']` 3x2 bir matristir."
+     ],
+     "why": "Her sütun bir çizgi olduğu için önce vektörleri sütuna çevirip yan yana koydun. Ölçüm tabloları zaten bu biçimde olur.",
+     "solution": "plot(ay, [A' B'])\n",
+     "extra": true
+    },
+    {
+     "id": "cok-ishold",
+     "type": "output",
+     "title": "Kaç çizgi kaldı?",
+     "difficulty": "Orta",
+     "subtopic": "hold",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "plot(1:3)\nhold on\nplot(4:6)\nhold off\nplot(7:9)\ndisp(numel(get(gca, 'children')))\n",
+     "answer": "1",
+     "hints": [
+      "Son `plot` çalışırken `hold` açık mı?",
+      "`children` eksendeki çizimlerdir."
+     ],
+     "why": "`hold off` sonrası gelen `plot` ekseni yeniden kurar ve önceki iki çizgiyi siler.",
+     "extra": true
+    },
+    {
+     "id": "cok-yerlesim",
+     "type": "plot",
+     "title": "Kosinüs dört hızda",
+     "difficulty": "Zor",
+     "subtopic": "subplot",
+     "body": "2x2 düzende dört alan aç. k. alanda y = cos(k·x) çizilsin, k = 1, 2, 3, 4. `x` hazır geliyor. Her alanın dikey sınırı -1 ile 1 olsun.",
+     "code": "% x hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "panels": [
+         {
+          "ylim": [
+           -1,
+           1
+          ],
+          "items": [
+           {
+            "x": "linspace(0, 6, 40)",
+            "y": "cos(1 * linspace(0, 6, 40))"
+           }
+          ]
+         },
+         {
+          "ylim": [
+           -1,
+           1
+          ],
+          "items": [
+           {
+            "x": "linspace(0, 6, 40)",
+            "y": "cos(2 * linspace(0, 6, 40))"
+           }
+          ]
+         },
+         {
+          "ylim": [
+           -1,
+           1
+          ],
+          "items": [
+           {
+            "x": "linspace(0, 6, 40)",
+            "y": "cos(3 * linspace(0, 6, 40))"
+           }
+          ]
+         },
+         {
+          "ylim": [
+           -1,
+           1
+          ],
+          "items": [
+           {
+            "x": "linspace(0, 6, 40)",
+            "y": "cos(4 * linspace(0, 6, 40))"
+           }
+          ]
+         }
+        ]
+       },
+       "setup": "x = linspace(0, 6, 40);"
+      }
+     ],
+     "hints": [
+      "Döngü değişkeni hem alan numarası hem formüldeki k olabilir.",
+      "`subplot(2, 2, k)` döngünün içinde."
+     ],
+     "why": "Alan numarası döngüyle ilerleyince aynı satırları dört kez yazman gerekmez. Sınırları eşit tutmak karşılaştırmayı kolaylaştırır.",
+     "solution": "for k = 1:4\n    subplot(2, 2, k)\n    plot(x, cos(k * x))\n    ylim([-1 1])\nend\n",
+     "extra": true
+    },
+    {
+     "id": "cok-kaydet",
+     "type": "mcq",
+     "title": "Dosyaya kaydet",
+     "difficulty": "Kolay",
+     "subtopic": "figure ve kaydetme",
+     "body": "Çizdiğin grafiği `sonuc.png` adlı bir resme kaydetmek için hangisini yazarsın?",
+     "code": "plot(1:3)\n",
+     "options": [
+      "`print('-dpng', 'sonuc.png')`",
+      "`disp('sonuc.png')`",
+      "`fprintf('sonuc.png')`",
+      "`title('sonuc.png')`"
+     ],
+     "answer": 0,
+     "hints": [
+      "`disp` ve `fprintf` nereye yazıyordu?",
+      "`print` burada kâğıda değil dosyaya yazdırır."
+     ],
+     "why": "`print` çizimi dosyaya yazar, ilk değer biçimi söyler. `saveas(gcf, 'sonuc.png')` de aynı işi görür.",
+     "extra": true
+    },
+    {
+     "id": "cok-legend-az",
+     "type": "truefalse",
+     "title": "Eksik açıklama",
+     "difficulty": "Orta",
+     "subtopic": "Açıklama kutusu",
+     "body": "Grafikte üç çizgi varken `legend('a', 'b')` yazılırsa üçüncü çizgi silinir.",
+     "code": "plot(1:3, [1 2 3; 2 3 4; 3 4 5])\nlegend('a', 'b')\n",
+     "answer": 1,
+     "hints": [
+      "`legend` çizimleri değiştirir mi?",
+      "Yalnızca iki yazı verildi, üçüncü çizgi kutuda görünür mü?"
+     ],
+     "why": "Çizim aynen kalır, yalnızca kutuda iki satır olur. Üçüncü çizginin ne olduğu ise belirsiz kalır.",
+     "extra": true
+    }
+   ]
+  },
+  {
+   "id": "yuzeyler",
+   "questions": [
+    {
+     "id": "yuz-meshgrid",
+     "type": "script",
+     "title": "Izgarayı kur",
+     "difficulty": "Kolay",
+     "subtopic": "meshgrid",
+     "body": "`x` ve `y` satır vektörleri hazır geliyor. `meshgrid` ile `X` ve `Y` ızgara matrislerini oluştur.",
+     "examples": [
+      {
+       "in": "x = [1 2 3]; y = [10 20];",
+       "out": "X = [1 2 3; 1 2 3]\nY = [10 10 10; 20 20 20]"
+      },
+      {
+       "in": "x = 0:1; y = 0:1;",
+       "out": "X = [0 1; 0 1]\nY = [0 0; 1 1]"
+      }
+     ],
+     "code": "% x ve y hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "x = [1 2 3]; y = [10 20];",
+       "vars": {
+        "X": "[1 2 3; 1 2 3]",
+        "Y": "[10 10 10; 20 20 20]"
+       }
+      },
+      {
+       "setup": "x = 0:1; y = 0:1;",
+       "vars": {
+        "X": "[0 1; 0 1]",
+        "Y": "[0 0; 1 1]"
+       }
+      },
+      {
+       "setup": "x = -1:1; y = 1:4;",
+       "hidden": true,
+       "vars": {
+        "X": "[-1 0 1; -1 0 1; -1 0 1; -1 0 1]",
+        "Y": "[1 1 1; 2 2 2; 3 3 3; 4 4 4]"
+       }
+      }
+     ],
+     "hints": [
+      "İki sonuç alacaksın, köşeli parantez gerekir.",
+      "`[X, Y] = meshgrid(x, y);`"
+     ],
+     "why": "`X` her satırda aynı x değerlerini, `Y` her sütunda aynı y değerlerini tekrarlar. Aynı yerdeki iki eleman bir noktanın koordinatlarıdır.",
+     "solution": "[X, Y] = meshgrid(x, y);\n"
+    },
+    {
+     "id": "yuz-boyut",
+     "type": "output",
+     "title": "Izgara kaça kaç?",
+     "difficulty": "Kolay",
+     "subtopic": "meshgrid",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "[X, Y] = meshgrid(1:4, 1:3);\ndisp(size(X))\ndisp(X(2, 3))\ndisp(Y(2, 3))\n",
+     "answer": "3 4\n3\n2",
+     "hints": [
+      "y değerleri satır sayısını, x değerleri sütun sayısını belirler.",
+      "X sütun numarasına, Y satır numarasına bağlı."
+     ],
+     "why": "3 y değeri 3 satır, 4 x değeri 4 sütun demek. X(2, 3) üçüncü x değeri, Y(2, 3) ikinci y değeridir."
+    },
+    {
+     "id": "yuz-z",
+     "type": "script",
+     "title": "Yükseklikleri hesapla",
+     "difficulty": "Kolay",
+     "subtopic": "Yüzey verisi",
+     "body": "`X` ve `Y` ızgara matrisleri hazır geliyor. z = x² + 3y yüksekliklerini `Z` matrisine hesapla.",
+     "examples": [
+      {
+       "in": "[X, Y] = meshgrid(0:2, 0:1);",
+       "out": "Z = [0 1 4; 3 4 7]"
+      },
+      {
+       "in": "[X, Y] = meshgrid([-1 1], [5 6 7]);",
+       "out": "Z = [16 16; 19 19; 22 22]"
+      }
+     ],
+     "code": "% X ve Y hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "[X, Y] = meshgrid(0:2, 0:1);",
+       "vars": {
+        "Z": "[0 1 4; 3 4 7]"
+       }
+      },
+      {
+       "setup": "[X, Y] = meshgrid([-1 1], [5 6 7]);",
+       "vars": {
+        "Z": "[16 16; 19 19; 22 22]"
+       }
+      },
+      {
+       "setup": "[X, Y] = meshgrid(2, 4);",
+       "hidden": true,
+       "vars": {
+        "Z": "16"
+       }
+      }
+     ],
+     "hints": [
+      "Her noktada aynı formül hesaplanacak. Kuvvet eleman eleman mı?",
+      "`X .^ 2`"
+     ],
+     "why": "Izgara matrisleri sayesinde iki değişkenli formül tek satırda bütün noktalarda hesaplanır. `X^2` kare olmayan matriste hata verir, kare matriste ise sessizce yanlış sonuç üretir.",
+     "solution": "Z = X .^ 2 + 3 * Y;\n"
+    },
+    {
+     "id": "yuz-surf",
+     "type": "plot",
+     "title": "İlk yüzey",
+     "difficulty": "Kolay",
+     "subtopic": "surf ve mesh",
+     "body": "x ve y için -2:0.5:2 aralığını kullan. z = x² + y² yüzeyini `surf` ile çiz.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "items": [
+         {
+          "type": "surface",
+          "x": "ones(9, 1) * (-2:0.5:2)",
+          "y": "(-2:0.5:2)' * ones(1, 9)",
+          "z": "ones(9, 1) * (-2:0.5:2) .^ 2 + ((-2:0.5:2)' .^ 2) * ones(1, 9)"
+         }
+        ]
+       }
+      }
+     ],
+     "hints": [
+      "Üç adım: ızgara, yükseklikler, çizim.",
+      "`meshgrid`, noktalı kuvvetler, `surf(X, Y, Z)`."
+     ],
+     "why": "Bütün yüzey çizimleri bu üç adımdan oluşur. Değişen yalnızca Z satırıdır.",
+     "solution": "[X, Y] = meshgrid(-2:0.5:2, -2:0.5:2);\nZ = X .^ 2 + Y .^ 2;\nsurf(X, Y, Z)\n"
+    },
+    {
+     "id": "yuz-surf-mesh",
+     "type": "mcq",
+     "title": "surf ile mesh",
+     "difficulty": "Kolay",
+     "subtopic": "surf ve mesh",
+     "body": "`surf(X, Y, Z)` ile `mesh(X, Y, Z)` arasındaki fark nedir?",
+     "code": "[X, Y] = meshgrid(0:3);\nZ = X + Y;\n",
+     "options": [
+      "Biri iki, öteki üç boyutludur",
+      "`surf` yüzeyleri renkle doldurur, `mesh` yalnızca ağın çizgilerini çizer",
+      "`mesh` daha az nokta hesaplar",
+      "`mesh` x ile y’nin yerini değiştirir"
+     ],
+     "answer": 1,
+     "hints": [
+      "Aynı veriyi alıyorlar.",
+      "\"mesh\" ağ demek."
+     ],
+     "why": "Veri aynıdır, yalnızca görünüş değişir. Ağ çizimi arkadaki kısımları görmeyi kolaylaştırabilir."
+    },
+    {
+     "id": "yuz-etiket",
+     "type": "plot",
+     "title": "Üç eksene ad",
+     "difficulty": "Orta",
+     "subtopic": "surf ve mesh",
+     "body": "`X`, `Y`, `Z` hazır geliyor. Yüzeyi `mesh` ile çiz. Eksen adları `x`, `y`, `sicaklik` olsun.",
+     "code": "% X, Y ve Z hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "xlabel": "x",
+        "ylabel": "y",
+        "zlabel": "sicaklik",
+        "items": [
+         {
+          "type": "surface",
+          "z": "[20 21 22; 21 23 25]"
+         }
+        ]
+       },
+       "setup": "[X, Y] = meshgrid(1:3, 1:2); Z = [20 21 22; 21 23 25];"
+      }
+     ],
+     "hints": [
+      "Üçüncü eksenin de bir etiketi var.",
+      "`zlabel`"
+     ],
+     "why": "Üç boyutlu grafikte hangi yönün ne olduğu gözle anlaşılmaz, etiket şarttır.",
+     "solution": "mesh(X, Y, Z)\nxlabel('x')\nylabel('y')\nzlabel('sicaklik')\n"
+    },
+    {
+     "id": "yuz-contour",
+     "type": "plot",
+     "title": "Eş yükselti eğrileri",
+     "difficulty": "Orta",
+     "subtopic": "contour",
+     "body": "`X`, `Y`, `Z` hazır geliyor. Eş yükselti eğrilerini `contour` ile çiz, eksen ölçeklerini eşitle ve başlığı `Esyukselti` yap.",
+     "code": "% X, Y ve Z hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "title": "Esyukselti",
+        "items": [
+         {
+          "type": "contour",
+          "z": "ones(9, 1) * (-2:0.5:2) .^ 2 + ((-2:0.5:2)' .^ 2) * ones(1, 9)"
+         }
+        ]
+       },
+       "setup": "[X, Y] = meshgrid(-2:0.5:2); Z = X .^ 2 + Y .^ 2;"
+      }
+     ],
+     "hints": [
+      "Kullanımı `surf` ile aynı: üç matris.",
+      "`contour(X, Y, Z)`"
+     ],
+     "why": "Her eğri aynı yükseklikteki noktaları birleştirir, haritalardaki gibi. Eğriler sıklaşınca yüzey dikleşiyor demektir.",
+     "solution": "contour(X, Y, Z)\naxis equal\ntitle('Esyukselti')\n"
+    },
+    {
+     "id": "yuz-izgarasiz",
+     "type": "fix",
+     "title": "Izgarasız yüzey",
+     "difficulty": "Orta",
+     "subtopic": "Yüzey verisi",
+     "body": "`x` 1x5 ve `y` 1x4 vektör. `Z` 4x5 olmalı ve z = x · y içermeli, ama betik hata veriyor. Izgara kurarak düzelt.",
+     "examples": [
+      {
+       "in": "x = 1:5; y = 1:4;",
+       "out": "Z = [1 2 3 4 5; 2 4 6 8 10; 3 6 9 12 15; 4 8 12 16 20]"
+      },
+      {
+       "in": "x = [0 2]; y = [1 3 5];",
+       "out": "Z = [0 2; 0 6; 0 10]"
+      }
+     ],
+     "code": "% x ve y hazır geliyor\nZ = x .* y;\n",
+     "tests": [
+      {
+       "setup": "x = 1:5; y = 1:4;",
+       "vars": {
+        "Z": "[1 2 3 4 5; 2 4 6 8 10; 3 6 9 12 15; 4 8 12 16 20]"
+       }
+      },
+      {
+       "setup": "x = [0 2]; y = [1 3 5];",
+       "vars": {
+        "Z": "[0 2; 0 6; 0 10]"
+       }
+      },
+      {
+       "setup": "x = -1:1; y = 10;",
+       "hidden": true,
+       "vars": {
+        "Z": "[-10 0 10]"
+       }
+      }
+     ],
+     "hints": [
+      "`x .* y` hangi elemanları eşleştirir? Uzunlukları aynı mı?",
+      "Her x ile her y’nin bütün eşlerini üreten fonksiyon `meshgrid`."
+     ],
+     "why": "Yüzey için her (x, y) çifti gerekir, yalnızca karşılıklı elemanlar değil. `meshgrid` bu çiftleri tablo halinde verir.",
+     "solution": "[X, Y] = meshgrid(x, y);\nZ = X .* Y;\n"
+    },
+    {
+     "id": "yuz-tepe",
+     "type": "script",
+     "title": "Yüzeyin tepesi",
+     "difficulty": "Zor",
+     "subtopic": "Yüzeyden bilgi",
+     "body": "`X`, `Y`, `Z` ızgara matrisleri hazır geliyor. En yüksek noktanın koordinatlarını `xt` ve `yt`, yüksekliğini `zt` değişkenine koy. Tepe tek bir nokta.",
+     "examples": [
+      {
+       "in": "[X, Y] = meshgrid(0:3, 0:2); Z = 10 - (X - 2) .^ 2 - (Y - 1) .^ 2;",
+       "out": "xt = 2\nyt = 1\nzt = 10"
+      },
+      {
+       "in": "[X, Y] = meshgrid(1:3, 5:6); Z = [1 2 3; 9 5 6];",
+       "out": "xt = 1\nyt = 6\nzt = 9"
+      }
+     ],
+     "code": "% X, Y ve Z hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "[X, Y] = meshgrid(0:3, 0:2); Z = 10 - (X - 2) .^ 2 - (Y - 1) .^ 2;",
+       "vars": {
+        "xt": "2",
+        "yt": "1",
+        "zt": "10"
+       }
+      },
+      {
+       "setup": "[X, Y] = meshgrid(1:3, 5:6); Z = [1 2 3; 9 5 6];",
+       "vars": {
+        "xt": "1",
+        "yt": "6",
+        "zt": "9"
+       }
+      },
+      {
+       "setup": "[X, Y] = meshgrid(-1:1, -1:1); Z = -X - 2 * Y;",
+       "hidden": true,
+       "vars": {
+        "xt": "-1",
+        "yt": "-1",
+        "zt": "3"
+       }
+      }
+     ],
+     "hints": [
+      "`max(Z)` sütun sütun çalışır. Bütün matrisi tek sütuna nasıl çevirirsin?",
+      "`Z(:)` içindeki sıra, `X(k)` ve `Y(k)` için de geçerlidir."
+     ],
+     "why": "Üç matrisin boyutu aynı olduğu için tek bir sıra numarası aynı noktayı gösterir. `max(max(Z))` yüksekliği verir ama yeri vermez.",
+     "solution": "[zt, k] = max(Z(:));\nxt = X(k);\nyt = Y(k);\n"
+    },
+    {
+     "id": "yuz-plot3",
+     "type": "plot",
+     "title": "Yay eğrisi",
+     "difficulty": "Orta",
+     "subtopic": "plot3",
+     "body": "`t = linspace(0, 6*pi, 150)` için x = cos(t), y = sin(t), z = t eğrisini üç boyutta çiz.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "items": [
+         {
+          "x": "cos(linspace(0, 6*pi, 150))",
+          "y": "sin(linspace(0, 6*pi, 150))",
+          "z": "linspace(0, 6*pi, 150)"
+         }
+        ]
+       }
+      }
+     ],
+     "hints": [
+      "Bu bir yüzey değil, uzayda bir çizgi. Izgara gerekir mi?",
+      "`plot3(x, y, z)`"
+     ],
+     "why": "Üç koordinat da tek bir değişkene bağlıysa sonuç eğridir ve vektörler yeter. İki değişkene bağlıysa yüzeydir ve ızgara gerekir.",
+     "solution": "t = linspace(0, 6*pi, 150);\nplot3(cos(t), sin(t), t)\n"
+    },
+    {
+     "id": "yuz-tek-girdi",
+     "type": "truefalse",
+     "title": "meshgrid tek değerle",
+     "difficulty": "Kolay",
+     "subtopic": "meshgrid",
+     "body": "`meshgrid(1:3)` ile `meshgrid(1:3, 1:3)` aynı ızgarayı verir.",
+     "code": "[X1, Y1] = meshgrid(1:3);\n[X2, Y2] = meshgrid(1:3, 1:3);\n",
+     "answer": 0,
+     "hints": [
+      "İkinci vektör yazılmazsa MATLAB ne kullanabilir?",
+      "Kare bir ızgara düşün."
+     ],
+     "why": "Tek vektör verilirse iki eksen için de o kullanılır. Kare bölgelerde kısa yazım sağlar."
+    },
+    {
+     "id": "yuz-eyer",
+     "type": "plot",
+     "title": "Eyer yüzeyi",
+     "difficulty": "Orta",
+     "subtopic": "surf ve mesh",
+     "body": "-1:0.25:1 aralığında z = x² - y² yüzeyini `mesh` ile çiz. Başlık `Eyer` olsun.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "title": "Eyer",
+        "items": [
+         {
+          "type": "surface",
+          "x": "ones(9, 1) * (-1:0.25:1)",
+          "y": "(-1:0.25:1)' * ones(1, 9)",
+          "z": "ones(9, 1) * (-1:0.25:1) .^ 2 - ((-1:0.25:1)' .^ 2) * ones(1, 9)"
+         }
+        ]
+       }
+      }
+     ],
+     "hints": [
+      "İki eksen de aynı aralıkta, `meshgrid` tek değerle yeter.",
+      "Izgara, Z, çizim, başlık."
+     ],
+     "why": "Bir yönde yukarı, öteki yönde aşağı kıvrılır. Ortadaki nokta ne en yüksek ne en alçaktır.",
+     "solution": "[X, Y] = meshgrid(-1:0.25:1);\nZ = X .^ 2 - Y .^ 2;\nmesh(X, Y, Z)\ntitle('Eyer')\n",
+     "extra": true
+    },
+    {
+     "id": "yuz-dilim",
+     "type": "script",
+     "title": "Yüzeyden kesit",
+     "difficulty": "Orta",
+     "subtopic": "Yüzeyden bilgi",
+     "body": "`X`, `Y`, `Z` ızgara matrisleri ve `y0` hazır geliyor. y = `y0` satırındaki yükseklikleri `kesit` satır vektörüne al. `y0` ızgarada kesin olarak var.",
+     "examples": [
+      {
+       "in": "[X, Y] = meshgrid(1:4, 1:3); Z = X + 10 * Y; y0 = 2;",
+       "out": "kesit = [21 22 23 24]"
+      }
+     ],
+     "code": "% X, Y, Z ve y0 hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "[X, Y] = meshgrid(1:4, 1:3); Z = X + 10 * Y; y0 = 2;",
+       "vars": {
+        "kesit": "[21 22 23 24]"
+       }
+      },
+      {
+       "setup": "[X, Y] = meshgrid(0:2, [5 7 9]); Z = X .* Y; y0 = 9;",
+       "hidden": true,
+       "vars": {
+        "kesit": "[0 9 18]"
+       }
+      }
+     ],
+     "hints": [
+      "Y matrisinin bir sütununda hangi değerler var?",
+      "Önce satır numarasını bul, sonra `Z(k, :)`."
+     ],
+     "why": "Izgarada y sabitken aynı satırda kalırsın. Kesiti `plot` ile çizince yüzeyin o yerdeki profili görünür.",
+     "solution": "k = find(Y(:, 1) == y0);\nkesit = Z(k, :);\n",
+     "extra": true
+    },
+    {
+     "id": "yuz-toplam",
+     "type": "output",
+     "title": "Izgarada hesap",
+     "difficulty": "Orta",
+     "subtopic": "Yüzey verisi",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "[X, Y] = meshgrid(0:2, 0:1);\nZ = X + 10 * Y;\ndisp(Z)\n",
+     "answer": "0 1 2\n10 11 12",
+     "hints": [
+      "X satırda 0, 1, 2 diye gidiyor. Y ilk satırda 0, ikincide 1.",
+      "Her noktada x + 10y."
+     ],
+     "why": "İlk satır y = 0, ikinci satır y = 1. Matrisin satırları y, sütunları x yönünde ilerler.",
+     "extra": true
+    },
+    {
+     "id": "yuz-ince",
+     "type": "mcq",
+     "title": "Pürüzlü yüzey",
+     "difficulty": "Kolay",
+     "subtopic": "surf ve mesh",
+     "body": "Yüzey çok köşeli görünüyor. Ne yaparsın?",
+     "code": "[X, Y] = meshgrid(-3:1:3);\nZ = exp(-X.^2 - Y.^2);\nsurf(X, Y, Z)\n",
+     "options": [
+      "Adımı küçültürüm, örneğin `-3:0.1:3`",
+      "`surf` yerine `mesh` kullanırım",
+      "Z değerlerini büyütürüm",
+      "`hold on` yazarım"
+     ],
+     "answer": 0,
+     "hints": [
+      "Çizgi grafikte köşeler nasıl kayboluyordu?",
+      "Izgaradaki nokta sayısı kaç?"
+     ],
+     "why": "Adım 1 iken 7x7 = 49 nokta, 0.1 iken 61x61 = 3721 nokta var. Adımı çok küçültmek ise çizimi yavaşlatır, nokta sayısı adımın karesiyle artar.",
+     "extra": true
+    },
+    {
+     "id": "yuz-uzaklik",
+     "type": "script",
+     "title": "Merkeze uzaklık haritası",
+     "difficulty": "Orta",
+     "subtopic": "Yüzey verisi",
+     "body": "x ve y için `v` satır vektörü hazır geliyor. Her ızgara noktasının (0, 0) noktasına uzaklığını `D` matrisine hesapla.",
+     "examples": [
+      {
+       "in": "v = 0:4;",
+       "out": "D = [0 1 2 3 4; 1 1.4142 2.2361 3.1623 4.1231; 2 2.2361 2.8284 3.6056 4.4721; 3 3.1623 3.6056 4.2426 5; 4 4.1231 4.4721 5 5.6569]"
+      },
+      {
+       "in": "v = [-3 0 4];",
+       "out": "D = [4.2426 3 5; 3 0 4; 5 4 5.6569]"
+      }
+     ],
+     "code": "% v hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "v = 0:4;",
+       "vars": {
+        "D": "[0 1 2 3 4; 1 1.4142135623731 2.23606797749979 3.16227766016838 4.12310562561766; 2 2.23606797749979 2.82842712474619 3.60555127546399 4.47213595499958; 3 3.16227766016838 3.60555127546399 4.24264068711928 5; 4 4.12310562561766 4.47213595499958 5 5.65685424949238]"
+       }
+      },
+      {
+       "setup": "v = [-3 0 4];",
+       "vars": {
+        "D": "[4.24264068711928 3 5; 3 0 4; 5 4 5.65685424949238]"
+       }
+      },
+      {
+       "setup": "v = 5;",
+       "hidden": true,
+       "vars": {
+        "D": "7.07106781186548"
+       }
+      }
+     ],
+     "hints": [
+      "Önce ızgara. İki eksen de `v`.",
+      "sqrt(x² + y²), kuvvetler noktalı."
+     ],
+     "why": "Uzaklık haritası, bir kaynağın çevresindeki alanı hesaplamanın ilk adımıdır.",
+     "solution": "[X, Y] = meshgrid(v);\nD = sqrt(X .^ 2 + Y .^ 2);\n",
+     "extra": true
+    },
+    {
+     "id": "yuz-imagesc",
+     "type": "plot",
+     "title": "Matrisi resim olarak göster",
+     "difficulty": "Orta",
+     "subtopic": "Renk haritası",
+     "body": "`A` matrisi hazır geliyor. `imagesc` ile renkli resim olarak göster, renk ölçeğini (`colorbar`) ekle ve başlığı `Harita` yap.",
+     "code": "% A hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "title": "Harita",
+        "items": [
+         {
+          "type": "image"
+         }
+        ]
+       },
+       "setup": "A = magic(5);"
+      }
+     ],
+     "hints": [
+      "`imagesc` yalnızca matrisi ister.",
+      "Renklerin hangi sayıya karşılık geldiğini `colorbar` gösterir."
+     ],
+     "why": "Her eleman bir renkli kare olur. İlk satır **üstte** çizilir, `surf` ise y eksenini yukarı doğru artırır.",
+     "solution": "imagesc(A)\ncolorbar\ntitle('Harita')\n",
+     "extra": true
+    },
+    {
+     "id": "yuz-hangi-komut",
+     "type": "read",
+     "title": "Uzayda bir yol",
+     "difficulty": "Kolay",
+     "subtopic": "plot3",
+     "body": "Bir dronun 200 anda ölçülen x, y ve z konumları üç vektörde. Yolunu çizmek için hangisi uygundur?",
+     "code": "% x, y, z: 1x200\n",
+     "options": [
+      "`surf(x, y, z)`",
+      "`plot3(x, y, z)`",
+      "`plot(x, y, z)`",
+      "`contour(x, y, z)`"
+     ],
+     "answer": 1,
+     "hints": [
+      "Yüzey mi, eğri mi?",
+      "Vektörlerle çalışan üç boyutlu çizgi komutu."
+     ],
+     "why": "Tek bir zaman boyunca ilerleyen yol bir eğridir. `surf` ise z için matris ister ve hata verir.",
+     "extra": true
+    }
+   ]
+  }
+ ]
+}

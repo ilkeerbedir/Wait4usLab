@@ -216,3 +216,76 @@ disp(direnc)
 ```
 
 Mühendislikte mikrofarad, nanometre gibi birimlerle çalışırken bu yazım çok işine yarar. `2 * 10^-6` da olur, ama `2e-6` hem kısa hem daha az hata çıkarır.
+
+# Adı olmayan sonuç: ans
+> ans
+
+Bir hesabı hiçbir ada koymazsan sonuç yine kaybolmaz, `ans` (answer) adlı değişkene gider:
+
+```matlab
+7 * 6;
+disp(ans)
+```
+
+```cikti
+42
+```
+
+`ans` her yeni adsız hesapta değişir. Bir ada koyduğun hesaplar ise ona dokunmaz:
+
+```matlab
+7 * 6;
+x = 100;
+disp(ans)
+10 - 1;
+disp(ans)
+```
+
+```cikti
+42
+9
+```
+
+İlk `disp(ans)` hâlâ 42 yazar, çünkü `x = 100` bir atamadır. Ondan sonraki adsız hesap `ans` değerini 9 yapar.
+
+Hızlı bir deneme için kullanışlıdır ama betikte ona güvenme. Araya bir satır eklenince değeri değişir ve hatayı bulmak zorlaşır. Sonradan kullanacağın her değere kendi adını ver.
+
+# Hesabı adımlara bölmek
+> Ara adımlar
+
+Uzun bir hesabı tek satıra sıkıştırmak zorunda değilsin. Ara sonuçlara ad verirsen hem okuması hem hatayı bulması kolaylaşır.
+
+```matlab
+fiyat = 800;
+indirim = fiyat * 0.25;
+kargo = 40;
+odenecek = fiyat - indirim + kargo;
+disp(odenecek)
+```
+
+```cikti
+640
+```
+
+Sonuç beklediğin gibi değilse Değişkenler sekmesinden `indirim` ve `kargo` değerlerine bakarsın. Hangi adımın yanlış olduğu hemen görünür.
+
+## Aynı adı kullanmak
+
+Ara değerlere ileride gerek yoksa aynı değişkeni adım adım güncelleyebilirsin:
+
+```matlab
+su = 20;
+su = su - 5;
+su = su * 2;
+disp(su)
+```
+
+```cikti
+30
+```
+
+Her satır, bir önceki satırın bıraktığı değerle çalışır. Önce çıkarma sonra çarpma yapıldığı için sonuç 30. İki satırın yeri değişseydi 35 çıkardı. Adımları bölerken sıranın önemli olduğunu unutma.
+
+## Hangisi daha iyi?
+
+Ara değerin bir anlamı varsa (indirim, alan, süre) ona ayrı ad ver. Yalnızca bir sayının üzerinde art arda işlem yapıyorsan güncellemek yeter.

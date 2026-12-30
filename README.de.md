@@ -20,7 +20,15 @@ Links steht die Aufgabe, rechts sind der Editor und das Terminal. Der Code läuf
 - Zeigt falsch gelöste Aufgaben nach 1, 3, 7 und 21 Tagen noch einmal
 - Speichert Notizen, Lesezeichen, Entwürfe und Statistiken auf dem Computer, mit Export und Import
 
-Im Moment gibt es 40 Aufgaben in 4 Themen: Variablen, Operatoren und fertige Funktionen, Skripte und Ausgabe, Vektoren. Zu jedem Thema gibt es eine Übersicht und kürzere Lektionen zu den Unterthemen, zusammen 22. Die Aufgaben funktionieren in MATLAB und auch in Octave ohne zusätzliche Pakete. Nach einer gelösten Aufgabe zeigt die App einen Link zu einer Aufgabe mit der gleichen Idee bei MATLAB Cody, wenn es eine gibt.
+Es gibt 500 Aufgaben in 28 Themen. 304 davon gehören zum Hauptweg, 196 sind zusätzliche Übungen. Die Themen sind in fünf Teile aufgeteilt:
+
+- MATLAB-Grundlagen: von Variablen bis zu Matrizen, logischen Arrays und Texten
+- Programmieren: Bedingungen, Schleifen, Funktionen, Vektorisierung, Cell-Arrays und Structs, Fehlersuche
+- Grafik: Liniendiagramme, mehrere Diagramme, Flächen
+- Numerische Methoden: lineare Gleichungssysteme, Kurvenanpassung, Nullstellen, Ableitung und Integral, Differentialgleichungen, Statistik
+- Technik: komplexe Zahlen und Zeiger, Schaltungen, Signale und FFT, Daten aus Dateien
+
+Zu jedem Thema gibt es eine Übersicht und kürzere Lektionen zu den Unterthemen, zusammen 220. Die Aufgaben funktionieren in MATLAB und auch in Octave ohne zusätzliche Pakete. Nach einer gelösten Aufgabe zeigt die App einen Link zu einer Aufgabe mit der gleichen Idee bei MATLAB Cody, wenn es eine gibt.
 
 ## Installation
 

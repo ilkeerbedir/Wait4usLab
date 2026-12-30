@@ -127,6 +127,1273 @@
    "v = [0 v 0];\nw = v;\n",
    "w = [0; v; 0];\n",
    "w = [0 3 5 2 0];\n"
+  ],
+  "deg-kutu": [
+   "hacim = en + boy + yukseklik;\n",
+   "hacim = 6000;\n"
+  ],
+  "deg-indirim": [
+   "fiyat = fiyat / 2;\nfiyat = fiyat - 50;\n",
+   "yeni = (fiyat - 50) / 2;\n"
+  ],
+  "deg-rakamla-baslayan": [
+   "kat1 = 95;\nkat2 = 85;\ntoplam = kat1 - kat2;\n"
+  ],
+  "isl-kure": [
+   "S = (4 * pi * r)^2;\n",
+   "S = 4 * 3.14 * r^2;\n",
+   "S = 4 * pi * r * 2;\n"
+  ],
+  "isl-desibel": [
+   "dB = 20 * log(K);\n",
+   "dB = 10 * log10(K);\n"
+  ],
+  "isl-kademe": [
+   "kutu = round(adet / kapasite);\n",
+   "kutu = floor(adet / kapasite) + 1;\n",
+   "kutu = adet / kapasite;\n"
+  ],
+  "isl-egim": [
+   "aci = atan(dikey / yatay);\n",
+   "aci = tan(dikey / yatay) * 180 / pi;\n",
+   "aci = atan(yatay / dikey) * 180 / pi;\n"
+  ],
+  "isl-kesir": [
+   "y = (a + b) / a - b;\n",
+   "y = a + b / (a - b);\n"
+  ],
+  "bet-iki-satir": [
+   "disp('Olcum Bitti')\n",
+   "disp('Olcum\\nBitti')\n"
+  ],
+  "bet-yuzde": [
+   "fprintf('Verim: %.1f\\n', oran * 100)\n",
+   "fprintf('Verim: %%%.1f\\n', oran)\n"
+  ],
+  "bet-hizali": [
+   "fprintf('R1 = %.1f ohm\\n', R1)\nfprintf('R2 = %.1f ohm\\n', R2)\n",
+   "fprintf('R1 = %-8.1f ohm\\n', R1)\nfprintf('R2 = %-8.1f ohm\\n', R2)\n"
+  ],
+  "vek-geri-sayim": [
+   "sayim = n:0;\n",
+   "sayim = 0:n;\n",
+   "sayim = n:-1:1;\n"
+  ],
+  "vek-yuzde": [
+   "yuzluk = puan * 40 / 100;\n",
+   "yuzluk = puan + 60;\n"
+  ],
+  "vek-kareler-farki": [
+   "x = linspace(-1, 1, N);\nh = 2 / N;\n",
+   "x = linspace(-1, 1, N + 1);\nh = 2 / N;\n"
+  ],
+  "vek-kapi": [
+   "x = [a b c];\n",
+   "x = [a 0 b 0 c 0];\n",
+   "x = a + b + c;\n"
+  ],
+  "vek-virgul": [
+   "olcum = [2.5; 3.1; 2.8];\n",
+   "olcum = [25 31 28];\n"
+  ],
+  "ind-ilk": [
+   "x = olcum(2);\n",
+   "x = [olcum 3];\n",
+   "x = 5.1;\n"
+  ],
+  "ind-uclar": [
+   "ilk = v(1);\nson = v(4);\n",
+   "ilk = v(1);\nson = v(end - 1);\n"
+  ],
+  "ind-atla": [
+   "tek = v(1:2:5);\n",
+   "tek = v(2:2:end);\n",
+   "tek = v(1:end/2);\n"
+  ],
+  "ind-duzelt": [
+   "t = [20.1 20.4 20.9 2.15 22.0];\nt(3) = 21.5;\n"
+  ],
+  "ind-ters": [
+   "ters = v(1:end);\n",
+   "ters = -v;\n",
+   "ters = v(end:1);\n"
+  ],
+  "ind-cikar": [
+   "v(k) = 0;\n",
+   "v = v(k);\n",
+   "v(end) = [];\n"
+  ],
+  "ind-artis": [
+   "artis = v(1:end-1) - v(2:end);\n",
+   "artis = v(2:end) - v(1);\n",
+   "artis = v(end) - v(1);\n"
+  ],
+  "ind-ilk-uc": [
+   "m = mean(v);\n",
+   "m = v(1:3);\n"
+  ],
+  "ind-takas": [
+   "v(1) = v(end);\nv(end) = v(1);\n",
+   "v = v(end:-1:1);\n"
+  ],
+  "ind-ortala": [
+   "y = (v(1:end-2) + v(3:end)) / 2;\n",
+   "y = v(2:end-1) / 3;\n"
+  ],
+  "ind-artim": [
+   "v = [10 20 30 40 50];\nv([2 3]) = [];\n"
+  ],
+  "mat-kur": [
+   "A = [1 2 3 4 5 6];\n",
+   "A = [1 4; 2 5; 3 6];\n"
+  ],
+  "mat-eleman": [
+   "x = A(3, 2);\n",
+   "x = A(5);\n"
+  ],
+  "mat-sutun": [
+   "s2 = A(2, :);\n",
+   "s2 = A(:, 1);\n"
+  ],
+  "mat-satir-ort": [
+   "ort = mean(N);\n",
+   "ort = mean(N, 1);\n",
+   "ort = mean(mean(N));\n"
+  ],
+  "mat-carpim": [
+   "y = x * A';\n",
+   "y = A .* x;\n"
+  ],
+  "mat-birlestir": [
+   "T = [t v];\n",
+   "T = [t; v];\n",
+   "T = [v' t'];\n"
+  ],
+  "mat-birim": [
+   "D = 5 * ones(n);\n",
+   "D = eye(5);\n",
+   "D = 5 + eye(n);\n"
+  ],
+  "mat-kose": [
+   "B = A(1:4);\n",
+   "B = A(2, 2);\n"
+  ],
+  "mat-iz": [
+   "s = sum(A);\n",
+   "s = sum(sum(A));\n"
+  ],
+  "mat-satir-degis": [
+   "A(1, :) = A(2, :);\nA(2, :) = A(1, :);\n",
+   "A = A([2 1], :);\n"
+  ],
+  "mat-en-buyuk": [
+   "m = max(A);\n",
+   "m = max(sum(A));\n"
+  ],
+  "ele-carp": [
+   "tutar = adet * fiyat';\n",
+   "tutar = adet * fiyat;\n",
+   "tutar = sum(adet .* fiyat);\n"
+  ],
+  "ele-kare": [
+   "k = v ^ 2;\n",
+   "k = 2 * v;\n",
+   "k = 2 .^ v;\n"
+  ],
+  "ele-ters": [
+   "G = 1 / R;\n",
+   "G = R ./ 1;\n",
+   "G = 1 / sum(R);\n"
+  ],
+  "ele-guc-dizi": [
+   "P = R * I .^ 2;\n",
+   "P = R .* I * 2;\n",
+   "P = (R .* I) .^ 2;\n"
+  ],
+  "ele-formul-nokta": [
+   "y = t .^ 2 .* exp(t);\n",
+   "y = 2 * t .* exp(-t);\n"
+  ],
+  "ele-agirlikli": [
+   "gano = mean(puan);\n",
+   "gano = sum(puan .* kredi) / numel(kredi);\n",
+   "gano = mean(puan .* kredi);\n"
+  ],
+  "ele-carpim-tablosu": [
+   "T = (1:n) * (1:n)';\n",
+   "T = (1:n) .* (1:n);\n"
+  ],
+  "ele-uzaklik": [
+   "d = sqrt(sum(x .^ 2 + y .^ 2));\n",
+   "d = x + y;\n",
+   "d = sqrt(x ^ 2 + y ^ 2);\n"
+  ],
+  "ele-oran": [
+   "pay = satis / numel(satis) * 100;\n",
+   "pay = satis / max(satis) * 100;\n"
+  ],
+  "ele-normal": [
+   "z = v / max(v);\n",
+   "z = v - min(v) / (max(v) - min(v));\n"
+  ],
+  "ele-kinetik-toplam": [
+   "E = sum(m .* v) ^ 2 / 2;\n",
+   "E = m .* v .^ 2 / 2;\n"
+  ],
+  "ele-sutun-ortala": [
+   "B = A - mean(mean(A));\n",
+   "B = A - mean(A, 2);\n"
+  ],
+  "man-buyuk": [
+   "m = v >= esik;\n",
+   "m = v < esik;\n",
+   "m = v(v > esik);\n"
+  ],
+  "man-sec": [
+   "p = v > 0;\n",
+   "p = v(v >= 0);\n",
+   "p = v .* (v > 0);\n"
+  ],
+  "man-aralik": [
+   "g = v(0 <= v <= 100);\n",
+   "g = v(v > 0 & v < 100);\n",
+   "g = v(v >= 0 | v <= 100);\n"
+  ],
+  "man-kirp": [
+   "v(v > sinir) = [];\n",
+   "v = v(v <= sinir);\n",
+   "v(v > sinir) = 0;\n"
+  ],
+  "man-find": [
+   "k = v(v < 0);\n",
+   "k = v < 0;\n"
+  ],
+  "man-ortalama-temiz": [
+   "m = mean(v(v ~= NaN));\n",
+   "v(isnan(v)) = 0;\nm = mean(v);\n"
+  ],
+  "man-tek-topla": [
+   "c = mod(v, 2) == 0;\nn = numel(c);\ns = sum(v(c));\n",
+   "c = mod(v, 2) == 1;\nn = sum(c);\ns = sum(v(c));\n"
+  ],
+  "man-oran": [
+   "oran = mean(puan > 50);\n",
+   "oran = sum(puan >= 50);\n"
+  ],
+  "man-en-yakin": [
+   "[u, k] = min(v - hedef);\nx = v(k);\n",
+   "[x, k] = min(abs(v - hedef));\n"
+  ],
+  "man-matris-say": [
+   "n = sum(all(N >= 50));\n",
+   "n = sum(any(N >= 50, 2));\n",
+   "n = sum(sum(N >= 50));\n"
+  ],
+  "man-sifir-sil": [
+   "v = v == 0;\n",
+   "v = v > 0;\n"
+  ],
+  "man-kesirli-esitlik": [
+   "esit = x - y < 1e-9;\n"
+  ],
+  "met-uzunluk": [
+   "n = 5;\nilk = ad(1);\n",
+   "n = length(ad);\nilk = ad;\n"
+  ],
+  "met-birlestir": [
+   "tam = [ad soyad];\n",
+   "tam = ad + soyad;\n",
+   "tam = [soyad ' ' ad];\n"
+  ],
+  "met-num2str": [
+   "dosya = ['olcum' k '.txt'];\n",
+   "dosya = ['olcum ' num2str(k) '.txt'];\n",
+   "dosya = 'olcum7.txt';\n"
+  ],
+  "met-str2double": [
+   "x = 2 * s;\n",
+   "x = 2 * double(s);\n",
+   "x = 7;\n"
+  ],
+  "met-esit": [
+   "tamam = length(cevap) == length('evet');\n"
+  ],
+  "met-buyuk": [
+   "kod = upper(giris);\n",
+   "kod = strtrim(giris);\n",
+   "kod = upper(strrep(giris, ' ', ''));\n"
+  ],
+  "met-virgul": [
+   "x = str2double(s);\n",
+   "x = str2double(strrep(s, ',', ''));\n",
+   "x = strrep(s, ',', '.');\n"
+  ],
+  "met-say-harf": [
+   "n = s == h;\n",
+   "n = sum(upper(s) == upper(h));\n"
+  ],
+  "met-ters": [
+   "t = s;\n",
+   "t = s(end:1);\n"
+  ],
+  "met-palindrom": [
+   "p = s == fliplr(s);\n",
+   "p = s(1) == s(end);\n"
+  ],
+  "met-parcala": [
+   "v = str2double(satir);\n",
+   "v = strsplit(satir, ',');\n"
+  ],
+  "met-uzanti": [
+   "uz = dosya(end-2:end);\n",
+   "k = strfind(dosya, '.');\nuz = dosya(k:end);\n"
+  ],
+  "met-etiket": [
+   "yazi = sprintf('f = %.2f kHz', f);\n",
+   "yazi = ['f = ' num2str(f / 1000) ' kHz'];\n"
+  ],
+  "kos-mutlak": [
+   "x = -x;\n",
+   "if x > 0\n    x = -x;\nend\n"
+  ],
+  "kos-gecti": [
+   "if puan > 50\n    sonuc = 'gecti';\nelse\n    sonuc = 'kaldi';\nend\n"
+  ],
+  "kos-harf": [
+   "if p >= 50\n    harf = 'C';\nelseif p >= 70\n    harf = 'B';\nelseif p >= 85\n    harf = 'A';\nelse\n    harf = 'F';\nend\n",
+   "if p > 85\n    harf = 'A';\nelseif p > 70\n    harf = 'B';\nelseif p > 50\n    harf = 'C';\nelse\n    harf = 'F';\nend\n"
+  ],
+  "kos-bolge": [
+   "if V >= 7 || V <= 25 && I <= 1\n    ok = 1;\nelse\n    ok = 0;\nend\n",
+   "if V > 7 && V < 25 && I < 1\n    ok = 1;\nelse\n    ok = 0;\nend\n"
+  ],
+  "kos-switch": [
+   "switch lower(onek)\n    case 'k'\n        carpan = 1000;\n    case 'm'\n        carpan = 0.001;\n    otherwise\n        carpan = 1;\nend\n"
+  ],
+  "kos-tek-esit": [
+   "if durum\n    led = 1;\nelse\n    led = 0;\nend\n"
+  ],
+  "kos-artik": [
+   "if mod(yil, 4) == 0\n    artik = 1;\nelse\n    artik = 0;\nend\n",
+   "if mod(yil, 4) == 0 && mod(yil, 100) ~= 0\n    artik = 1;\nelse\n    artik = 0;\nend\n"
+  ],
+  "kos-buyugu": [
+   "m = a;\nif a > b\n    m = b;\nend\n"
+  ],
+  "kos-kok-turu": [
+   "D = b^2 - 4 * a * c;\nif D >= 0\n    n = 2;\nelse\n    n = 0;\nend\n",
+   "D = b^2 + 4 * a * c;\nif D > 0\n    n = 2;\nelseif D == 0\n    n = 1;\nelse\n    n = 0;\nend\n"
+  ],
+  "kos-tarife": [
+   "if kwh <= 100\n    tutar = 2 * kwh;\nelseif kwh <= 300\n    tutar = 3 * kwh;\nelse\n    tutar = 5 * kwh;\nend\n"
+  ],
+  "kos-isaret": [
+   "if x < 0\n    s = -1;\nelse\n    s = 1;\nend\n"
+  ],
+  "kos-sinir": [
+   "if tutar > 500\n    odeme = tutar * 0.8;\nelseif tutar > 100\n    odeme = tutar * 0.9;\nelse\n    odeme = tutar;\nend\n"
+  ],
+  "don-toplam": [
+   "for k = 1:n\n    s = 0;\n    s = s + k^2;\nend\n",
+   "s = 0;\nfor k = 1:n\n    s = s + k;\nend\n",
+   "s = 0;\nfor k = 1:n-1\n    s = s + k^2;\nend\n"
+  ],
+  "don-doldur": [
+   "v = zeros(1, n);\nfor k = 1:n\n    v = k^3;\nend\n",
+   "v = zeros(n, 1);\nfor k = 1:n\n    v(k) = k^3;\nend\n"
+  ],
+  "don-faktoriyel": [
+   "f = 0;\nfor k = 1:n\n    f = f * k;\nend\n",
+   "f = 1;\nfor k = 1:n\n    f = f + k;\nend\n"
+  ],
+  "don-while": [
+   "n = 0;\nwhile x > 0.5\n    x = x / 2;\n    n = n + 1;\nend\n",
+   "n = 0;\nif x > 1\n    x = x / 2;\n    n = n + 1;\nend\n"
+  ],
+  "don-break": [
+   "yer = 0;\nfor k = 1:numel(v)\n    if v(k) < 0\n        yer = k;\n    end\nend\n",
+   "yer = 0;\nfor k = 1:numel(v)\n    if v(k) < 0\n        yer = v(k);\n        break\n    end\nend\n"
+  ],
+  "don-sifirlanan": [
+   "s = 0;\nfor k = 1:numel(v)\n    s = v(k);\nend\n"
+  ],
+  "don-ic-ice": [
+   "A = zeros(m, n);\nfor i = 1:m\n    for j = 1:n\n        A(j, i) = 10 * i + j;\n    end\nend\n",
+   "A = zeros(m, n);\nfor i = 1:m\n    for j = 1:n\n        A(i, j) = i + 10 * j;\n    end\nend\n"
+  ],
+  "don-birikim": [
+   "bakiye = 1000;\nyil = 0;\nwhile bakiye < 2000\n    bakiye = bakiye + 1000 * faiz / 100;\n    yil = yil + 1;\nend\n",
+   "bakiye = 1000;\nyil = 0;\nwhile bakiye >= 2000\n    bakiye = bakiye * (1 + faiz / 100);\n    yil = yil + 1;\nend\n"
+  ],
+  "don-say": [
+   "n = 0;\nfor k = 1:numel(v)\n    n = n + 1;\nend\n",
+   "n = 0;\nfor k = 1:numel(v)\n    if v(k) >= 10\n        n = n + 1;\n    end\nend\n"
+  ],
+  "don-fibonacci": [
+   "f = ones(1, n);\nfor k = 2:n\n    f(k) = f(k-1) + 1;\nend\n",
+   "f = ones(1, n);\nfor k = 1:n\n    f(k) = f(k-1) + f(k-2);\nend\n"
+  ],
+  "don-basamak": [
+   "s = 0;\nwhile n > 0\n    s = s + mod(n, 10);\n    n = n - 10;\nend\n",
+   "s = mod(n, 10) + floor(n / 10);\n"
+  ],
+  "don-buyuk-elle": [
+   "m = 0;\nfor k = 1:numel(v)\n    if v(k) > m\n        m = v(k);\n    end\nend\n"
+  ],
+  "don-bozulma": [
+   "dk = 0;\nwhile T >= 60\n    T = T - 0.08 * T;\n    dk = dk + 1;\nend\n",
+   "dk = 0;\nwhile T > 60\n    T = T - 0.08 * (T - 20);\n    dk = dk + 1;\nend\n"
+  ],
+  "fon-ort": [
+   "function m = ortalama2(a, b)\n    m = a + b / 2;\nend\n",
+   "function m = ortalama2(a, b)\n    disp((a + b) / 2)\nend\n"
+  ],
+  "fon-paralel": [
+   "function R = paralel(R1, R2)\n    R = R1 * R2 / (R1 + R2);\nend\n",
+   "function R = paralel(R1, R2)\n    R = R1 + R2;\nend\n"
+  ],
+  "fon-cember": [
+   "function [cevre, alan] = cember(r)\n    cevre = pi * r^2;\n    alan = 2 * pi * r;\nend\n",
+   "function [cevre, alan] = cember(r)\n    cevre = 2 * pi * r;\nend\n"
+  ],
+  "fon-handle-yaz": [
+   "f = @(x) 3 * x ^ 2 - 2 * x + 1;\ny = f(x);\n",
+   "f = @(x) 3 * x .^ 2 - 2 * x;\ny = f(x);\n"
+  ],
+  "fon-fark": [
+   "function d = mutlakfark(a, b)\n    d = 0;\n    if a > b\n        d = a - b;\n    end\nend\n"
+  ],
+  "fon-varsayilan": [
+   "function y = ussu(x, n)\n    y = x .^ n;\nend\n",
+   "function y = ussu(x, n)\n    n = 2;\n    y = x .^ n;\nend\n"
+  ],
+  "fon-aralikta": [
+   "function s = aralikta(x, alt, ust)\n    if x > alt && x < ust\n        s = 1;\n    else\n        s = 0;\n    end\nend\n",
+   "function s = aralikta(x, alt, ust)\n    s = x <= ust;\nend\n"
+  ],
+  "fon-fah": [
+   "function f = fah(c)\n    f = (c - 32) / 1.8;\nend\n",
+   "function f = fah(c)\n    f = 1.8 * (c + 32);\nend\n"
+  ],
+  "fon-ozet": [
+   "function [enk, enb, ort] = ozet(v)\n    enk = max(v);\n    enb = min(v);\n    ort = mean(v);\nend\n",
+   "function [enk, enb, ort] = ozet(v)\n    enk = v(1);\n    enb = v(end);\n    ort = mean(v);\nend\n"
+  ],
+  "fon-ebob": [
+   "function a = ebob(a, b)\n    while b > 0\n        a = b;\n        b = mod(a, b);\n    end\nend\n"
+  ],
+  "fon-ozyineli": [
+   "function f = fakt(n)\n    f = n * fakt(n - 1);\nend\n",
+   "function f = fakt(n)\n    if n == 0\n        f = 0;\n    else\n        f = n * fakt(n - 1);\n    end\nend\n"
+  ],
+  "fon-kirp": [
+   "function v = kirp(v, alt, ust)\n    v(v < alt) = alt;\n    v(v > ust) = ust;\nend\n",
+   "function v = kirp(v, alt, ust)\n    if nargin < 3\n        alt = 0;\n        ust = 1;\n    end\n    v(v < alt | v > ust) = [];\nend\n"
+  ],
+  "vkt-kare": [
+   "y = 2 * x(1) + 1;\n",
+   "y = 2 * (x + 1);\n"
+  ],
+  "vkt-carp-topla": [
+   "s = sum(a) * sum(b);\n",
+   "s = a .* b;\n"
+  ],
+  "vkt-say": [
+   "n = sum(v > 0 | v < 10);\n",
+   "n = sum(v(v > 0 & v < 10));\n"
+  ],
+  "vkt-degistir": [
+   "v(v < 0) = [];\n",
+   "v = abs(v);\n"
+  ],
+  "vkt-fark": [
+   "d = v(1:end-1) - v(2:end);\n",
+   "d = v(2:end) - v(1);\n"
+  ],
+  "vkt-birikim": [
+   "c = sum(v);\n",
+   "c = v .* (1:numel(v));\n"
+  ],
+  "vkt-tablo": [
+   "T = a + b';\n",
+   "T = a' * b;\n"
+  ],
+  "vkt-tek-yerler": [
+   "v = -v;\n",
+   "v(1:2:end) = -v(1:2:end);\n"
+  ],
+  "vkt-ters": [
+   "t = v;\n",
+   "t = sort(v);\n"
+  ],
+  "vkt-ortalama-kareli": [
+   "mse = mean(olcum - model) ^ 2;\n",
+   "mse = sum((olcum - model) .^ 2);\n"
+  ],
+  "vkt-sutun-olcek": [
+   "B = A * sum(k);\n",
+   "B = A .* k';\n"
+  ],
+  "vkt-en-buyuk-fark": [
+   "m = max(diff(v));\n",
+   "m = abs(max(v) - min(v));\n"
+  ],
+  "vkt-cumprod": [
+   "b = 1000 * artis;\n",
+   "b = 1000 * prod(artis);\n"
+  ],
+  "vkt-seri": [
+   "k = 1:N;\np = 4 * sum((-1) .^ k ./ (2 * k + 1));\n",
+   "k = 0:N-1;\np = 4 * sum(1 ./ (2 * k + 1));\n"
+  ],
+  "cel-kur": [
+   "c = {5; 'volt'; [1 2 3]};\n",
+   "c = [5, 'volt', 1 2 3];\n"
+  ],
+  "cel-uzunluklar": [
+   "n = numel(adlar);\n",
+   "n = zeros(1, numel(adlar));\nfor k = 1:numel(adlar)\n    n(k) = numel(adlar(k));\nend\n"
+  ],
+  "cel-struct-kur": [
+   "d.ad = 'R1';\nd.deger = 470;\n",
+   "d.ad = 'R1';\nd.deger = '470';\nd.guc = 0.25;\n"
+  ],
+  "cel-dizi-toplam": [
+   "t = p(1).fiyat;\n",
+   "t = sum(p.fiyat);\n"
+  ],
+  "cel-ekle": [
+   "p(end+1).ad = 'kablo';\np(end+1).fiyat = 12;\n",
+   "p.ad = 'kablo';\n"
+  ],
+  "cel-secilen": [
+   "uyan = p([p.fiyat] > 50);\nadlar = [uyan.ad];\n",
+   "adlar = {p.ad};\n"
+  ],
+  "cel-parantez-hata": [
+   "t = c{1} + c{end};\n"
+  ],
+  "cel-son": [
+   "c(end) = [];\n",
+   "c = 'son';\n",
+   "c{end+1} = 'son';\n"
+  ],
+  "cel-ara": [
+   "bulundu = strcmp(liste, aranan);\n",
+   "bulundu = strcmp(liste{1}, aranan);\n"
+  ],
+  "cel-ic-ice": [
+   "ogr.sehir = 'Bursa';\nogr.yas = ogr.yas + 1;\n",
+   "ogr.adres = 'Bursa';\nogr.yas = ogr.yas + 1;\n"
+  ],
+  "cel-en-ucuz": [
+   "ad = p(1).ad;\n",
+   "[f, k] = max([p.fiyat]);\nad = p(k).ad;\n"
+  ],
+  "cel-num": [
+   "s = num2str(v);\n",
+   "s = '';\nfor k = 1:numel(v)\n    s = [s num2str(v(k)) ', '];\nend\n"
+  ],
+  "hat-yazim": [
+   "sicaklik1 = 24;\nsicaklik2 = 31;\nfark = sicaklik1 - sicaklik2;\n"
+  ],
+  "hat-dongu-siniri": [
+   "n = numel(v);\nt = zeros(1, n - 2);\nfor k = 1:n-2\n    t(k) = v(k) + v(k+1);\nend\n"
+  ],
+  "hat-sessiz": [
+   "aci = 30;\ns = 0.5 * aci;\n"
+  ],
+  "hat-error": [
+   "function y = karekok(x)\n    if x < 0\n        disp('Eksi sayi')\n    end\n    y = sqrt(x);\nend\n",
+   "function y = karekok(x)\n    if x <= 0\n        error('Eksi sayi')\n    end\n    y = sqrt(x);\nend\n"
+  ],
+  "hat-try": [
+   "t = c{1} + c{2};\n",
+   "t = NaN;\n"
+  ],
+  "hat-kontrol": [
+   "dogru = abs(f(0) - 1) < 1e-9 || abs(f(2) - 9) < 1e-9;\n",
+   "dogru = f(0) - 1 < 1e-9 && f(2) - 9 < 1e-9;\n"
+  ],
+  "hat-adi-ezilen": [
+   "ust = 100;\nenb = v(1);\n"
+  ],
+  "hat-esit-uzunluk": [
+   "t = 1:numel(v);\ny = t .* v;\n"
+  ],
+  "hat-guvenli-bol": [
+   "r = a ./ b;\n",
+   "r = a ./ b;\nr(isnan(r)) = 0;\n"
+  ],
+  "hat-lasterr": [
+   "try\n    durum = 'tamam';\n    x = v(k);\ncatch\n    x = 0;\nend\n",
+   "x = v(k);\ndurum = 'tamam';\n"
+  ],
+  "hat-tam-bolme": [
+   "n = 0;\nfor k = 1:numel(v)\n    if v(k) > 0\n        n = 1;\n    end\nend\n"
+  ],
+  "hat-bos": [
+   "function w = ortala(v)\n    w = v - mean(v);\nend\n",
+   "function w = ortala(v)\n    if isempty(v)\n        w = 'Bos veri';\n    end\n    w = v - mean(v);\nend\n"
+  ],
+  "ciz-ilk": [
+   "plot(v, t)\n",
+   "plot(v)\n"
+  ],
+  "ciz-parabol": [
+   "x = linspace(-3, 3, 61);\ny = x .^ 2;\nplot(x, y)\n",
+   "x = -3:3;\ny = x .^ 2 - 4;\nplot(x, y)\n"
+  ],
+  "ciz-etiket": [
+   "title('Kondansator')\nxlabel('t (s)')\nylabel('v (V)')\nplot(t, v)\n",
+   "plot(t, v)\ntitle('Kondansator')\nxlabel('v (V)')\nylabel('t (s)')\n"
+  ],
+  "ciz-stil": [
+   "plot(x, y, 'r')\ngrid on\n",
+   "plot(x, y, 'r--')\n",
+   "plot(x, y, 'b--')\ngrid on\n"
+  ],
+  "ciz-isaret": [
+   "plot(T, R, 'b')\n",
+   "plot(T, R, 'b-o')\n"
+  ],
+  "ciz-sinir": [
+   "plot(t, s)\n",
+   "plot(t, s)\naxis([-1.5 1.5 0 2])\n"
+  ],
+  "ciz-boyut": [
+   "x = 1:numel(y);\nplot(x, y)\n"
+  ],
+  "ciz-stem": [
+   "n = 0:8;\nx = 0.8 .^ n;\nplot(n, x)\nxlabel('n')\n",
+   "n = 0:8;\nx = n .^ 0.8;\nstem(n, x)\nxlabel('n')\n"
+  ],
+  "ciz-log": [
+   "plot(f, H)\ngrid on\n",
+   "semilogy(f, H)\ngrid on\n",
+   "loglog(f, H)\ngrid on\n"
+  ],
+  "ciz-kalin": [
+   "plot(x, y)\n",
+   "plot(x, 2 * y, 'LineWidth', 2)\n"
+  ],
+  "ciz-bar": [
+   "plot(ay, kwh)\ntitle('Tuketim')\n",
+   "bar(kwh, ay)\ntitle('Tuketim')\n"
+  ],
+  "ciz-daire": [
+   "t = linspace(0, 2*pi, 100);\nplot(t, 2 * sin(t))\n",
+   "t = linspace(0, 2*pi, 100);\nplot(cos(t), sin(t))\naxis equal\n"
+  ],
+  "ciz-tepe": [
+   "ym = max(y);\nxm = max(x);\nplot(x, y, 'b', xm, ym, 'ro')\n"
+  ],
+  "ciz-sonen": [
+   "t = linspace(0, 10, 201);\ny = exp(-0.3 * t) + cos(3 * t);\nplot(t, y)\nxlabel('t')\ntitle('Sonen salinim')\n",
+   "t = 0:10;\ny = exp(-0.3 * t) .* cos(3 * t);\nplot(t, y)\nxlabel('t')\ntitle('Sonen salinim')\n"
+  ],
+  "cok-hold": [
+   "plot(x, sin(x))\nplot(x, cos(x))\n",
+   "plot(x, sin(x) + cos(x))\n"
+  ],
+  "cok-tek-plot": [
+   "plot(t, a, 'b-', b, t, 'r--')\n",
+   "plot(t, a, 'b-', t, b, 'r-')\n"
+  ],
+  "cok-legend": [
+   "plot(t, giris, t, cikis)\nlegend('cikis', 'giris')\n",
+   "plot(t, giris, t, cikis)\n"
+  ],
+  "cok-subplot": [
+   "subplot(2, 1, 1)\nplot(t, akim)\ntitle('Akim')\nsubplot(2, 1, 2)\nplot(t, v)\ntitle('Gerilim')\n",
+   "plot(t, v)\ntitle('Gerilim')\nhold on\nplot(t, akim)\ntitle('Akim')\n"
+  ],
+  "cok-model-olcum": [
+   "plot(x, y, 'k-')\nhold on\nplot(x, 2 * x + 1, 'r-')\n",
+   "plot(x, y, 'ko')\nhold on\nplot(x, 2 * x - 1, 'r-')\n"
+  ],
+  "cok-unutulan-hold": [
+   "x = 0:5;\nplot(x, x)\nplot(x, 2 * x)\nhold on\nplot(x, 3 * x)\nn = numel(get(gca, 'children'));\n"
+  ],
+  "cok-dongu": [
+   "for a = 1:3\n    plot(x, exp(-a * x))\nend\n",
+   "hold on\nfor a = 1:3\n    plot(x, exp(a * x))\nend\n"
+  ],
+  "cok-iki-yan": [
+   "subplot(2, 1, 1)\nplot(f, H)\nxlabel('f (Hz)')\nsubplot(2, 1, 2)\nplot(f, H)\nxlabel('f (Hz)')\n",
+   "subplot(1, 2, 1)\nplot(f, H)\nsubplot(1, 2, 2)\nsemilogx(f, H)\nxlabel('f (Hz)')\n"
+  ],
+  "cok-esik": [
+   "plot(t, T)\nhold on\nplot(60, 'k--')\n",
+   "plot(t, T)\nhold on\nplot([60 60], [t(1) t(end)], 'k--')\n"
+  ],
+  "cok-legend-dongu": [
+   "hold on\nfor k = 1:3\n    plot(x, k * x)\n    legend('k')\nend\n",
+   "hold on\nfor k = 1:3\n    plot(x, k * x)\nend\n"
+  ],
+  "cok-iki-yil": [
+   "plot(ay, [A B])\n",
+   "plot(ay, A + B)\n"
+  ],
+  "cok-yerlesim": [
+   "for k = 1:4\n    subplot(2, 2, 1)\n    plot(x, cos(k * x))\n    ylim([-1 1])\nend\n",
+   "for k = 1:4\n    subplot(2, 2, k)\n    plot(x, k * cos(x))\n    ylim([-1 1])\nend\n"
+  ],
+  "yuz-meshgrid": [
+   "[Y, X] = meshgrid(x, y);\n",
+   "X = x;\nY = y;\n"
+  ],
+  "yuz-z": [
+   "Z = X ^ 2 + 3 * Y;\n",
+   "Z = Y .^ 2 + 3 * X;\n"
+  ],
+  "yuz-surf": [
+   "[X, Y] = meshgrid(-2:0.5:2, -2:0.5:2);\nZ = X .^ 2 - Y .^ 2;\nsurf(X, Y, Z)\n",
+   "[X, Y] = meshgrid(-2:0.5:2, -2:0.5:2);\nZ = X .^ 2 + Y .^ 2;\nplot(X, Z)\n"
+  ],
+  "yuz-etiket": [
+   "mesh(X, Y, Z)\nxlabel('x')\nylabel('y')\n",
+   "mesh(X, Y, Z)\nxlabel('x')\nylabel('sicaklik')\nzlabel('y')\n"
+  ],
+  "yuz-contour": [
+   "surf(X, Y, Z)\ntitle('Esyukselti')\n",
+   "contour(X, Y, X)\ntitle('Esyukselti')\n"
+  ],
+  "yuz-izgarasiz": [
+   "[X, Y] = meshgrid(y, x);\nZ = X .* Y;\n"
+  ],
+  "yuz-tepe": [
+   "zt = max(max(Z));\nxt = max(max(X));\nyt = max(max(Y));\n",
+   "[zt, k] = max(Z(:));\nxt = Y(k);\nyt = X(k);\n"
+  ],
+  "yuz-plot3": [
+   "t = linspace(0, 6*pi, 150);\nplot3(cos(t), sin(t), cos(t))\n",
+   "t = linspace(0, 6*pi, 150);\nplot(cos(t), sin(t))\n"
+  ],
+  "yuz-eyer": [
+   "[X, Y] = meshgrid(-1:0.25:1);\nZ = Y .^ 2 - X .^ 2;\nmesh(X, Y, Z)\ntitle('Eyer')\n"
+  ],
+  "yuz-dilim": [
+   "kesit = Z(y0, :);\n",
+   "kesit = Z(:, y0)';\n"
+  ],
+  "yuz-uzaklik": [
+   "[X, Y] = meshgrid(v);\nD = X + Y;\n",
+   "D = sqrt(v .^ 2 + v .^ 2);\n"
+  ],
+  "yuz-imagesc": [
+   "surf(A)\ntitle('Harita')\n",
+   "imagesc(A)\n"
+  ],
+  "lin-iki": [
+   "A = [2 4; 3 -1];\nb = [13; 5];\ns = A \\ b;\nx = s(1);\ny = s(2);\n",
+   "A = [2 3; 4 1];\nb = [13; 5];\ns = A \\ b;\nx = s(1);\ny = s(2);\n"
+  ],
+  "lin-ters-bolu": [
+   "x = b' / A;\n",
+   "x = A * b;\n",
+   "x = b ./ diag(A);\n"
+  ],
+  "lin-artik": [
+   "h = A * x - b;\n",
+   "h = norm(x - b);\n",
+   "h = sum(A * x - b);\n"
+  ],
+  "lin-boyut": [
+   "A = [3 1; 1 2];\nb = [8; 9];\nx = A \\ b;\n"
+  ],
+  "lin-karisim": [
+   "A = [1 1; 0.2 0.5];\ns = A \\ [m; p / 100];\na = s(1);\nb = s(2);\n",
+   "a = m / 2;\nb = m / 2;\n"
+  ],
+  "lin-fazla": [
+   "m = (y(2) - y(1)) / (x(2) - x(1));\nn = y(1) - m * x(1);\n",
+   "A = [ones(numel(x), 1) x];\ns = A \\ y;\nm = s(1);\nn = s(2);\n"
+  ],
+  "lin-coklu-sag": [
+   "X = B \\ A;\n",
+   "X = (B' / A)';\nX = X * 2;\n"
+  ],
+  "lin-uc": [
+   "A = [1 1 1; 2 -1 0; 1 3 0];\nb = [6; -1; 11];\nx = A \\ b;\n",
+   "A = [1 1 1; 2 0 1; 0 1 3];\nb = [6; -1; 11];\nx = A \\ b;\n"
+  ],
+  "lin-cramer": [
+   "x = zeros(2, 1);\nB = A;\nfor k = 1:2\n    B(:, k) = b;\n    x(k) = det(B) / det(A);\nend\n"
+  ],
+  "lin-uclu": [
+   "A = 2 * eye(n) - diag(ones(n-1, 1), 1);\nx = A \\ ones(n, 1);\n",
+   "A = 2 * eye(n) - ones(n);\nx = A \\ ones(n, 1);\n"
+  ],
+  "lin-tek-mi": [
+   "if det(A) > 0\n    x = A \\ b;\nelse\n    x = [];\nend\n",
+   "x = A \\ b;\n"
+  ],
+  "lin-fiyat": [
+   "f = odenen / N;\n",
+   "f = N * odenen';\n"
+  ],
+  "pol-deger": [
+   "p = [2 -5 1];\ny = polyval(p, x0);\n",
+   "p = [1 -5 0 2];\ny = polyval(p, x0);\n"
+  ],
+  "pol-kok": [
+   "r = roots([1 -2 -15]);\nr = sort(r, 'descend');\n",
+   "r = sort(roots([1 2 -15]));\n"
+  ],
+  "pol-dogru": [
+   "p = polyfit(x, y, 1);\nm = p(2);\nn = p(1);\n",
+   "m = (y(end) - y(1)) / (x(end) - x(1));\nn = y(1) - m * x(1);\n"
+  ],
+  "pol-tahmin": [
+   "p = polyfit(x, y, 1);\ny0 = polyval(p, x0);\n",
+   "p = polyfit(x, y, 2);\ny0 = polyval(x0, p);\n"
+  ],
+  "pol-hata": [
+   "p = polyfit(x, y, 1);\nrmse = mean(polyval(p, x) - y);\n",
+   "p = polyfit(x, y, 1);\nrmse = mean((polyval(p, x) - y) .^ 2);\n"
+  ],
+  "pol-carp": [
+   "c = p .* q;\n",
+   "c = p * q;\n"
+  ],
+  "pol-ters-sira": [
+   "p = [4 1 7];\ny = polyval(p, [1 2]);\n"
+  ],
+  "pol-turev": [
+   "d = p(1:end-1);\ne = polyval(d, x0);\n",
+   "d = polyder(p);\ne = polyval(p, x0);\n"
+  ],
+  "pol-interp": [
+   "R0 = polyval(polyfit(T, R, 1), T0);\n",
+   "R0 = mean(R);\n"
+  ],
+  "pol-koklerden": [
+   "p = roots(r);\n",
+   "p = [1 r];\n"
+  ],
+  "pol-ciz": [
+   "plot(x, y, 'ko')\n",
+   "p = polyfit(x, y, 1);\nplot(x, y, 'k-', x, polyval(p, x), 'r-')\n"
+  ],
+  "pol-ustel": [
+   "p = polyfit(t, log(v), 1);\ntau = p(1);\nV0 = p(2);\n",
+   "p = polyfit(t, v, 1);\ntau = -1 / p(1);\nV0 = p(2);\n"
+  ],
+  "pol-tepe": [
+   "xt = roots(p);\nyt = polyval(p, xt);\n",
+   "xt = p(2) / (2 * p(1));\nyt = polyval(p, xt);\n"
+  ],
+  "kok-fzero": [
+   "f = @(x) cos(x);\nx = fzero(f, 1);\n",
+   "f = @(x) cos(x) + x;\nx = fzero(f, 1);\n"
+  ],
+  "kok-aralikli": [
+   "x = (a + b) / 2;\n",
+   "x = f(a);\n"
+  ],
+  "kok-ikiye-bolme": [
+   "function x = ikiyebol(f, a, b)\n    for k = 1:50\n        m = (a + b) / 2;\n        if f(a) * f(m) <= 0\n            a = m;\n        else\n            b = m;\n        end\n    end\n    x = (a + b) / 2;\nend\n",
+   "function x = ikiyebol(f, a, b)\n    x = (a + b) / 2;\nend\n"
+  ],
+  "kok-newton": [
+   "x1 = x0 - df(x0) / f(x0);\n",
+   "x1 = x0 + f(x0) / df(x0);\n",
+   "x1 = x0 - f(x0) * df(x0);\n"
+  ],
+  "kok-newton-tam": [
+   "function [x, n] = newton(f, df, x)\n    n = 0;\n    adim = 1;\n    while abs(adim) >= 1e-10\n        adim = f(x) / df(x);\n        x = x - adim;\n        n = n + 1;\n    end\nend\n",
+   "function [x, n] = newton(f, df, x)\n    for n = 1:50\n        x = x - f(x) / df(x);\n    end\nend\n"
+  ],
+  "kok-esitlik": [
+   "f = @(x) x^3 + 10;\nx = fzero(f, 2);\n"
+  ],
+  "kok-tarama": [
+   "k = fzero(f, [x(1) x(end)]);\n",
+   "y = arrayfun(f, x);\nk = x(y(1:end-1) .* y(2:end) < 0);\n"
+  ],
+  "kok-diyot": [
+   "f = @(v) (E - v) / R - 1e-12 * exp(v / 0.026);\nv = fzero(f, [0 1]);\n",
+   "v = 0.7;\n"
+  ],
+  "kok-fminbnd": [
+   "x = fzero(f, 2);\ny = f(x);\n",
+   "[y, x] = fminbnd(f, 0, 5);\n"
+  ],
+  "kok-sabit-nokta": [
+   "x = x0;\nfor k = 1:N\n    x = g(x0);\nend\n",
+   "x = N * g(x0);\n"
+  ],
+  "kok-depo": [
+   "f = @(h) pi * h^2 * (3 * R - h) / 3;\nh = fzero(f, [0 2 * R]);\n",
+   "h = (3 * V / (4 * pi)) ^ (1 / 3);\n"
+  ],
+  "kok-kesisim": [
+   "x = fzero(f, 1);\ny = f(x);\n",
+   "x = (a + b) / 2;\ny = f(x);\n"
+  ],
+  "tur-ileri": [
+   "h = 1e-6;\nd = (f(x0 + h) - f(x0 - h)) / 2 * h;\n",
+   "h = 0.1;\nd = (f(x0 + h) - f(x0)) / h;\n"
+  ],
+  "tur-hiz": [
+   "v = x ./ t;\n",
+   "v = diff(x) .* diff(t);\n",
+   "v = diff(x);\n"
+  ],
+  "tur-trapz": [
+   "s = trapz(v);\n",
+   "s = trapz(v, t);\n",
+   "s = sum(v);\n"
+  ],
+  "tur-integral": [
+   "I = integral(@(x) exp(-x ^ 2), a, b);\n",
+   "I = exp(-b ^ 2) - exp(-a ^ 2);\n"
+  ],
+  "tur-cumtrapz": [
+   "s = trapz(t, v);\n",
+   "s = cumsum(v);\n",
+   "s = cumtrapz(v, t);\n"
+  ],
+  "tur-nokta-unut": [
+   "I = integral(@(x) x + sin(x), 0, b);\n"
+  ],
+  "tur-yamuk": [
+   "function I = yamuk(f, a, b, n)\n    x = linspace(a, b, n);\n    y = f(x);\n    h = (b - a) / n;\n    I = h * (sum(y) - (y(1) + y(end)) / 2);\nend\n",
+   "function I = yamuk(f, a, b, n)\n    x = linspace(a, b, n + 1);\n    h = (b - a) / n;\n    I = h * sum(f(x));\nend\n"
+  ],
+  "tur-gradient": [
+   "d = diff(y) / h;\n",
+   "d = gradient(y);\n"
+  ],
+  "tur-sonsuz": [
+   "I = integral(@(x) exp(-a * x), 0, 1);\n",
+   "I = integral(@(x) exp(a * x), -1, 0);\n"
+  ],
+  "tur-ortalama": [
+   "m = (f(a) + f(b)) / 2;\n",
+   "m = integral(f, a, b);\n"
+  ],
+  "tur-rms": [
+   "Vrms = sqrt(integral(v, 0, T) ^ 2 / T);\n",
+   "Vrms = integral(@(t) v(t) .^ 2, 0, T) / T;\n"
+  ],
+  "tur-ivme": [
+   "a = diff(x, 2) / h;\n",
+   "a = diff(x) / h;\n"
+  ],
+  "tur-iki-egri": [
+   "A = integral(@(x) g(x) - f(x), a, b);\n",
+   "A = integral(f, a, b);\n"
+  ],
+  "dif-euler-adim": [
+   "y1 = y0 + (-2 * y0 + t0);\n",
+   "y1 = h * (-2 * y0 + t0);\n"
+  ],
+  "dif-euler": [
+   "T = zeros(1, N + 1);\nT(1) = T0;\nfor k = 1:N\n    T(k+1) = T(k) - 0.1 * T(k);\nend\n",
+   "T = zeros(1, N);\nT(1) = T0;\nfor k = 1:N-1\n    T(k+1) = T(k) - 0.1 * (T(k) - 20);\nend\n"
+  ],
+  "dif-ode45": [
+   "[t, y] = ode45(@(t, y) a * y, [0 T], y0);\nys = y(end);\n",
+   "[t, y] = ode45(@(t, y) -a * y, [0 T], y0);\nys = t(end);\n"
+  ],
+  "dif-rc": [
+   "[t, y] = ode45(@(t, v) E - v / (R * C), [0 T], 0);\nv = y(end);\n",
+   "v = E;\n"
+  ],
+  "dif-anlar": [
+   "[t, s] = ode45(f, [ts(1) ts(end)], y0);\ny = s';\n",
+   "[t, s] = ode45(f, ts, y0);\ny = t';\n"
+  ],
+  "dif-ikinci": [
+   "[t, u] = ode45(@(t, u) [u(2); -k / m * u(1)], [0 T], [x0; 0]);\nx = u(end, 2);\n",
+   "[t, u] = ode45(@(t, u) [u(1); -k / m * u(2)], [0 T], [x0; 0]);\nx = u(end, 1);\n"
+  ],
+  "dif-isaret": [
+   "[t, u] = ode45(@(t, u) [-u(2); -u(1)], [0 T], [0; 1]);\nx = u(end, 1);\n"
+  ],
+  "dif-ne-zaman": [
+   "ts = linspace(0, 20, 2001);\n[t, h] = ode45(@(t, h) -k * sqrt(max(h, 0)), ts, h0);\nt1 = t(end);\n",
+   "ts = linspace(0, 20, 2001);\n[t, h] = ode45(@(t, h) -k * h, ts, h0);\nn = find(h < esik, 1);\nt1 = t(n);\n"
+  ],
+  "dif-nufus": [
+   "[t, y] = ode45(@(t, N) r * N, [0 T], N0);\nN = y(end);\n",
+   "[t, y] = ode45(@(t, N) r * N * (1 - K / N), [0 T], N0);\nN = y(end);\n"
+  ],
+  "dif-euler-fonk": [
+   "function y = euler(f, t, y0)\n    n = numel(t);\n    y = zeros(1, n);\n    y(1) = y0;\n    h = t(2) - t(1);\n    for k = 1:n-1\n        y(k+1) = y(k) + h * f(t(k), y(k));\n    end\nend\n",
+   "function y = euler(f, t, y0)\n    n = numel(t);\n    y = zeros(1, n);\n    y(1) = y0;\n    for k = 1:n-1\n        y(k+1) = y(k) + (t(k+1) - t(k)) * f(y(k), t(k));\n    end\nend\n"
+  ],
+  "dif-serbest": [
+   "[t, y] = ode45(@(t, v) 9.81 - c * v, [0 T], 0);\nv = y(end);\n",
+   "v = 9.81 * T;\n"
+  ],
+  "dif-ciz": [
+   "ts = 0:0.5:6;\n[t, y] = ode45(@(t, y) 0.5 * y, ts, 4);\nplot(t, y)\nxlabel('t')\nylabel('y')\n"
+  ],
+  "dif-iki-depo": [
+   "[t, u] = ode45(@(t, u) [a * (u(1) - u(2)); a * (u(1) - u(2))], [0 T], b);\nh = u(end, :);\n",
+   "[t, u] = ode45(@(t, u) [-a * (u(1) - u(2)); a * (u(1) - u(2))], [0 T], b);\nh = u(end, :)';\n"
+  ],
+  "ist-uclu": [
+   "ort = median(v);\nmed = mean(v);\n",
+   "ort = mean(v);\nmed = v(ceil(end / 2));\n"
+  ],
+  "ist-std": [
+   "s = std(v);\nu = s / numel(v);\n",
+   "s = std(v, 1);\nu = s / sqrt(numel(v));\n"
+  ],
+  "ist-sirala": [
+   "p = sort(puan, 'descend');\na = sort(ad);\n",
+   "[p, k] = sort(puan);\na = ad(k);\n"
+  ],
+  "ist-sutun": [
+   "k = min(std(A));\n",
+   "[s, k] = min(std(A, 0, 2));\n",
+   "[s, k] = min(mean(A));\n"
+  ],
+  "ist-zar": [
+   "z = randi(6);\nok = isequal(size(z), [1 N]) && all(z == round(z)) && min(z) == 1 && max(z) == 6;\n",
+   "z = 6 * rand(1, N);\nok = isequal(size(z), [1 N]) && all(z == round(z)) && min(z) == 1 && max(z) == 6;\n"
+  ],
+  "ist-monte": [
+   "x = rand(1, N);\ny = rand(1, N);\np = mean(x .^ 2 + y .^ 2 <= 1);\n",
+   "x = rand(1, N);\np = 4 * mean(2 * x .^ 2 <= 1);\n"
+  ],
+  "ist-aykiri": [
+   "g = v(v <= 2 * std(v));\nm = mean(g);\n",
+   "g = v(v - mean(v) <= 2 * std(v));\nm = mean(g);\n"
+  ],
+  "ist-mod": [
+   "m = max(v);\nn = sum(v == m);\n",
+   "m = mode(v);\nn = numel(v);\n"
+  ],
+  "ist-hist": [
+   "n = zeros(1, 10);\nfor k = 1:10\n    n(k) = sum(v > 10 * (k - 1) & v <= 10 * k);\nend\n"
+  ],
+  "ist-hareketli": [
+   "y = conv(v, ones(1, w), 'valid');\n",
+   "y = conv(v, ones(1, w) / w);\n"
+  ],
+  "ist-normallestir": [
+   "z = v - mean(v) / std(v);\n",
+   "z = (v - mean(v)) / var(v);\n"
+  ],
+  "ist-yuruyus": [
+   "x = cumsum(a);\nu = max(x);\n",
+   "x = cumsum(a);\nu = abs(x(end));\n"
+  ],
+  "faz-kutup": [
+   "r = abs(z);\naci = angle(z);\n",
+   "r = real(z) + imag(z);\naci = angle(z) * 180 / pi;\n",
+   "r = abs(z);\naci = atan(imag(z) / real(z)) * 180 / pi;\n"
+  ],
+  "faz-kartezyen": [
+   "z = r * exp(1i * d);\n",
+   "z = r * exp(d * pi / 180);\n",
+   "z = r + d * 1i;\n"
+  ],
+  "faz-empedans": [
+   "w = 2 * pi * f;\nZ = R + 1i * w * L + 1i * w * C;\n",
+   "Z = R + 1i * f * L + 1 / (1i * f * C);\n",
+   "w = 2 * pi * f;\nZ = R + 1i * w * L + 1 / 1i * w * C;\n"
+  ],
+  "faz-toplam": [
+   "A = A1 + A2;\nd = (d1 + d2) / 2;\n",
+   "V = A1 * exp(1i * d1) + A2 * exp(1i * d2);\nA = abs(V);\nd = angle(V) * 180 / pi;\n"
+  ],
+  "faz-akim": [
+   "Im = Vm / real(Z);\nd = 0;\n",
+   "I = Vm / Z;\nIm = abs(I);\nd = angle(Z) * 180 / pi;\n"
+  ],
+  "faz-dalga": [
+   "v = real(V) * cos(2 * pi * f * t);\n",
+   "v = imag(V * exp(1i * 2 * pi * f * t));\n",
+   "v = abs(V) * cos(2 * pi * f * t);\n"
+  ],
+  "faz-guc": [
+   "S = V * I / 2;\nP = real(S);\nQ = imag(S);\npf = P / abs(S);\n",
+   "S = V * conj(I);\nP = real(S);\nQ = imag(S);\npf = P / abs(S);\n"
+  ],
+  "faz-kok": [
+   "r = roots([1 2 5]);\nz = r(imag(r) < 0);\n",
+   "z = roots([1 2 5]);\n"
+  ],
+  "faz-paralel": [
+   "Z = Z1 + Z2;\nm = abs(Z);\n",
+   "m = abs(Z1) * abs(Z2) / (abs(Z1) + abs(Z2));\nZ = m;\n"
+  ],
+  "faz-duzlem": [
+   "plot(imag(z), real(z), 'ro')\nxlabel('Re')\nylabel('Im')\ngrid on\n",
+   "plot(abs(z), 'ro')\nxlabel('Re')\nylabel('Im')\ngrid on\n"
+  ],
+  "faz-birim-kokler": [
+   "z = exp(2i * pi * (1:n) / n);\n",
+   "z = exp(2 * pi * (0:n-1) / n);\n"
+  ],
+  "faz-kompanze": [
+   "pf = P / (P + Q);\nC = Q / (2 * pi * f * V ^ 2);\n",
+   "pf = P / abs(P + 1i * Q);\nC = Q / (f * V ^ 2);\n"
+  ],
+  "dev-bolucu": [
+   "I = E / (R1 + R2);\nV2 = I * R1;\n",
+   "I = E / R1 + E / R2;\nV2 = I * R2;\n"
+  ],
+  "dev-dugum": [
+   "V = (E1 + E2) / 3;\n",
+   "G = R1 + R2 + R3;\nV = (E1 / R1 + E2 / R2) / G;\n"
+  ],
+  "dev-iki-dugum": [
+   "G = [1/R1 + 1/R2 + 1/R3, 1/R3; 1/R3, 1/R3 + 1/R4];\nJ = [E / R1; 0];\nV = G \\ J;\n",
+   "G = [1/R1 + 1/R2, -1/R3; -1/R3, 1/R4];\nJ = [E / R1; 0];\nV = G \\ J;\n"
+  ],
+  "dev-cevre": [
+   "A = [R1 + R3, -R3; -R3, R2 + R3];\nb = [E1; E2];\nI = A \\ b;\nI3 = I(1) - I(2);\n",
+   "A = [R1 + R3, -R3; -R3, R2 + R3];\nb = [E1; -E2];\nI = A \\ b;\nI3 = I(1) + I(2);\n"
+  ],
+  "dev-maks-guc": [
+   "I = E ./ RL;\nP = I .^ 2 .* RL;\n[p, k] = max(P);\nRm = RL(k);\n",
+   "I = E ./ (Ri + RL);\nP = I .* RL;\n[p, k] = max(P);\nRm = RL(k);\n"
+  ],
+  "dev-thevenin": [
+   "Vth = E * R2 / (R1 + R2);\nRth = R1 + R2;\nVL = Vth * RL / (Rth + RL);\n",
+   "Vth = E * R2 / (R1 + R2);\nRth = R1 * R2 / (R1 + R2);\nVL = Vth;\n"
+  ],
+  "dev-rc-dolum": [
+   "v = E * (1 - exp(-t / (R * C)));\nt90 = 0.9 * R * C;\n",
+   "v = E * exp(-t / (R * C));\nt90 = -R * C * log(1 - 0.9);\n",
+   "v = E * (1 - exp(-t / R * C));\nt90 = -R * C * log(1 - 0.9);\n"
+  ],
+  "dev-birim": [
+   "I_mA = 20;\nV = 5;\nP = V * I_mA * 1000;\n"
+  ],
+  "dev-alcak": [
+   "H = 1 ./ (1 + 2i * pi * f * R * C);\nK = 20 * log10(real(H));\nfc = 1 / (2 * pi * R * C);\n",
+   "H = 1 ./ (1 + 2i * pi * f * R * C);\nK = 20 * log10(abs(H));\nfc = 1 / (R * C);\n"
+  ],
+  "dev-led": [
+   "R = (E - Vd) / I_mA;\nP = (E - Vd) * I_mA;\n",
+   "I = I_mA / 1000;\nR = E / I;\nP = E * I;\n"
+  ],
+  "dev-e12": [
+   "e = [10 12 15 18 22 27 33 39 47 56 68 82];\n[u, k] = min(abs(e - R));\nRs = e(k);\n",
+   "e = [10 12 15 18 22 27 33 39 47 56 68 82];\nhepsi = [e / 10, e, e * 10, e * 100];\nRs = min(hepsi(hepsi >= R));\n"
+  ],
+  "dev-bode": [
+   "f = 10 .^ (1:0.1:6);\nH = 1 ./ (1 + 2i * pi * f * 1000 * 1e-7);\nplot(f, 20 * log10(abs(H)))\nxlabel('f (Hz)')\nylabel('Kazanc (dB)')\ngrid on\n",
+   "f = 10 .^ (1:0.1:6);\nH = 1 ./ (1 + 2i * pi * f * 1000 * 1e-7);\nsemilogx(f, abs(H))\nxlabel('f (Hz)')\nylabel('Kazanc (dB)')\ngrid on\n"
+  ],
+  "dev-rezonans": [
+   "w = 2 * pi * f;\nZ = R + 1i * w * L + 1 ./ (1i * w * C);\n[m, k] = max(abs(Z));\nfr = f(k);\nf0 = 1 / (2 * pi * sqrt(L * C));\n",
+   "fr = f(1);\nf0 = 1 / sqrt(L * C);\n"
+  ],
+  "dev-verim": [
+   "I = P / V;\nPk = V ^ 2 / Rh;\nn = (P - Pk) / P;\n",
+   "I = P / V;\nPk = I * Rh;\nn = (P - Pk) / P;\n"
+  ],
+  "dev-merdiven": [
+   "Rg = 2 * R;\nfor k = 1:n\n    Rg = R + R * Rg / (R + Rg);\nend\n",
+   "Rg = 2 * R * n;\n"
+  ],
+  "sin-zaman": [
+   "t = linspace(0, N / fs, N);\n",
+   "t = (1:N) / fs;\n"
+  ],
+  "sin-uret": [
+   "t = (0:fs * T - 1) / fs;\nx = A * sin(f * t);\n",
+   "t = 0:1/fs:T;\nx = A * sin(2 * pi * f * t);\n"
+  ],
+  "sin-genlik": [
+   "N = numel(x);\nX = abs(fft(x)) / N;\ng = X(1:N/2+1);\n",
+   "N = numel(x);\nX = abs(fft(x)) / N;\ng = 2 * X(1:N/2+1);\n"
+  ],
+  "sin-frekans-ekseni": [
+   "f = (1:N/2+1) * fs / N;\n",
+   "f = 0:N/2;\n"
+  ],
+  "sin-baskin": [
+   "N = numel(x);\nX = abs(fft(x));\nX = X(1:N/2+1);\nX(1) = 0;\n[g, k] = max(X);\nfb = k * fs / N;\n",
+   "N = numel(x);\nX = abs(fft(x));\n[g, k] = max(X);\nfb = (k - 1) * fs / N;\n"
+  ],
+  "sin-hareketli": [
+   "y = filter(ones(1, 4), 1, x);\n",
+   "y = conv(x, ones(1, 4) / 4);\n"
+  ],
+  "sin-gurultu-sil": [
+   "N = numel(x);\nX = fft(x);\nk = round(fk * N / fs);\nX(k + 1) = 0;\ny = real(ifft(X));\n",
+   "N = numel(x);\nX = fft(x);\nk = round(fk * N / fs);\nX(k) = 0;\nX(N - k + 1) = 0;\ny = real(ifft(X));\n"
+  ],
+  "sin-spektrum": [
+   "fs = 64;\nN = 64;\nt = (0:N-1) / fs;\nx = 2 * sin(2 * pi * 6 * t) + sin(2 * pi * 15 * t);\nstem(t, x)\nxlabel('f (Hz)')\nylabel('Genlik')\n",
+   "fs = 64;\nN = 64;\nt = (0:N-1) / fs;\nx = 2 * sin(2 * pi * 6 * t) + sin(2 * pi * 15 * t);\ng = abs(fft(x)) / N;\ng = g(1:N/2+1);\nstem((1:N/2+1), g)\nxlabel('f (Hz)')\nylabel('Genlik')\n"
+  ],
+  "sin-kare": [
+   "x = sin(2 * pi * t / T);\n",
+   "x = 1 - 2 * (t >= T / 2);\n"
+  ],
+  "sin-fourier": [
+   "x = zeros(1, numel(t));\nfor k = 1:N\n    x = x + sin(k * t) / k;\nend\nx = 4 / pi * x;\n",
+   "x = zeros(1, numel(t));\nfor k = 1:N\n    n = 2 * k - 1;\n    x = sin(n * t) / n;\nend\nx = 4 / pi * x;\n"
+  ],
+  "sin-rms": [
+   "r = mean(abs(x));\npp = max(x) - min(x);\n",
+   "r = sqrt(mean(x .^ 2));\npp = max(x);\n"
+  ],
+  "sin-iki-genlik": [
+   "N = numel(x);\nX = fft(x);\nk = round(f0 * N / fs);\ng = 2 * abs(X(k)) / N;\n",
+   "N = numel(x);\nX = fft(x);\nk = round(f0 * N / fs) + 1;\ng = abs(X(k)) / N;\n"
+  ],
+  "sin-rc-filtre": [
+   "y = a * x;\n",
+   "y = filter(a, [1, 1 - a], x);\n"
+  ],
+  "dos-csv": [
+   "A = csvread('olcum.csv');\nt = A(1, :);\nv = A(2, :);\n",
+   "t = [0; 1; 2];\nv = [1.5; 2.5; 3];\n"
+  ],
+  "dos-baslik": [
+   "A = dlmread('sensor.csv', ',', 2, 0);\nm = mean(A(:, 2));\n",
+   "A = dlmread('sensor.csv', ',', 1, 0);\nm = mean(A(:, 1));\n"
+  ],
+  "dos-satirlar": [
+   "fid = fopen('notlar.txt');\nn = 0;\nenb = 0;\ns = fgetl(fid);\nwhile ~isempty(s) && ischar(s)\n    n = n + 1;\n    enb = max(enb, length(s));\n    s = fgetl(fid);\nend\nfclose(fid);\n"
+  ],
+  "dos-yaz": [
+   "fprintf('%d %.2f\\n', [t; v])\nfid = fopen('sonuc.txt', 'w');\nfclose(fid);\n\nmetin = fileread('sonuc.txt');\n",
+   "fid = fopen('sonuc.txt', 'w');\nfprintf(fid, '%d %.2f\\n', t, v);\nfclose(fid);\n\nmetin = fileread('sonuc.txt');\n"
+  ],
+  "dos-eksik": [
+   "v = csvread('veri.csv');\nv(v == -999) = [];\nn = sum(v == -999);\n",
+   "v = csvread('veri.csv');\nn = sum(v < 0);\nv(v < 0) = [];\n"
+  ],
+  "dos-karisik": [
+   "ad = {'direnc'; 'led'};\nadet = [120; 45];\n",
+   "fid = fopen('parcalar.csv');\nc = textscan(fid, '%s %f', 'Delimiter', ',');\nfclose(fid);\nad = c(1);\nadet = c(2);\n"
+  ],
+  "dos-ondalik": [
+   "s = fileread('tr.txt');\ns = strrep(s, ',', '');\nv = sscanf(s, '%f');\n"
+  ],
+  "dos-ozet": [
+   "A = csvread('guc.csv');\nt = A(:, 1);\nP = A(:, 2);\nE = sum(P);\n[p, k] = max(P);\ntm = t(k);\nfid = fopen('rapor.txt', 'w');\nfprintf(fid, 'Enerji: %.1f J\\n', E);\nfclose(fid);\nmetin = fileread('rapor.txt');\n"
+  ],
+  "dos-csvwrite": [
+   "csvwrite('cikti.csv', A')\n\nB = csvread('cikti.csv');\n",
+   "csvwrite('baska.csv', A)\n\nB = csvread('cikti.csv');\n"
+  ],
+  "dos-noktali": [
+   "A = dlmread('tablo.txt', ';');\ns = sum(A);\n",
+   "A = dlmread('tablo.txt', ';');\ns = sum(sum(A));\n"
+  ],
+  "dos-cok-dosya": [
+   "m = zeros(1, 3);\nn = 0;\nfor k = 1:3\n    v = csvread('gun1.csv');\n    m(k) = mean(v);\n    n = n + numel(v);\nend\n"
+  ],
+  "dos-anahtar": [
+   "a.R = 470;\na.C = 0.001;\n",
+   "fid = fopen('ayar.txt');\ns = fgetl(fid);\nwhile ischar(s)\n    p = strsplit(s, '=');\n    a.(p{1}) = p{2};\n    s = fgetl(fid);\nend\nfclose(fid);\n"
+  ],
+  "dos-ciz": [
+   "A = csvread('isi.csv');\nplot(A)\nxlabel('t (s)')\nylabel('T (C)')\n"
   ]
  },
  "proof": {
@@ -217,6 +1484,904 @@
     "code": "t = 0:0.1:1;\ndisp(numel(t))\n",
     "out": "11"
    }
+  ],
+  "deg-tirnakli-rakam": [
+   {
+    "code": "a = 5;\nb = '5';\ndisp(class(a))\ndisp(class(b))",
+    "out": "double char"
+   }
+  ],
+  "deg-clear-sonrasi": [
+   {
+    "code": "x = 3;\nclear x\nx = 8;\ndisp(x)",
+    "out": "8"
+   }
+  ],
+  "deg-son-deger": [
+   {
+    "code": "a = 2;\nb = a + 1;\na = b * a;\nb = a - b;\ndisp(b)",
+    "out": "3"
+   }
+  ],
+  "isl-nan": [
+   {
+    "code": "disp(5 / 0)\ndisp(0 / 0)\ndisp(-1 / 0)\ndisp(0 / 5)",
+    "out": "Inf NaN -Inf 0"
+   }
+  ],
+  "bet-uc-nokta": [
+   {
+    "code": "toplam = 10 + 20 + 30 ...\n         + 40;\ndisp(toplam)",
+    "out": "100"
+   }
+  ],
+  "bet-hangi-satir": [
+   {
+    "code": "disp('A')\nx = 5;",
+    "out": "A"
+   },
+   {
+    "code": "disp('A')\nx = 5;\ndisp(y)\ndisp('B')",
+    "error": true
+   }
+  ],
+  "bet-format-short": [
+   {
+    "code": "x = 2 / 3;\ny = 3 * x;\ndisp(y)",
+    "out": "2"
+   }
+  ],
+  "vek-toplama-boyut": [
+   {
+    "code": "c = [1 2 3] + [10 20];",
+    "error": true
+   }
+  ],
+  "ind-parantez": [
+   {
+    "code": "v = [10 20 30];\ndisp(v(2))",
+    "out": "20"
+   },
+   {
+    "code": "v = [10 20 30];\nx = v[2];",
+    "error": true
+   },
+   {
+    "code": "v = [10 20 30];\nx = v{2};",
+    "error": true
+   }
+  ],
+  "ind-sifir": [
+   {
+    "code": "v = [5 6 7];\nx = v(0);",
+    "error": true
+   }
+  ],
+  "ind-son-iki": [
+   {
+    "code": "v = [4 5 6 7 8];\ndisp(v(end-1:end))",
+    "out": "7 8"
+   }
+  ],
+  "ind-okuma-siniri": [
+   {
+    "code": "v = [1 2 3];\nx = v(5);",
+    "error": true
+   }
+  ],
+  "mat-zeros": [
+   {
+    "code": "disp(size(zeros(2, 3)))\ndisp(size(zeros(6)))",
+    "out": "2 3 6 6"
+   }
+  ],
+  "mat-nokta-virgul": [
+   {
+    "code": "A = [1 2 3; 4 5 6; 7 8 9];\nx = A(2, :);\ndisp(x)",
+    "out": "4 5 6"
+   }
+  ],
+  "mat-carpim-boyut": [
+   {
+    "code": "A = ones(4, 2);\nB = ones(2, 5);\ndisp(size(A * B))",
+    "out": "4 5"
+   }
+  ],
+  "mat-esit-satir": [
+   {
+    "code": "A = [1 2 3; 4 5];",
+    "error": true
+   }
+  ],
+  "ele-hangi-nokta": [
+   {
+    "code": "a = [1 2]; b = [3 4];\ndisp(a .* b)\ndisp(a + b)\ndisp(a .^ 2)",
+    "out": "3 8 4 6 1 4"
+   }
+  ],
+  "ele-skaler": [
+   {
+    "code": "v = [1 5 9];\ndisp(isequal(3 * v, 3 .* v))",
+    "out": "1"
+   }
+  ],
+  "ele-kuvvet-oku": [
+   {
+    "code": "n = 0:3;\ny = 2 .^ n;\ndisp(y)",
+    "out": "1 2 4 8"
+   }
+  ],
+  "ele-hata-oku": [
+   {
+    "code": "x = linspace(0, 1, 50);\ny = linspace(1, 2, 50);\ndisp(size(x .* y))\ndisp(size(x * y'))",
+    "out": "1 50 1 1"
+   },
+   {
+    "code": "x = linspace(0, 1, 50);\ny = linspace(1, 2, 50);\nz = x * y;",
+    "error": true
+   }
+  ],
+  "man-esit": [
+   {
+    "code": "x = 5;\nm = x == 3;\ndisp(m + 0)\ndisp((x ~= 3) + 0)",
+    "out": "0 1"
+   }
+  ],
+  "man-any-all": [
+   {
+    "code": "v = [2 4 6 7];\ns = all(mod(v, 2) == 0);\ndisp(s + 0)\ndisp(any(mod(v, 2) == 0) + 0)",
+    "out": "0 1"
+   }
+  ],
+  "man-oncelik": [
+   {
+    "code": "a = [1 1 0];\nb = [0 1 0];\nc = [0 0 1];\nm = a & ~b | c;\ndisp(m + 0)",
+    "out": "1 0 1"
+   }
+  ],
+  "man-tur": [
+   {
+    "code": "m = [3 5] > 4;\ndisp(class(m))",
+    "out": "logical"
+   }
+  ],
+  "met-sayi-ekle": [
+   {
+    "code": "n = 65;\ndisp(double('A'))\ndisp(char(n))\ndisp(['Oda ' num2str(n)])",
+    "out": "65 A Oda 65"
+   }
+  ],
+  "met-sprintf": [
+   {
+    "code": "s = sprintf('%d-%02d', 7, 4);\ndisp(s)",
+    "out": "7-04"
+   }
+  ],
+  "met-tirnak": [
+   {
+    "code": "s = 'Ece''nin notu';\ndisp(s)",
+    "out": "Ece'nin notu"
+   }
+  ],
+  "kos-end": [
+   {
+    "code": "x = 3;\nif x > 5\n    y = 1;\nelseif x > 2\n    y = 2;\nelse\n    y = 3;\nend\ndisp(y)",
+    "out": "2"
+   }
+  ],
+  "kos-dizi": [
+   {
+    "code": "v = [1 1 0];\ny = 0;\nif v\n    y = 1;\nend\ndisp(y)",
+    "out": "0"
+   }
+  ],
+  "kos-ic-ice": [
+   {
+    "code": "a = 4;\nb = -2;\ny = 0;\nif a > 0\n    y = y + 1;\n    if b > 0\n        y = y + 10;\n    end\nelse\n    y = 100;\nend\ndisp(y)",
+    "out": "1"
+   }
+  ],
+  "kos-kisa-devre": [
+   {
+    "code": "v = [];\nc = ~isempty(v) && v(1) > 0;\ndisp(c + 0)",
+    "out": "0"
+   },
+   {
+    "code": "v = [];\nc = v(1) > 0 && ~isempty(v);",
+    "error": true
+   },
+   {
+    "code": "v = [];\nc = v(1) > 0 || isempty(v);",
+    "error": true
+   }
+  ],
+  "don-sonsuz": [
+   {
+    "code": "k = 1;\nn = 0;\nwhile k < 5, k = k + 1; end\ndisp(k)\nfor k = 1:5, k = 1; n = n + 1; end\ndisp(n)",
+    "out": "5 5"
+   }
+  ],
+  "don-continue": [
+   {
+    "code": "s = 0;\nfor k = 1:6\n    if mod(k, 3) == 0\n        continue\n    end\n    s = s + k;\nend\ndisp(s)",
+    "out": "12"
+   }
+  ],
+  "don-vektor": [
+   {
+    "code": "for x = [4 9 2]\n    disp(x)\nend",
+    "out": "4 9 2"
+   }
+  ],
+  "fon-yerel": [
+   {
+    "code": "fid = fopen('iki.m', 'w');\nfprintf(fid, 'function y = iki(x)\\n    ara = 2 * x;\\n    y = ara;\\nend\\n');\nfclose(fid);\nrehash\ny = iki(4);\ndisp(y)\ndisp(exist('ara', 'var'))",
+    "out": "8 0"
+   }
+  ],
+  "fon-dosya-adi": [
+   {
+    "code": "fid = fopen('kup.m', 'w');\nfprintf(fid, 'function y = kup(x)\\n    y = x^3;\\nend\\n');\nfclose(fid);\nrehash\ndisp(kup(2))",
+    "out": "8"
+   }
+  ],
+  "fon-yakalama": [
+   {
+    "code": "k = 2;\nf = @(x) k * x;\nk = 10;\ny = f(3);\ndisp(y)",
+    "out": "6"
+   }
+  ],
+  "fon-ilk-satir": [
+   {
+    "code": "fid = fopen('dusus.m', 'w');\nfprintf(fid, 'function [t, h] = dusus(y0, g)\\n    t = y0;\\n    h = g;\\nend\\n');\nfclose(fid);\nrehash\n[t, h] = dusus(20, 5);\ndisp(t)\ndisp(h)",
+    "out": "20 5"
+   },
+   {
+    "code": "[t, h] = dusus[20, 9.81];",
+    "error": true
+   },
+   {
+    "code": "dusus(20, 9.81) = [t, h];",
+    "error": true
+   }
+  ],
+  "vkt-hangisi-olmaz": [
+   {
+    "code": "x = zeros(1, 4);\nx(1) = 0.5;\nfor k = 1:3\n    x(k+1) = 3.5 * x(k) * (1 - x(k));\nend\nfprintf('%.3f ', x)",
+    "out": "0.500 0.875 0.383 0.827"
+   }
+  ],
+  "vkt-ayni-sonuc": [
+   {
+    "code": "x = 1:5;\ny = zeros(1, 5);\nfor k = 1:5\n    y(k) = x(k)^2 / 2;\nend\ndisp(isequal(y, x .^ 2 / 2))",
+    "out": "1"
+   }
+  ],
+  "vkt-oku": [
+   {
+    "code": "v = [2 6 9];\ns = 0;\nfor k = 1:numel(v)\n    if v(k) > 5\n        s = s + v(k);\n    end\nend\ndisp(s)\ndisp(sum(v(v > 5)))",
+    "out": "15 15"
+   }
+  ],
+  "cel-parantez": [
+   {
+    "code": "c = {10, 20, 30};\ndisp(class(c(2)))\ndisp(class(c{2}))\ndisp(c{2} + 1)",
+    "out": "cell double 21"
+   },
+   {
+    "code": "c = {10, 20, 30};\nx = c(2) + 1;",
+    "error": true
+   }
+  ],
+  "cel-farkli-tur": [
+   {
+    "code": "c = {5, 'a'};\ndisp(class(c{1}))\ndisp(class([char(5) 'a']))",
+    "out": "double char"
+   }
+  ],
+  "cel-dinamik": [
+   {
+    "code": "s.a = 3;\ns.b = 8;\nhangi = 'b';\ny = s.(hangi) - s.a;\ndisp(y)",
+    "out": "5"
+   }
+  ],
+  "cel-hangisi": [
+   {
+    "code": "s.ad = 'T1';\ns.birim = 'C';\ns.olcum = zeros(1, 100);\ndisp(numel(s.olcum))\ndisp(s.birim)",
+    "out": "100 C"
+   }
+  ],
+  "hat-ileti-eslestir": [
+   {
+    "code": "v = [1 2 3 4];\nx = v(5);",
+    "error": true
+   }
+  ],
+  "hat-sozdizimi": [
+   {
+    "code": "a = 1;\ndisp(a)\nb = (2 + 3;",
+    "error": true
+   }
+  ],
+  "hat-neresi": [
+   {
+    "code": "a = [1 2 3];\nb = [4 5];\nc = numel(a) + numel(b);\nd = a + b;\ndisp(d)",
+    "error": true
+   },
+   {
+    "code": "a = [1 2 3];\nb = [4 5];\nc = numel(a) + numel(b);\ndisp(c)",
+    "out": "5"
+   }
+  ],
+  "hat-kesme": [
+   {
+    "code": "x = 3;\ndisp(exist('y', 'var'))\ny = x^2;\nz = y + 1;\ndisp(z)",
+    "out": "0 10"
+   }
+  ],
+  "hat-uyari": [
+   {
+    "code": "warning('off', 'all')\nwarning('Dikkat')\nx = 5;\ndisp(x)",
+    "out": "5"
+   }
+  ],
+  "ciz-koseli": [
+   {
+    "code": "x = 0:6;\ndisp(numel(x))\ndisp(numel(linspace(0, 6, 200)))",
+    "out": "7 200"
+   }
+  ],
+  "ciz-tek-girdi": [
+   {
+    "code": "v = [5 8 6];\nh = plot(v);\ndisp(get(h, 'xdata'))",
+    "out": "1 2 3"
+   }
+  ],
+  "ciz-sira": [
+   {
+    "code": "title('A')\nplot(1:3)\ndisp(isempty(get(get(gca, 'title'), 'string')))",
+    "out": "1"
+   }
+  ],
+  "ciz-hangi-tur": [
+   {
+    "code": "f = 10 .^ (0:6);\nsemilogx(f, f)\ndisp(get(gca, 'xscale'))",
+    "out": "log"
+   }
+  ],
+  "cok-subplot-sira": [
+   {
+    "code": "a = subplot(2, 3, 4);\np = get(a, 'position');\ndisp((p(1) < 0.3) + 0)\ndisp((p(2) < 0.4) + 0)",
+    "out": "1 1"
+   }
+  ],
+  "cok-figure": [
+   {
+    "code": "plot(1:3)\nfigure\nplot(4:6)\ndisp(numel(findobj('type', 'figure')))",
+    "out": "2"
+   }
+  ],
+  "cok-matris": [
+   {
+    "code": "t = (1:100)';\nY = [t, 2*t, 3*t];\nh = plot(t, Y);\ndisp(numel(h))",
+    "out": "3"
+   }
+  ],
+  "cok-kaydet": [
+   {
+    "code": "disp(exist('print'))",
+    "out": "2"
+   }
+  ],
+  "cok-legend-az": [
+   {
+    "code": "h = plot(1:3, [1 2 3; 2 3 4; 3 4 5]);\nlegend('a', 'b')\ndisp(sum(ishandle(h)))",
+    "out": "3"
+   }
+  ],
+  "yuz-surf-mesh": [
+   {
+    "code": "[X, Y] = meshgrid(0:3);\nZ = X + Y;\na = surf(X, Y, Z);\nz1 = get(a, 'zdata');\nb = mesh(X, Y, Z);\ndisp(isequal(z1, get(b, 'zdata')))",
+    "out": "1"
+   }
+  ],
+  "yuz-tek-girdi": [
+   {
+    "code": "[X1, Y1] = meshgrid(1:3);\n[X2, Y2] = meshgrid(1:3, 1:3);\ndisp((isequal(X1, X2) && isequal(Y1, Y2)) + 0)",
+    "out": "1"
+   }
+  ],
+  "yuz-ince": [
+   {
+    "code": "disp(numel(meshgrid(-3:1:3)))\ndisp(numel(meshgrid(-3:0.1:3)))",
+    "out": "49 3721"
+   }
+  ],
+  "yuz-hangi-komut": [
+   {
+    "code": "x = 1:20; y = 1:20; z = 1:20;\nsurf(x, y, z)",
+    "error": true
+   },
+   {
+    "code": "x = 1:20; y = 1:20; z = 1:20;\nh = plot3(x, y, z);\ndisp(numel(get(h, 'zdata')))",
+    "out": "20"
+   }
+  ],
+  "lin-inv": [
+   {
+    "code": "A = [2 1; 1 3];\nb = [3; 5];\ndisp(norm(A \\ b - inv(A) * b) < 1e-12)",
+    "out": "1"
+   }
+  ],
+  "lin-tekil": [
+   {
+    "code": "warning('off', 'all')\nA = [1 2; 2 4];\nx = A \\ [1; 5];\ndisp(size(x))",
+    "out": "2 1"
+   }
+  ],
+  "lin-kosul": [
+   {
+    "code": "A = [1 1; 1 1 + 1e-10];\nx1 = A \\ [2; 2];\nx2 = A \\ [2; 2 + 1e-10];\ndisp(round(abs(x1(2) - x2(2))))",
+    "out": "1"
+   }
+  ],
+  "lin-kurma": [
+   {
+    "code": "A = [3 -2; 1 1];\nx = A \\ [7; 4];\ndisp(round(A * x))\ndisp(round(x))",
+    "out": "7 4 3 1"
+   }
+  ],
+  "pol-derece": [
+   {
+    "code": "x = 1:6;\ny = [1.1 1.9 3.2 3.9 5.1 5.8];\np = polyfit(x, y, 5);\ndisp(max(abs(polyval(p, x) - y)) < 1e-6)\nq = polyfit(x, y, 1);\ndisp(abs(polyval(q, 8) - 8) < 0.5)\ndisp(abs(polyval(p, 8) - 8) > 5)",
+    "out": "1 1 1"
+   }
+  ],
+  "pol-interp-disi": [
+   {
+    "code": "y = interp1([0 10], [1 2], 15);\ndisp(isnan(y) + 0)\ndisp(interp1([0 10], [1 2], 15, 'linear', 'extrap'))",
+    "out": "1 2.5000"
+   }
+  ],
+  "pol-kac-katsayi": [
+   {
+    "code": "x = 1:10;\ny = x .^ 2;\np = polyfit(x, y, 3);\ndisp(numel(p))",
+    "out": "4"
+   }
+  ],
+  "kok-aralik": [
+   {
+    "code": "f = @(x) x^2 - 7;\ndisp(f(2) * f(5) < 0)\nx = fzero(f, [2 5]);\ndisp(x > 2 && x < 5)",
+    "out": "1 1"
+   }
+  ],
+  "kok-tek-tahmin": [
+   {
+    "code": "f = @(x) (x - 1) * (x - 2) * (x - 3);\nx = fzero(f, [1.5 2.4]);\ndisp(round(x))",
+    "out": "2"
+   }
+  ],
+  "kok-newton-kotu": [
+   {
+    "code": "f = @(x) x^3 - 3 * x;\ndf = @(x) 3 * x^2 - 3;\nx1 = 1 - f(1) / df(1);\ndisp(x1)",
+    "out": "Inf"
+   }
+  ],
+  "kok-durma": [
+   {
+    "code": "x = 1;\nn = 0;\neski = 0;\nwhile ~(abs(x - eski) < 1e-9 || n >= 100)\n    eski = x;\n    x = (x + 2 / x) / 2;\n    n = n + 1;\nend\ndisp(n < 10)\ndisp(abs(x^2 - 2) < 1e-9)",
+    "out": "1 1"
+   }
+  ],
+  "tur-h-secimi": [
+   {
+    "code": "f = @(x) sin(x);\ne = @(h) abs((f(1 + h) - f(1)) / h - cos(1));\ndisp(e(1e-8) < e(1e-3))\ndisp(e(1e-15) > e(1e-8))",
+    "out": "1 1"
+   }
+  ],
+  "tur-ters-uc": [
+   {
+    "code": "f = @(x) x + 1;\na = integral(f, 0, 2);\nb = integral(f, 2, 0);\ndisp(round(a))\ndisp(round(b))",
+    "out": "4 -4"
+   }
+  ],
+  "tur-yamuk-hata": [
+   {
+    "code": "f = @(x) sin(x);\nx1 = linspace(0, pi, 11);\nx2 = linspace(0, pi, 21);\nh1 = abs(trapz(x1, f(x1)) - 2);\nh2 = abs(trapz(x2, f(x2)) - 2);\ndisp(round(h1 / h2))",
+    "out": "4"
+   }
+  ],
+  "dif-girdi-sirasi": [
+   {
+    "code": "[t, y] = ode45(@(t, y) 3 * t - y, [0 1], 0);\ndisp(abs(y(end) - 3 * exp(-1)) < 1e-3)\n[t, z] = ode45(@(y, t) 3 * t - y, [0 1], 0);\ndisp(abs(z(end) - 3 * exp(-1)) < 1e-3)",
+    "out": "1 0"
+   }
+  ],
+  "dif-adim-yari": [
+   {
+    "code": "h1 = 0.01;\nh2 = 0.005;\ne1 = abs((1 - h1) ^ 100 - exp(-1));\ne2 = abs((1 - h2) ^ 200 - exp(-1));\ndisp(round(e1 / e2))",
+    "out": "2"
+   }
+  ],
+  "dif-kararsiz": [
+   {
+    "code": "y = 1;\nh = 0.3;\nfor k = 1:4\n    y = y + h * (-10 * y);\nend\ndisp(round(y))",
+    "out": "16"
+   }
+  ],
+  "dif-hazirla": [
+   {
+    "code": "f = @(t, u) [u(2); -5 * u(1) - 2 * u(2)];\n[t, u] = ode45(f, [0 1], [1; 0]);\nx = exp(-1) * (cos(2) + sin(2) / 2);\ndisp(abs(u(end, 1) - x) < 1e-2)",
+    "out": "1"
+   }
+  ],
+  "ist-hangi-merkez": [
+   {
+    "code": "f = [2 * ones(1, 19), 100];\ndisp(median(f))\ndisp(mean(f) > 6)",
+    "out": "2 1"
+   }
+  ],
+  "ist-korelasyon": [
+   {
+    "code": "x = 1:10;\ny = 7 - 2 * x;\nR = corrcoef(x, y);\nr = R(1, 2);\ndisp(round(r))",
+    "out": "-1"
+   }
+  ],
+  "ist-rand-aralik": [
+   {
+    "code": "x = 5 + 3 * rand(1, 1000);\ndisp(all(x > 5 & x < 8) + 0)",
+    "out": "1"
+   }
+  ],
+  "ist-tohum": [
+   {
+    "code": "rand('seed', 1)\na = rand(1, 3);\nrand('seed', 1)\nb = rand(1, 3);\ndisp(isequal(a, b))",
+    "out": "1"
+   }
+  ],
+  "faz-1i": [
+   {
+    "code": "for i = 1:3\nend\nz = 2 + 3*i;\ndisp(z)",
+    "out": "11"
+   }
+  ],
+  "faz-tirnak": [
+   {
+    "code": "z = [1+2i, 3];\ny = z';\ndisp(imag(y(1)))\ny = z.';\ndisp(imag(y(1)))",
+    "out": "-2 2"
+   }
+  ],
+  "faz-hangi-ceyrek": [
+   {
+    "code": "a = angle(-1 - 1i) * 180 / pi;\ndisp(round(a))",
+    "out": "-135"
+   }
+  ],
+  "faz-toplama-kosul": [
+   {
+    "code": "t = linspace(0, 2 * pi, 1000);\nv = 5 * cos(t) + 3 * cos(2 * t);\ndisp(round(max(v)))\ndisp(round(min(v)) == -8)",
+    "out": "8 0"
+   }
+  ],
+  "dev-toplamsallik": [
+   {
+    "code": "E1 = 10; E2 = 5;\nR1 = 100; R2 = 100; R3 = 100;\nV = @(a, b) (a / R1 + b / R2) / (1 / R1 + 1 / R2 + 1 / R3);\ndisp(round(V(E1, 0) + V(0, E2)))\ndisp(round(V(E1, E2)))",
+    "out": "5 5"
+   }
+  ],
+  "dev-matris-oku": [
+   {
+    "code": "G = [0.03 -0.01; -0.01 0.02];\ndisp(-1 / G(1, 2))",
+    "out": "100"
+   }
+  ],
+  "sin-nyquist": [
+   {
+    "code": "fs = 500;\nk = 0:9;\na = cos(2 * pi * 400 * k / fs);\nb = cos(2 * pi * 100 * k / fs);\ndisp(max(abs(a - b)) < 1e-9)",
+    "out": "1"
+   }
+  ],
+  "sin-uzun-kayit": [
+   {
+    "code": "T = 2;\nfs1 = 100;\nfs2 = 200;\ndisp(fs1 / (fs1 * T) == fs2 / (fs2 * T))",
+    "out": "1"
+   }
+  ],
+  "sin-ortusme": [
+   {
+    "code": "fs = 100;\nt = (0:99) / fs;\nx = cos(2 * pi * 90 * t);\nX = abs(fft(x));\n[g, k] = max(X(1:51));\ndisp(k - 1)",
+    "out": "10"
+   }
+  ],
+  "dos-fopen": [
+   {
+    "code": "fid = fopen('yok.txt');\ndisp(fid)",
+    "out": "-1"
+   }
+  ],
+  "dos-mat": [
+   {
+    "code": "x = [1 2; 3 4];\nsave('is.mat', 'x')\nclear x\nload('is.mat')\ndisp(x)",
+    "out": "1 2 3 4"
+   }
+  ],
+  "dos-w-a": [
+   {
+    "code": "for k = 1:5\n    fid = fopen('kayit.txt', 'w');\n    fprintf(fid, 'olcum\\n');\n    fclose(fid);\nend\ns = fileread('kayit.txt');\ndisp(sum(s == char(10)))",
+    "out": "1"
+   }
   ]
+ },
+ "second": {
+  "deg-kutu": "hacim = 0;\nhacim = hacim + en * boy;\nhacim = hacim * yukseklik;\n",
+  "deg-indirim": "yari = fiyat / 2;\nfiyat = yari - 25;\n",
+  "isl-kure": "S = pi * (2 * r) * (2 * r);\n",
+  "isl-desibel": "dB = 20 * log(K) / log(10);\n",
+  "isl-kademe": "kutu = floor((adet + kapasite - 1) / kapasite);\n",
+  "isl-egim": "c = sqrt(dikey^2 + yatay^2);\naci = asin(dikey / c) / pi * 180;\n",
+  "isl-kesir": "pay = a + b;\npayda = a - b;\ny = pay / payda;\n",
+  "vek-geri-sayim": "sayim = n - (0:n);\n",
+  "vek-yuzde": "yuzluk = 2.5 * puan;\n",
+  "vek-kareler-farki": "h = (1 - (-1)) / (N - 1);\nx = -1 + h * (0:N - 1);\n",
+  "vek-kapi": "bas = [a 0 b];\nx = [bas 0];\nx = [x c];\n",
+  "ind-ilk": "kisa = [olcum(3) 0];\nx = sum(kisa);\n",
+  "ind-uclar": "ilk = v(1);\nson = v(numel(v));\n",
+  "ind-atla": "k = 1:2:numel(v);\ntek = v(k);\n",
+  "ind-ters": "ters = fliplr(v);\n",
+  "ind-cikar": "v = [v(1:k - 1) v(k + 1:end)];\n",
+  "ind-artis": "artis = diff(v);\n",
+  "ind-ilk-uc": "m = (v(1) + v(2) + v(3)) / 3;\n",
+  "ind-takas": "g = v(1);\nv(1) = v(end);\nv(end) = g;\n",
+  "ind-ortala": "s = cumsum([0 v]);\ny = (s(4:end) - s(1:end-3)) / 3;\n",
+  "mat-kur": "A = [1 4; 2 5; 3 6]';\n",
+  "mat-eleman": "s = A(2, :);\nx = s(3);\n",
+  "mat-sutun": "s2 = A(1:end, 2);\n",
+  "mat-satir-ort": "ort = sum(N, 2) / size(N, 2);\n",
+  "mat-carpim": "y = [sum(A(1, 1:end) .* x); sum(A(2, 1:end) .* x)];\n",
+  "mat-birlestir": "T = [t; v]';\n",
+  "mat-birim": "D = zeros(n);\nD(1:n+1:n*n) = 5;\n",
+  "mat-kose": "B = [A(1, 1) A(1, 2); A(2, 1) A(2, 2)];\n",
+  "mat-iz": "n = size(A, 1);\ns = sum(A(1:n+1:end));\n",
+  "mat-satir-degis": "s = A(1, :);\nA(1, :) = A(2, :);\nA(2, :) = s;\n",
+  "mat-en-buyuk": "m = max(A(:));\n",
+  "ele-carp": "tutar = adet * diag(fiyat);\n",
+  "ele-kare": "k = v .* v;\n",
+  "ele-ters": "G = R .^ (-1);\n",
+  "ele-guc-dizi": "V = R .* I;\nP = V .* I;\n",
+  "ele-formul-nokta": "y = t .* t ./ exp(t);\n",
+  "ele-agirlikli": "gano = (puan * kredi') / sum(kredi);\n",
+  "ele-carpim-tablosu": "a = 1:n;\nT = a' .* a;\n",
+  "ele-uzaklik": "d = hypot(x, y);\n",
+  "ele-oran": "pay = 100 * satis ./ sum(satis);\n",
+  "ele-normal": "a = v - min(v);\nz = a / max(a);\n",
+  "ele-kinetik-toplam": "E = 0.5 * m * (v .^ 2)';\n",
+  "ele-sutun-ortala": "n = size(A, 1);\nB = A - ones(n, 1) * (sum(A) / n);\n",
+  "man-buyuk": "m = ~(v <= esik);\n",
+  "man-sec": "k = find(v > 0);\np = v(k);\n",
+  "man-aralik": "g = v;\ng(g < 0 | g > 100) = [];\n",
+  "man-kirp": "v = min(v, sinir);\n",
+  "man-find": "n = 1:numel(v);\nk = n(v < 0);\n",
+  "man-ortalama-temiz": "w = v;\nw(isnan(w)) = [];\nm = sum(w) / numel(w);\n",
+  "man-tek-topla": "w = v(mod(v, 2) ~= 1);\nn = numel(w);\ns = sum(w);\n",
+  "man-oran": "oran = sum(puan >= 50) / numel(puan);\n",
+  "man-en-yakin": "u = abs(v - hedef);\ny = find(u == min(u));\nk = y(1);\nx = v(k);\n",
+  "man-matris-say": "n = sum(min(N, [], 2) >= 50);\n",
+  "man-sifir-sil": "v = v(v ~= 0);\n",
+  "man-kesirli-esitlik": "fark = x - y;\nesit = fark < 1e-9 & fark > -1e-9;\n",
+  "met-uzunluk": "n = size(ad, 2);\nilk = ad(end - n + 1);\n",
+  "met-birlestir": "tam = sprintf('%s %s', ad, soyad);\n",
+  "met-num2str": "dosya = sprintf('olcum%d.txt', k);\n",
+  "met-str2double": "x = sscanf(s, '%f') * 2;\n",
+  "met-esit": "tamam = isequal(cevap, 'evet');\n",
+  "met-buyuk": "k = find(giris ~= ' ');\nkod = upper(giris(k(1):k(end)));\n",
+  "met-virgul": "s(s == ',') = '.';\nx = sscanf(s, '%f');\n",
+  "met-say-harf": "n = numel(strfind(s, h));\n",
+  "met-ters": "t = fliplr(s);\n",
+  "met-palindrom": "p = all(s == s(end:-1:1));\n",
+  "met-parcala": "v = sscanf(satir, '%f,')';\n",
+  "met-uzanti": "p = strsplit(dosya, '.');\nuz = p{2};\n",
+  "met-etiket": "yazi = ['f = ' num2str(f / 1000, '%.2f') ' kHz'];\n",
+  "kos-mutlak": "isaret = 1 - 2 * (x < 0);\nx = isaret * x;\n",
+  "kos-gecti": "secenek = {'kaldi', 'gecti'};\nsonuc = secenek{(puan >= 50) + 1};\n",
+  "kos-harf": "harfler = 'FCBA';\nharf = harfler(1 + (p >= 50) + (p >= 70) + (p >= 85));\n",
+  "kos-bolge": "ok = double(~(V < 7 | V > 25 | I > 1));\n",
+  "kos-switch": "carpan = 1;\nif strcmp(onek, 'k')\n    carpan = 1000;\nelseif strcmp(onek, 'M')\n    carpan = 1e6;\nelseif strcmp(onek, 'm')\n    carpan = 1e-3;\nend\n",
+  "kos-artik": "artik = 28 + (mod(yil, 4) == 0) - (mod(yil, 100) == 0) + (mod(yil, 400) == 0) - 28;\n",
+  "kos-buyugu": "m = (a + b + sqrt((a - b)^2)) / 2;\n",
+  "kos-kok-turu": "n = 1 + sign(b * b - 4 * a * c);\n",
+  "kos-tarife": "tutar = 2 * kwh + max(kwh - 100, 0) + 2 * max(kwh - 300, 0);\n",
+  "kos-isaret": "s = (x > 0) - (x < 0);\n",
+  "kos-sinir": "oran = 1 - 0.1 * (tutar >= 100) - 0.1 * (tutar >= 500);\nodeme = tutar * oran;\n",
+  "don-toplam": "s = n * (n + 1) * (2 * n + 1) / 6;\n",
+  "don-doldur": "k = 1:n;\nv = k .* k .* k;\n",
+  "don-faktoriyel": "f = round(exp(sum(log(1:n))));\n",
+  "don-while": "n = ceil(log2(x));\n",
+  "don-break": "yer = 0;\nfor k = numel(v):-1:1\n    if v(k) < 0\n        yer = k;\n    end\nend\n",
+  "don-sifirlanan": "s = sum(v);\n",
+  "don-ic-ice": "A = 10 * (1:m)' * ones(1, n) + ones(m, 1) * (1:n);\n",
+  "don-birikim": "yil = ceil(log(2) / log(1 + faiz / 100) - 1e-12);\n",
+  "don-say": "n = sum(v > 10);\n",
+  "don-fibonacci": "q = (1 + sqrt(5)) / 2;\nk = 1:n;\nf = round(q .^ k / sqrt(5));\n",
+  "don-basamak": "s = sum(num2str(n) - '0');\n",
+  "don-buyuk-elle": "m = -min(-v);\n",
+  "don-bozulma": "dk = 0;\nif T >= 60\n    dk = floor(log(40 / (T - 20)) / log(0.92)) + 1;\nend\n",
+  "fon-ort": "function m = ortalama2(a, b)\n    m = a + (b - a) / 2;\nend\n",
+  "fon-paralel": "function R = paralel(R1, R2)\n    R = 1 ./ (1 ./ R1 + 1 ./ R2);\nend\n",
+  "fon-cember": "function [cevre, alan] = cember(r)\n    alan = pi * r * r;\n    cevre = 2 * alan / r;\nend\n",
+  "fon-handle-yaz": "f = @(u) (3 * u - 2) .* u + 1;\ny = f(x);\n",
+  "fon-fark": "function d = mutlakfark(a, b)\n    d = abs(a - b);\nend\n",
+  "fon-varsayilan": "function y = ussu(x, n)\n    if ~exist('n', 'var')\n        n = 2;\n    end\n    y = x .^ n;\nend\n",
+  "fon-aralikta": "function s = aralikta(x, alt, ust)\n    s = double(min(max(x, alt), ust) == x);\nend\n",
+  "fon-fah": "function f = fah(c)\n    f = c * 9 / 5 + 32;\nend\n",
+  "fon-ozet": "function [enk, enb, ort] = ozet(v)\n    s = sort(v);\n    enk = s(1);\n    enb = s(end);\n    ort = sum(v) / numel(v);\nend\n",
+  "fon-ebob": "function g = ebob(a, b)\n    g = 1;\n    for k = 1:min(a, b)\n        if mod(a, k) == 0 && mod(b, k) == 0\n            g = k;\n        end\n    end\nend\n",
+  "fon-ozyineli": "function f = fakt(n)\n    if n < 2\n        f = 1;\n    else\n        f = fakt(n - 1) * n;\n    end\nend\n",
+  "fon-kirp": "function w = kirp(v, alt, ust)\n    if nargin == 1\n        alt = 0;\n        ust = 1;\n    end\n    w = min(max(v, alt), ust);\nend\n",
+  "vkt-kare": "y = x + x + ones(1, numel(x));\n",
+  "vkt-carp-topla": "s = a * b';\n",
+  "vkt-say": "n = numel(find(v > 0 & v < 10));\n",
+  "vkt-degistir": "v = v .* (v > 0);\n",
+  "vkt-fark": "d = diff(v);\n",
+  "vkt-birikim": "n = numel(v);\nc = v * (((1:n)' * ones(1, n)) <= (ones(n, 1) * (1:n)));\n",
+  "vkt-tablo": "T = a' * ones(1, numel(b)) + ones(numel(a), 1) * b;\n",
+  "vkt-tek-yerler": "v = v .* (-1) .^ ((1:numel(v)) + 1);\n",
+  "vkt-ters": "t = fliplr(v);\n",
+  "vkt-ortalama-kareli": "d = olcum - model;\nmse = (d * d') / numel(d);\n",
+  "vkt-sutun-olcek": "B = A * diag(k);\n",
+  "vkt-en-buyuk-fark": "f = v(2:end) - v(1:end-1);\nm = max(max(f), -min(f));\n",
+  "vkt-cumprod": "b = 1000 * exp(cumsum(log(artis)));\n",
+  "vkt-seri": "p = 0;\nk = 0;\nwhile k < N\n    p = p + 4 * cos(pi * k) / (2 * k + 1);\n    k = k + 1;\nend\n",
+  "cel-kur": "c = cell(1, 3);\nc{1} = 5;\nc{2} = 'volt';\nc{3} = 1:3;\n",
+  "cel-uzunluklar": "n = zeros(1, numel(adlar));\nfor k = 1:numel(adlar)\n    n(k) = length(adlar{k});\nend\n",
+  "cel-struct-kur": "d = struct('guc', 0.25, 'deger', 470, 'ad', 'R1');\n",
+  "cel-dizi-toplam": "t = 0;\nfor k = 1:numel(p)\n    t = t + p(k).fiyat;\nend\n",
+  "cel-ekle": "p(end+1).ad = 'kablo';\np(end).fiyat = 12;\n",
+  "cel-secilen": "adlar = {};\nfor k = 1:numel(p)\n    if p(k).fiyat > 50\n        adlar{end+1} = p(k).ad;\n    end\nend\n",
+  "cel-parantez-hata": "v = [c{:}];\nt = sum(v(1:2));\n",
+  "cel-son": "n = numel(c);\nc(n) = {'son'};\n",
+  "cel-ara": "bulundu = ismember(aranan, liste);\n",
+  "cel-ic-ice": "a = ogr.adres;\na.sehir = 'Bursa';\nogr.adres = a;\nogr.yas = 1 + ogr.yas;\n",
+  "cel-en-ucuz": "f = [p.fiyat];\nadlar = {p.ad};\nad = adlar{find(f == min(f), 1)};\n",
+  "cel-num": "s = sprintf('%d, ', v);\ns = s(1:end-2);\n",
+  "hat-dongu-siniri": "t = v(1:end-1) + v(2:end);\n",
+  "hat-sessiz": "aci = 30;\ns = sind(aci);\n",
+  "hat-error": "function y = karekok(x)\n    if x >= 0\n        y = x ^ 0.5;\n    else\n        error('Eksi sayi')\n    end\nend\n",
+  "hat-kontrol": "fark = [f(0) f(2)] - [1 9];\ndogru = max(abs(fark)) < 1e-9;\n",
+  "hat-adi-ezilen": "ust = 100;\ns = sort(v);\nenb = s(end);\n",
+  "hat-esit-uzunluk": "n = numel(v);\ny = 4 * (0:n-1) / (n - 1) .* v;\n",
+  "hat-guvenli-bol": "r = a ./ b;\nr(b == 0) = 0;\n",
+  "hat-lasterr": "if k >= 1 && k <= numel(v)\n    x = v(k);\n    durum = 'tamam';\nelse\n    x = 0;\n    durum = 'hata';\nend\n",
+  "hat-tam-bolme": "n = sum(v > 0);\n",
+  "hat-bos": "function w = ortala(v)\n    n = numel(v);\n    if n == 0\n        error('Bos veri')\n    end\n    w = v - sum(v) / n;\nend\n",
+  "ciz-boyut": "n = numel(y);\nx = 2 * (0:n-1) / (n - 1);\nplot(x, y)\n",
+  "ciz-tepe": "k = find(y == max(y), 1);\nxm = x(k);\nym = y(k);\nplot(x, y)\n",
+  "yuz-meshgrid": "X = ones(numel(y), 1) * x;\nY = y' * ones(1, numel(x));\n",
+  "yuz-z": "Z = X .* X + Y + Y + Y;\n",
+  "yuz-izgarasiz": "Z = y' * x;\n",
+  "yuz-tepe": "zt = max(max(Z));\nxt = X(Z == zt);\nyt = Y(Z == zt);\n",
+  "yuz-dilim": "kesit = Z(Y == y0)';\n",
+  "yuz-uzaklik": "D = sqrt(v .^ 2 + (v') .^ 2);\n",
+  "lin-iki": "D = 2 * (-1) - 3 * 4;\nx = (13 * (-1) - 3 * 5) / D;\ny = (2 * 5 - 4 * 13) / D;\n",
+  "lin-ters-bolu": "x = inv(A) * b;\n",
+  "lin-artik": "d = A * x - b;\nh = sqrt(sum(d .^ 2));\n",
+  "lin-boyut": "x = ([9 8] / [3 1; 1 2]')';\n",
+  "lin-karisim": "b = m * (p - 20) / 30;\na = m - b;\n",
+  "lin-fazla": "xo = mean(x);\nyo = mean(y);\nm = sum((x - xo) .* (y - yo)) / sum((x - xo) .^ 2);\nn = yo - m * xo;\n",
+  "lin-coklu-sag": "X = zeros(3, 5);\nfor k = 1:5\n    X(:, k) = inv(A) * B(:, k);\nend\n",
+  "lin-uc": "% c = 2a + 1, b = 11 - 3c, a + b + c = 6\na = (6 - 11 + 2) / (1 - 4);\nc = 2 * a + 1;\nx = [a; 11 - 3 * c; c];\n",
+  "lin-cramer": "D = A(1, 1) * A(2, 2) - A(1, 2) * A(2, 1);\nx = [A(2, 2) * b(1) - A(1, 2) * b(2); A(1, 1) * b(2) - A(2, 1) * b(1)] / D;\n",
+  "lin-uclu": "A = zeros(n);\nfor i = 1:n\n    for j = 1:n\n        if i == j\n            A(i, j) = 2;\n        elseif abs(i - j) == 1\n            A(i, j) = -1;\n        end\n    end\nend\nk = (1:n)';\nx = k .* (n + 1 - k) / 2;\n",
+  "lin-tek-mi": "if cond(A) < 1e12\n    x = inv(A) * b;\nelse\n    x = [];\nend\n",
+  "lin-fiyat": "f = (odenen / N')';\n",
+  "pol-deger": "p = [2 0 -5 1];\ny = ((2 * x0 + 0) * x0 - 5) * x0 + 1;\n",
+  "pol-kok": "D = sqrt(4 + 60);\nr = [(2 - D) / 2; (2 + D) / 2];\n",
+  "pol-dogru": "s = [x' ones(numel(x), 1)] \\ y';\nm = s(1);\nn = s(2);\n",
+  "pol-tahmin": "A = [(x .^ 2)' x' ones(numel(x), 1)];\ny0 = [x0^2 x0 1] * (A \\ y');\n",
+  "pol-hata": "p = polyfit(x, y, 1);\nrmse = norm(p(1) * x + p(2) - y) / sqrt(numel(x));\n",
+  "pol-carp": "c = zeros(1, numel(p) + numel(q) - 1);\nfor i = 1:numel(p)\n    for j = 1:numel(q)\n        c(i + j - 1) = c(i + j - 1) + p(i) * q(j);\n    end\nend\n",
+  "pol-ters-sira": "x = [1 2];\ny = x .^ 2 + 4 * x + 7;\n",
+  "pol-turev": "n = numel(p) - 1;\nd = p(1:end-1) .* (n:-1:1);\ne = sum(d .* x0 .^ (n-1:-1:0));\n",
+  "pol-interp": "k = find(T <= T0, 1, 'last');\nR0 = R(k) + (R(k+1) - R(k)) * (T0 - T(k)) / (T(k+1) - T(k));\n",
+  "pol-koklerden": "p = 1;\nfor k = 1:numel(r)\n    p = conv(p, [1 -r(k)]);\nend\n",
+  "pol-ustel": "s = [t' ones(numel(t), 1)] \\ log(v');\ntau = -1 / s(1);\nV0 = exp(s(2));\n",
+  "pol-tepe": "xt = -p(2) / (2 * p(1));\nyt = p(3) - p(2)^2 / (4 * p(1));\n",
+  "kok-fzero": "x = 1;\nfor k = 1:200\n    x = cos(x);\nend\n",
+  "kok-aralikli": "l = a;\nr = b;\nfor k = 1:80\n    m = (l + r) / 2;\n    if f(l) * f(m) <= 0\n        r = m;\n    else\n        l = m;\n    end\nend\nx = (l + r) / 2;\n",
+  "kok-ikiye-bolme": "function x = ikiyebol(f, a, b)\n    x = fzero(f, [a b]);\n    x = x + 0 * f(x);\nend\n",
+  "kok-newton": "% teğet: y = f(x0) + df(x0) * (x - x0)\nx1 = interp1([f(x0) f(x0) + df(x0)], [x0 x0 + 1], 0, 'linear', 'extrap');\n",
+  "kok-newton-tam": "function [x, n] = newton(f, df, x)\n    for n = 1:50\n        eski = x;\n        x = eski - f(eski) / df(eski);\n        if abs(f(eski) / df(eski)) < 1e-10\n            return\n        end\n    end\nend\n",
+  "kok-esitlik": "x = 10 ^ (1 / 3);\n",
+  "kok-tarama": "k = [];\nfor n = 1:numel(x) - 1\n    a = x(n);\n    b = x(n + 1);\n    if sign(f(a)) ~= sign(f(b))\n        for m = 1:60\n            c = (a + b) / 2;\n            if sign(f(c)) == sign(f(a))\n                a = c;\n            else\n                b = c;\n            end\n        end\n        k(end + 1) = a;\n    end\nend\n",
+  "kok-diyot": "a = 0;\nb = 1;\nfor k = 1:60\n    v = (a + b) / 2;\n    if (E - v) / R > 1e-12 * (exp(v / 0.025) - 1)\n        a = v;\n    else\n        b = v;\n    end\nend\n",
+  "kok-fminbnd": "a = 0;\nb = 5;\ng = (sqrt(5) - 1) / 2;\nfor k = 1:80\n    c = b - g * (b - a);\n    d = a + g * (b - a);\n    if f(c) < f(d)\n        b = d;\n    else\n        a = c;\n    end\nend\nx = (a + b) / 2;\ny = f(x);\n",
+  "kok-sabit-nokta": "x = x0;\nk = 0;\nwhile k < N\n    y = g(x);\n    x = y;\n    k = k + 1;\nend\n",
+  "kok-depo": "r = roots([-pi / 3, pi * R, 0, -V]);\nr = r(abs(imag(r)) < 1e-9);\nr = real(r);\nh = r(r > 0 & r < 2 * R);\n",
+  "kok-kesisim": "l = a;\nr = b;\ns = sign(f(a) - g(a));\nfor k = 1:80\n    x = (l + r) / 2;\n    if sign(f(x) - g(x)) == s\n        l = x;\n    else\n        r = x;\n    end\nend\ny = g(x);\n",
+  "tur-ileri": "h = 1e-4;\nd = (-f(x0 + 2*h) + 8 * f(x0 + h) - 8 * f(x0 - h) + f(x0 - 2*h)) / (12 * h);\n",
+  "tur-hiz": "n = numel(t);\nv = zeros(1, n - 1);\nfor k = 1:n-1\n    v(k) = (x(k+1) - x(k)) / (t(k+1) - t(k));\nend\n",
+  "tur-trapz": "s = 0;\nfor k = 1:numel(t) - 1\n    s = s + (t(k+1) - t(k)) * (v(k) + v(k+1)) / 2;\nend\n",
+  "tur-integral": "x = linspace(a, b, 20001);\ny = exp(-x .^ 2);\nh = x(2) - x(1);\nI = h / 3 * (y(1) + 4 * sum(y(2:2:end-1)) + 2 * sum(y(3:2:end-2)) + y(end));\n",
+  "tur-cumtrapz": "s = [0 cumsum(diff(t) .* (v(1:end-1) + v(2:end)) / 2)];\n",
+  "tur-nokta-unut": "I = sin(b) - b * cos(b);\n",
+  "tur-yamuk": "function I = yamuk(f, a, b, n)\n    h = (b - a) / n;\n    I = 0;\n    for k = 1:n\n        x = a + (k - 1) * h;\n        I = I + h * (f(x) + f(x + h)) / 2;\n    end\nend\n",
+  "tur-gradient": "n = numel(y);\nd = zeros(1, n);\nd(1) = (y(2) - y(1)) / h;\nd(n) = (y(n) - y(n-1)) / h;\nd(2:n-1) = (y(3:n) - y(1:n-2)) / (2 * h);\n",
+  "tur-sonsuz": "I = 1 / a;\n",
+  "tur-ortalama": "n = 200000;\nh = (b - a) / n;\nx = a + h * ((1:n) - 0.5);\nm = mean(f(x));\n",
+  "tur-rms": "t = linspace(0, T, 20001);\nt = t(1:end-1);\nVrms = sqrt(mean(v(t) .^ 2));\n",
+  "tur-ivme": "a = (x(3:end) - 2 * x(2:end-1) + x(1:end-2)) / h^2;\n",
+  "tur-iki-egri": "A = integral(f, a, b) - integral(g, a, b);\n",
+  "dif-euler-adim": "f = @(t, y) t - 2 * y;\ny1 = y0 + f(t0, y0) * h;\n",
+  "dif-euler": "T = 20 + (T0 - 20) * 0.9 .^ (0:N);\n",
+  "dif-ode45": "ys = y0 * exp(-a * T);\n",
+  "dif-rc": "v = E * (1 - exp(-T / (R * C)));\n",
+  "dif-anlar": "n = 4000;\ny = y0 * ones(1, numel(ts));\nz = y0;\nfor k = 1:numel(ts) - 1\n    h = (ts(k+1) - ts(k)) / n;\n    t = ts(k);\n    for m = 1:n\n        a = f(t, z);\n        z = z + h * f(t + h / 2, z + h / 2 * a);\n        t = t + h;\n    end\n    y(k+1) = z;\nend\n",
+  "dif-ikinci": "x = x0 * cos(sqrt(k / m) * T);\n",
+  "dif-isaret": "x = sin(T);\n",
+  "dif-ne-zaman": "t1 = 2 * (sqrt(h0) - sqrt(esik)) / k;\n",
+  "dif-nufus": "N = K / (1 + (K / N0 - 1) * exp(-r * T));\n",
+  "dif-euler-fonk": "function y = euler(f, t, y0)\n    y = y0;\n    for k = 2:numel(t)\n        son = y(end);\n        y(k) = son + f(t(k-1), son) * (t(k) - t(k-1));\n    end\nend\n",
+  "dif-serbest": "vl = sqrt(9.81 / c);\nv = vl * tanh(T * sqrt(9.81 * c));\n",
+  "dif-iki-depo": "o = mean(b);\nd = (b(1) - b(2)) / 2 * exp(-2 * a * T);\nh = [o + d, o - d];\n",
+  "ist-uclu": "n = numel(v);\nort = sum(v) / n;\ns = sort(v);\nmed = (s(floor((n + 1) / 2)) + s(ceil((n + 1) / 2))) / 2;\n",
+  "ist-std": "n = numel(v);\nd = v - mean(v);\ns = sqrt(sum(d .^ 2) / (n - 1));\nu = s * n ^ (-0.5);\n",
+  "ist-sirala": "[p, k] = sort(-puan);\np = -p;\na = cell(1, numel(k));\nfor n = 1:numel(k)\n    a{n} = ad{k(n)};\nend\n",
+  "ist-sutun": "n = size(A, 2);\ns = zeros(1, n);\nfor j = 1:n\n    s(j) = var(A(:, j));\nend\nk = find(s == min(s), 1);\n",
+  "ist-zar": "z = ceil(6 * rand(1, N));\nok = isequal(size(z), [1 N]) && all(z == round(z)) && min(z) == 1 && max(z) == 6;\n",
+  "ist-monte": "p = 4 * mean(sqrt(rand(1, N) .^ 2 + rand(1, N) .^ 2) < 1);\n",
+  "ist-aykiri": "n = numel(v);\no = sum(v) / n;\ns = sqrt(sum((v - o) .^ 2) / (n - 1));\ng = v;\ng((v - o) .^ 2 > 4 * s ^ 2) = [];\nm = sum(g) / numel(g);\n",
+  "ist-mod": "u = unique(v);\nc = zeros(1, numel(u));\nfor k = 1:numel(u)\n    c(k) = sum(v == u(k));\nend\n[n, k] = max(c);\nm = u(k);\n",
+  "ist-hist": "k = floor(v / 10) + 1;\nn = zeros(1, 10);\nfor m = 1:numel(k)\n    n(k(m)) = n(k(m)) + 1;\nend\n",
+  "ist-hareketli": "n = numel(v) - w + 1;\ny = zeros(1, n);\nfor k = 1:n\n    y(k) = mean(v(k:k + w - 1));\nend\n",
+  "ist-normallestir": "n = numel(v);\nd = v - sum(v) / n;\nz = d / sqrt((d * d') / (n - 1));\n",
+  "ist-yuruyus": "x = zeros(1, numel(a));\nk = 0;\nu = 0;\nfor n = 1:numel(a)\n    k = k + a(n);\n    x(n) = k;\n    if abs(k) > u\n        u = abs(k);\n    end\nend\n",
+  "faz-kutup": "a = real(z);\nb = imag(z);\nr = sqrt(a^2 + b^2);\naci = atan2(b, a) * 180 / pi;\n",
+  "faz-kartezyen": "z = r * cosd(d) + 1i * r * sind(d);\n",
+  "faz-empedans": "w = 2 * pi * f;\nX = w * L - 1 / (w * C);\nZ = R + X * 1i;\n",
+  "faz-toplam": "x = A1 * cosd(d1) + A2 * cosd(d2);\ny = A1 * sind(d1) + A2 * sind(d2);\nA = hypot(x, y);\nd = atan2(y, x) * 180 / pi;\n",
+  "faz-akim": "Im = Vm / sqrt(real(Z)^2 + imag(Z)^2);\nd = -atan2(imag(Z), real(Z)) * 180 / pi;\n",
+  "faz-dalga": "v = abs(V) * cos(2 * pi * f * t + angle(V));\n",
+  "faz-guc": "a = angle(V) - angle(I);\nm = abs(V) * abs(I) / 2;\nP = m * cos(a);\nQ = m * sin(a);\npf = cos(a);\n",
+  "faz-kok": "z = (-2 + sqrt(4 - 20)) / 2;\n",
+  "faz-paralel": "Y = 1 / Z1 + 1 / Z2;\nZ = 1 / Y;\nm = sqrt(real(Z)^2 + imag(Z)^2);\n",
+  "faz-birim-kokler": "a = 2 * pi * (0:n-1) / n;\nz = cos(a) + 1i * sin(a);\n",
+  "faz-kompanze": "pf = cos(atan2(Q, P));\nw = 2 * pi * f;\nX = V ^ 2 / Q;\nC = 1 / (w * X);\n",
+  "dev-bolucu": "V2 = E * R2 / (R1 + R2);\nI = (E - V2) / R1;\n",
+  "dev-dugum": "V = fzero(@(V) (V - E1) / R1 + (V - E2) / R2 + V / R3, 0);\n",
+  "dev-iki-dugum": "s = R3 + R4;\np = R2 * s / (R2 + s);\nV1 = E * p / (R1 + p);\nV = [V1; V1 * R4 / s];\n",
+  "dev-cevre": "V = (E1 / R1 + E2 / R2) / (1 / R1 + 1 / R2 + 1 / R3);\nI = [(E1 - V) / R1; (V - E2) / R2];\nI3 = V / R3;\n",
+  "dev-maks-guc": "P = E ^ 2 * RL ./ (Ri + RL) .^ 2;\nRm = RL(find(P == max(P), 1));\n",
+  "dev-thevenin": "p = R2 * RL / (R2 + RL);\nVL = E * p / (R1 + p);\nVth = E * R2 / (R1 + R2);\nRth = RL * (Vth - VL) / VL;\n",
+  "dev-rc-dolum": "tau = R * C;\nv = E - E * exp(-t / tau);\nt90 = tau * log(10);\n",
+  "dev-birim": "I_mA = 20;\nV = 5;\nR = V / (I_mA * 1e-3);\nP = V ^ 2 / R;\n",
+  "dev-alcak": "fc = 1 / (2 * pi * R * C);\nK = -10 * log10(1 + (f / fc) .^ 2);\n",
+  "dev-led": "I = I_mA * 1e-3;\nR = (E - Vd) / I;\nP = I ^ 2 * R;\n",
+  "dev-e12": "e = [10 12 15 18 22 27 33 39 47 56 68 82];\nRs = 1;\nfor k = -1:3\n    for a = e * 10 ^ k\n        if a <= 10000 && abs(a - R) < abs(Rs - R) - 1e-9\n            Rs = a;\n        end\n    end\nend\n",
+  "dev-rezonans": "X = 2 * pi * f * L - 1 ./ (2 * pi * f * C);\nk = find(abs(X) == min(abs(X)), 1);\nfr = f(k);\nf0 = sqrt(1 / (L * C)) / (2 * pi);\n",
+  "dev-verim": "n = 1 - P * Rh / V ^ 2;\nPk = P * (1 - n);\n",
+  "dev-merdiven": "A = zeros(n);\nfor k = 1:n\n    A(k, k) = 3 * R;\n    if k > 1\n        A(k, k-1) = -R;\n        A(k-1, k) = -R;\n    end\nend\nA(1, 1) = 2 * R;\nI = A \\ [1; zeros(n - 1, 1)];\nRg = 1 / I(1);\n",
+  "sin-zaman": "t = zeros(1, N);\nfor k = 2:N\n    t(k) = t(k-1) + 1 / fs;\nend\n",
+  "sin-uret": "N = round(fs * T);\nk = 0:N-1;\nx = A * imag(exp(2i * pi * f * k / fs));\n",
+  "sin-genlik": "N = numel(x);\nn = 0:N-1;\ng = zeros(1, N/2+1);\nfor k = 0:N/2\n    c = sum(x .* exp(-2i * pi * k * n / N));\n    g(k+1) = abs(c) / N;\n    if k > 0 && k < N/2\n        g(k+1) = 2 * g(k+1);\n    end\nend\n",
+  "sin-frekans-ekseni": "f = linspace(0, fs / 2, N / 2 + 1);\n",
+  "sin-baskin": "N = numel(x);\nn = 0:N-1;\nenb = 0;\nfor k = 1:N/2\n    c = abs(sum(x .* exp(-2i * pi * k * n / N)));\n    if c > enb + 1e-9\n        enb = c;\n        fb = k * fs / N;\n    end\nend\n",
+  "sin-hareketli": "y = zeros(1, numel(x));\nfor n = 1:numel(x)\n    for k = 0:3\n        if n - k >= 1\n            y(n) = y(n) + x(n - k) / 4;\n        end\n    end\nend\n",
+  "sin-gurultu-sil": "N = numel(x);\nn = 0:N-1;\nw = 2 * pi * fk / fs;\na = 2 / N * sum(x .* cos(w * n));\nb = 2 / N * sum(x .* sin(w * n));\ny = x - a * cos(w * n) - b * sin(w * n);\n",
+  "sin-kare": "x = ones(1, numel(t));\nfor k = 1:numel(t)\n    f = t(k) / T - floor(t(k) / T);\n    if f >= 0.5\n        x(k) = -1;\n    end\nend\n",
+  "sin-fourier": "n = 2 * (1:N) - 1;\nx = 4 / pi * ((1 ./ n) * sin(n' * t));\n",
+  "sin-rms": "r = sqrt(x * x' / numel(x));\ns = sort(x);\npp = s(end) - s(1);\n",
+  "sin-iki-genlik": "N = numel(x);\nn = 0:N-1;\na = 2 / N * sum(x .* cos(2 * pi * f0 * n / fs));\nb = 2 / N * sum(x .* sin(2 * pi * f0 * n / fs));\ng = hypot(a, b);\n",
+  "sin-rc-filtre": "y = zeros(1, numel(x));\nson = 0;\nfor n = 1:numel(x)\n    son = a * x(n) + (1 - a) * son;\n    y(n) = son;\nend\n",
+  "dos-csv": "fid = fopen('olcum.csv');\nx = fscanf(fid, '%f,%f', [2 Inf]);\nfclose(fid);\nt = x(1, :)';\nv = x(2, :)';\n",
+  "dos-baslik": "fid = fopen('sensor.csv');\nfgetl(fid);\nA = fscanf(fid, '%f,%f,%f', [3 Inf])';\nfclose(fid);\nm = sum(A(:, 2)) / size(A, 1);\n",
+  "dos-satirlar": "s = fileread('notlar.txt');\nk = find(s == char(10));\nn = numel(k);\nenb = max(diff([0 k])) - 1;\n",
+  "dos-yaz": "fid = fopen('sonuc.txt', 'w');\nfprintf(fid, '%d %.2f\\n', [t; v]);\nfclose(fid);\nmetin = fileread('sonuc.txt');\n",
+  "dos-eksik": "fid = fopen('veri.csv');\nx = fscanf(fid, '%f');\nfclose(fid);\nv = x(x ~= -999);\nn = numel(x) - numel(v);\n",
+  "dos-karisik": "fid = fopen('parcalar.csv');\nad = {};\nadet = [];\ns = fgetl(fid);\nwhile ischar(s)\n    p = strsplit(s, ',');\n    ad{end+1, 1} = p{1};\n    adet(end+1, 1) = str2double(p{2});\n    s = fgetl(fid);\nend\nfclose(fid);\n",
+  "dos-ondalik": "fid = fopen('tr.txt');\nv = [];\ns = fgetl(fid);\nwhile ischar(s)\n    s(s == ',') = '.';\n    v(end+1, 1) = str2double(s);\n    s = fgetl(fid);\nend\nfclose(fid);\n",
+  "dos-ozet": "A = dlmread('guc.csv', ',');\nd = diff(A(:, 1));\nE = sum(d .* (A(1:end-1, 2) + A(2:end, 2)) / 2);\ntm = A(find(A(:, 2) == max(A(:, 2)), 1), 1);\nmetin = sprintf('Enerji: %.1f J\\n', E);\n",
+  "dos-csvwrite": "dlmwrite('cikti.csv', A, ',')\nB = dlmread('cikti.csv', ',');\n",
+  "dos-noktali": "m = strrep(fileread('tablo.txt'), ';', ' ');\nA = str2num(m);\ns = A * ones(size(A, 2), 1);\n",
+  "dos-cok-dosya": "hepsi = {csvread('gun1.csv'), csvread('gun2.csv'), csvread('gun3.csv')};\nm = cellfun(@(v) sum(v) / numel(v), hepsi);\nn = sum(cellfun(@numel, hepsi));\n",
+  "dos-anahtar": "fid = fopen('ayar.txt');\nc = textscan(fid, '%s %f', 'Delimiter', '=');\nfclose(fid);\na = struct();\nfor k = 1:numel(c{2})\n    a.(c{1}{k}) = c{2}(k);\nend\n"
  }
 }

@@ -269,3 +269,120 @@ Yan yana ekleme satır vektörleri içindir. Bir satırla bir sütunu boşlukla 
 ```
 
 Sütun vektörlerini alt alta eklemek için araya boşluk yerine noktalı virgül koyarsın: `[a; b]`.
+
+# Azalan ve kesirli adımlar
+> Azalan diziler
+
+İki nokta yazarken adım eksi olabilir. O zaman dizi büyükten küçüğe gider:
+
+```matlab
+disp(10:-3:0)
+```
+
+```cikti
+   10    7    4    1
+```
+
+10, 7, 4, 1. Bir sonraki değer -2 olurdu, sınırı geçtiği için alınmadı. Bitiş değeri dizide olmak zorunda değildir.
+
+## Adımı unutursan
+
+Adım yazmazsan 1 sayılır. Büyükten küçüğe giderken bu boş bir vektör demektir:
+
+```matlab
+v = 5:1;
+disp(numel(v))
+```
+
+```cikti
+0
+```
+
+Hata çıkmaz, ama vektörün içinde hiçbir şey yoktur. Sonraki hesaplar da boş kalır. Beklemediğin yerde 1x0 ya da 0x0 boyut görürsen ilk bakacağın yer burası.
+
+## Bir diziden başka dizi üretmek
+
+Adımla uğraşmak yerine bildiğin bir diziyi hesapla değiştirebilirsin:
+
+```matlab
+disp(5 - (0:4))
+disp(3 * (1:4))
+```
+
+```cikti
+   5   4   3   2   1
+    3    6    9   12
+```
+
+Parantezlere dikkat: `3 * 1:4` önce 3 · 1 hesaplar ve `3:4` olur.
+
+# Kaç nokta, kaç aralık?
+> Nokta ve aralık
+
+Bir çite 5 direk dikersen aralarında 4 boşluk olur. Eşit aralıklı noktalarda da böyledir: N noktanın arasında N - 1 aralık vardır.
+
+```matlab
+N = 5;
+x = linspace(0, 8, N);
+h = 8 / (N - 1);
+disp(x)
+disp(h)
+```
+
+```cikti
+   0   2   4   6   8
+2
+```
+
+`h` adım büyüklüğüdür. Sayısal türev ve integral alırken doğrudan kullanacaksın, `8 / N` yazmak bütün sonucu kaydırır.
+
+## İki yol, aynı dizi
+
+- Nokta sayısını biliyorsan `linspace(a, b, N)`
+- Adımı biliyorsan `a:h:b`
+
+```matlab
+disp(0:2:8)
+```
+
+```cikti
+   0   2   4   6   8
+```
+
+Kesirli adımlarda `a:h:b` son noktayı yuvarlama yüzünden kaçırabilir. Son noktanın mutlaka olması gerekiyorsa `linspace` daha güvenli.
+
+## Örnekleme
+
+Saniyede 100 ölçüm alan bir cihazın iki ölçümü arasında 0.01 s vardır. 1 saniyelik kayıt için `t = 0:0.01:0.99` tam 100 nokta verir. `0:0.01:1` yazarsan 101 nokta olur. Bir nokta fazla ya da eksik, sinyallerde sık yapılan bir hatadır.
+
+# Boyutlar uymazsa
+> Boyut kuralı
+
+İki vektörü toplayıp çıkarmak için uzunlukları ve yönleri aynı olmalı:
+
+```hatali
+a = [1 2 3];
+b = [10 20];
+c = a + b;
+```
+
+İletide "Arrays have incompatible sizes" ya da "nonconformant arguments" yazar. İkisi de aynı şeyi söyler: boyutlar uymuyor. Önce `size(a)` ve `size(b)` sonucuna bak.
+
+## Hata vermeyen tuzak
+
+Biri satır, öteki sütunsa MATLAB hata vermez. Her elemanı her elemanla toplar ve bir tablo çıkarır:
+
+```matlab
+a = [1 2 3];
+b = [10; 20];
+disp(a + b)
+```
+
+```cikti
+   11   12   13
+   21   22   23
+```
+
+3 elemanlı bir sonuç beklerken 2x3 bir tablo görürsen vektörlerden birinin yönü yanlıştır. Tek tırnakla çevirirsin: `b'`.
+
+Tek bir sayı ise her boyutla çalışır, `a + 5` her elemana 5 ekler.

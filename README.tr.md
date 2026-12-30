@@ -20,7 +20,15 @@ Soru solda, editör ve terminal sağda duruyor. Kod bilgisayarda kurulu olan MAT
 - Yanlış yapılan soruları 1, 3, 7 ve 21 gün sonra yeniden getirir
 - Notları, yer imlerini, taslakları ve istatistikleri bilgisayarda tutar, dışa ve içe aktarabilir
 
-Şu an 4 konuda 40 soru var: değişkenler, işlemler ve hazır fonksiyonlar, betik ve çıktı, vektörler. Her konunun genel bir anlatımı, bir de alt başlıkları için kısa anlatımları var, bunlar toplam 22 tane. Sorular hem MATLAB'da hem ek paketsiz Octave'da çalışacak şekilde yazıldı. Bir soru çözülünce, MATLAB Cody'de aynı fikri isteyen bir soru varsa bağlantısı çıkıyor.
+28 konuda 500 soru var. 304 tanesi ana yolda, 196 tanesi ek alıştırma. Konular beş bölüme ayrılıyor:
+
+- MATLAB Temelleri: değişkenlerden matrislere, mantıksal dizilere ve metinlere
+- Programlama: koşullar, döngüler, fonksiyonlar, vektörleştirme, cell ve struct, hata ayıklama
+- Grafik: çizgi grafikleri, birden çok grafik, yüzeyler
+- Sayısal Yöntemler: lineer sistemler, eğri uydurma, kök bulma, türev ve integral, diferansiyel denklemler, istatistik
+- Mühendislik: karmaşık sayılar ve fazörler, devre çözümü, sinyaller ve FFT, dosyadan veri
+
+Her konunun genel bir anlatımı, bir de alt başlıkları için kısa anlatımları var, bunlar toplam 220 tane. Sorular hem MATLAB'da hem ek paketsiz Octave'da çalışacak şekilde yazıldı. Bir soru çözülünce, MATLAB Cody'de aynı fikri isteyen bir soru varsa bağlantısı çıkıyor.
 
 ## Kurulum
 

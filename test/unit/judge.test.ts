@@ -104,6 +104,14 @@ describe('checking answers', () => {
     expect(await why("t = 0:3;\nplot(t, t.^3, '--')\nxlabel('t')\ntitle('Parabol')")).toMatch(/y değerleri/)
     expect(await why('t = 0:3;')).toBe('Grafik çizilmedi.')
   }, 60_000)
+  it('legend, limits and the axes of a subplot are read from the engine', async () => {
+    const e = await engine.get(), figs = async (code: string) => (await e.run({ op: 'check', files: { 'main.m': code }, steps: [{ script: 'main', figure: true, vars: {} }], limitMs: 30_000 })).answers[0].figs as { legend: string[]; xlim: number[]; xscale: string; title: string }[]
+    const [a] = await figs("semilogx([1 10 100], [1 2 3], [1 10 100], [3 2 1]); legend('bir', 'iki'); xlim([1 50]);")
+    expect(a.legend).toEqual(['bir', 'iki']); expect(a.xlim).toEqual([1, 50]); expect(a.xscale).toBe('log')
+    expect((await figs("subplot(1, 2, 1); plot(1:3); title('sol'); subplot(1, 2, 2); plot(3:-1:1); title('sag');")).map(x => x.title)).toEqual(['sol', 'sag'])
+  })
+  it('a missing value (NA in Octave) is shown as NaN', async () => { const r = await go('y = interp1([0 10], [1 2], 15);'); expect(r.vars[0].value).toBe('NaN') })
+  it('the self test can leave out the picture', async () => { const x = q('ornek-grafik'); expect((await check(await engine.get(), x, x.solution!, false))).toMatchObject({ verdict: 'Accepted', image: undefined }) })
   it('a loop is not a vectorized answer', async () => { expect((await test(q('ornek-vektor'), q('ornek-vektor').code)).explain).toMatch(/döngü var/) })
   it('takes less than a second', async () => {
     await test(q('isl-hipotenus'), q('isl-hipotenus').solution!)

@@ -1,0 +1,4281 @@
+{
+ "id": "sayisal",
+ "title": "Sayısal Yöntemler",
+ "topics": [
+  {
+   "id": "lineer-sistemler",
+   "questions": [
+    {
+     "id": "lin-iki",
+     "type": "script",
+     "title": "İki bilinmeyen",
+     "difficulty": "Kolay",
+     "subtopic": "Matrise dökmek",
+     "body": "2x + 3y = 13 ve 4x - y = 5 sistemini çöz. `x` ve `y` değişkenlerine sonuçları koy.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "vars": {
+        "x": "2",
+        "y": "3"
+       }
+      }
+     ],
+     "hints": [
+      "Katsayıları 2x2 bir matrise, sağ tarafı sütun vektörüne yaz.",
+      "`A \\ b` sistemi çözer."
+     ],
+     "why": "Her denklem bir satır, her bilinmeyen bir sütundur. Sağ taraf sütun vektörü olmalı.",
+     "solution": "A = [2 3; 4 -1];\nb = [13; 5];\ns = A \\ b;\nx = s(1);\ny = s(2);\n"
+    },
+    {
+     "id": "lin-ters-bolu",
+     "type": "script",
+     "title": "Ters bölü",
+     "difficulty": "Kolay",
+     "subtopic": "A \\ b",
+     "body": "`A` kare matrisi ve `b` sütun vektörü hazır geliyor. A·x = b sisteminin çözümünü `x` değişkenine koy.",
+     "examples": [
+      {
+       "in": "A = [2 0; 0 4]; b = [6; 8];",
+       "out": "x = [3; 2]"
+      },
+      {
+       "in": "A = [1 2; 3 4]; b = [5; 11];",
+       "out": "x = [1; 2]"
+      }
+     ],
+     "code": "% A ve b hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "A = [2 0; 0 4]; b = [6; 8];",
+       "vars": {
+        "x": "[3; 2]"
+       }
+      },
+      {
+       "setup": "A = [1 2; 3 4]; b = [5; 11];",
+       "vars": {
+        "x": "[1; 2]"
+       }
+      },
+      {
+       "setup": "A = [4 -1 0; -1 4 -1; 0 -1 4]; b = [1; 2; 3];",
+       "hidden": true,
+       "vars": {
+        "x": "[0.464285714285714; 0.857142857142857; 0.964285714285714]"
+       }
+      }
+     ],
+     "hints": [
+      "Matrisi \"sola\" bölmen gerekiyor.",
+      "Bölme işaretinin yönüne dikkat: `\\`."
+     ],
+     "why": "`A \\ b` soldan bölmedir ve x = A⁻¹b demektir. `A / b` ya da `b / A` başka denklemleri çözer.",
+     "solution": "x = A \\ b;\n"
+    },
+    {
+     "id": "lin-inv",
+     "type": "mcq",
+     "title": "inv mi, \\ mi?",
+     "difficulty": "Orta",
+     "subtopic": "A \\ b",
+     "body": "A·x = b sistemini çözerken neden `inv(A) * b` yerine `A \\ b` önerilir?",
+     "code": "A = [2 1; 1 3];\nb = [3; 5];\n",
+     "options": [
+      "`inv` yalnızca 2x2 matrislerde çalışır",
+      "`A \\ b` daha az işlem yapar ve yuvarlama hatası genelde daha küçüktür",
+      "`inv(A) * b` satır vektörü verir",
+      "İkisi farklı denklemleri çözer"
+     ],
+     "answer": 1,
+     "hints": [
+      "Tersini bulmak kaç ayrı sistem çözmek demek?",
+      "İkisi de matematikte aynı sonuca varır. Fark hesap yolunda."
+     ],
+     "why": "Tersi bulmak n ayrı sistem çözmektir. Tek bir b için buna gerek yok. `\\` ayrıca matrisin yapısına uygun yöntemi kendisi seçer."
+    },
+    {
+     "id": "lin-det",
+     "type": "output",
+     "title": "Çözüm var mı?",
+     "difficulty": "Kolay",
+     "subtopic": "Determinant ve rank",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "A = [2 4; 1 2];\ndisp(det(A))\ndisp(rank(A))\n",
+     "answer": "0\n1",
+     "hints": [
+      "2 · 2 - 4 · 1",
+      "İkinci satır ilkinin yarısı. Kaç bağımsız satır var?"
+     ],
+     "why": "Satırlardan biri ötekinin katı olduğu için determinant 0, rank 1 çıkar. Böyle bir matrise tekil denir, sistemin tek bir çözümü yoktur."
+    },
+    {
+     "id": "lin-artik",
+     "type": "script",
+     "title": "Çözümü doğrula",
+     "difficulty": "Orta",
+     "subtopic": "Doğrulama",
+     "body": "`A`, `b` ve bir çözüm adayı `x` hazır geliyor. Hatanın büyüklüğünü, yani A·x - b vektörünün uzunluğunu `h` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "A = [1 0; 0 1]; b = [3; 4]; x = [0; 0];",
+       "out": "h = 5"
+      },
+      {
+       "in": "A = [2 1; 1 3]; b = [3; 5]; x = [0.8; 1.4];",
+       "out": "h = 8.8818e-16"
+      }
+     ],
+     "code": "% A, b ve x hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "A = [1 0; 0 1]; b = [3; 4]; x = [0; 0];",
+       "vars": {
+        "h": "5"
+       }
+      },
+      {
+       "setup": "A = [2 1; 1 3]; b = [3; 5]; x = [0.8; 1.4];",
+       "vars": {
+        "h": "8.88178419700125e-16"
+       }
+      },
+      {
+       "setup": "A = [1 2; 3 4]; b = [1; 1]; x = [1; 1];",
+       "hidden": true,
+       "vars": {
+        "h": "6.32455532033676"
+       }
+      }
+     ],
+     "hints": [
+      "Önce A·x çarpımını bul, sonra b ile farkını al.",
+      "Vektörün uzunluğu `norm`."
+     ],
+     "why": "Çözüm doğruysa artık (residual) sıfıra çok yakındır. Çözümü yerine koymak en güvenilir kontroldür.",
+     "solution": "h = norm(A * x - b);\n"
+    },
+    {
+     "id": "lin-boyut",
+     "type": "fix",
+     "title": "Yanlış yazılmış sağ taraf",
+     "difficulty": "Kolay",
+     "subtopic": "Matrise dökmek",
+     "body": "Sistem çözülmüyor, boyut hatası çıkıyor. Düzelt.",
+     "code": "A = [3 1; 1 2];\nb = [9 8];\nx = A \\ b;\n",
+     "tests": [
+      {
+       "vars": {
+        "x": "[2; 3]"
+       }
+      }
+     ],
+     "hints": [
+      "A 2x2. `b` kaça kaç olmalı?",
+      "Sağ taraf sütun vektörüdür, elemanlar noktalı virgülle ayrılır."
+     ],
+     "why": "A·x çarpımı 2x1 verir, b de 2x1 olmalı. Satır yazdıysan `b'` ile çevirebilirsin.",
+     "solution": "A = [3 1; 1 2];\nb = [9; 8];\nx = A \\ b;\n"
+    },
+    {
+     "id": "lin-karisim",
+     "type": "script",
+     "title": "Karışım problemi",
+     "difficulty": "Orta",
+     "subtopic": "Problemi kurmak",
+     "body": "%20’lik ve %50’lik iki tuzlu su karıştırılıp `m` kilogram %`p`’lik çözelti elde edilecek. %20’likten `a`, %50’likten `b` kilogram gerekiyor. İki denklem kurup çöz: toplam kütle ve toplam tuz.",
+     "examples": [
+      {
+       "in": "m = 10; p = 35;",
+       "out": "a = 5\nb = 5"
+      },
+      {
+       "in": "m = 6; p = 20;",
+       "out": "a = 6\nb = -7.4015e-16"
+      }
+     ],
+     "code": "% m ve p hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "m = 10; p = 35;",
+       "vars": {
+        "a": "5",
+        "b": "5"
+       }
+      },
+      {
+       "setup": "m = 6; p = 20;",
+       "vars": {
+        "a": "6",
+        "b": "-7.40148683083438e-16"
+       }
+      },
+      {
+       "setup": "m = 9; p = 40;",
+       "hidden": true,
+       "vars": {
+        "a": "3",
+        "b": "6"
+       }
+      }
+     ],
+     "hints": [
+      "Birinci denklem: a + b = m. İkinci denklem tuzun kütlesi.",
+      "0.2a + 0.5b = m · p / 100"
+     ],
+     "why": "Sözlü problemlerin çoğunda asıl iş denklemleri yazmaktır, çözmek tek satır.",
+     "solution": "A = [1 1; 0.2 0.5];\ns = A \\ [m; m * p / 100];\na = s(1);\nb = s(2);\n"
+    },
+    {
+     "id": "lin-tekil",
+     "type": "truefalse",
+     "title": "Tekil sistemde ters bölü",
+     "difficulty": "Orta",
+     "subtopic": "Determinant ve rank",
+     "body": "`A = [1 2; 2 4]` için `A \\ [1; 5]` MATLAB’ı hatayla durdurur.",
+     "code": "A = [1 2; 2 4];\nx = A \\ [1; 5];\n",
+     "answer": 1,
+     "hints": [
+      "Determinant kaç? Bu bir hata mı, uyarı mı?",
+      "Kod sonraki satıra devam eder mi?"
+     ],
+     "why": "MATLAB \"Matrix is singular\" **uyarısı** verir ama durmaz ve anlamsız bir sonuç üretir. Uyarıyı görmezden gelme, `rank(A)` ile kontrol et."
+    },
+    {
+     "id": "lin-fazla",
+     "type": "script",
+     "title": "Üç denklem, iki bilinmeyen",
+     "difficulty": "Zor",
+     "subtopic": "En küçük kareler",
+     "body": "Dört noktaya y = m·x + n doğrusu uydurulacak. `x` ve `y` sütun vektörleri hazır geliyor. Katsayı matrisini `[x ones(...)]` olarak kur, `m` ve `n` değerlerini ters bölü ile bul.",
+     "examples": [
+      {
+       "in": "x = [0; 1; 2; 3]; y = [1; 3; 5; 7];",
+       "out": "m = 2\nn = 1"
+      },
+      {
+       "in": "x = [0; 1; 2; 3]; y = [1; 2.5; 5.5; 7];",
+       "out": "m = 2.1\nn = 0.85"
+      }
+     ],
+     "code": "% x ve y hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "x = [0; 1; 2; 3]; y = [1; 3; 5; 7];",
+       "vars": {
+        "m": "2",
+        "n": "1"
+       }
+      },
+      {
+       "setup": "x = [0; 1; 2; 3]; y = [1; 2.5; 5.5; 7];",
+       "vars": {
+        "m": "2.1",
+        "n": "0.849999999999999"
+       }
+      },
+      {
+       "setup": "x = [1; 2; 4; 8]; y = [3; 1; 0; -4];",
+       "hidden": true,
+       "vars": {
+        "m": "-0.939130434782609",
+        "n": "3.52173913043478"
+       }
+      }
+     ],
+     "hints": [
+      "Her nokta bir denklem: x·m + 1·n = y. Bilinmeyenler m ve n.",
+      "Denklem bilinmeyenden fazlaysa `\\` hatanın karelerini en küçük yapan çözümü verir."
+     ],
+     "why": "Noktalar tam bir doğru üzerinde değilse bütün denklemleri sağlayan m ve n yoktur. `\\` bu durumda en küçük kareler çözümünü bulur.",
+     "solution": "A = [x ones(numel(x), 1)];\ns = A \\ y;\nm = s(1);\nn = s(2);\n"
+    },
+    {
+     "id": "lin-coklu-sag",
+     "type": "script",
+     "title": "Aynı matris, birçok sağ taraf",
+     "difficulty": "Orta",
+     "subtopic": "A \\ b",
+     "body": "`A` 3x3, `B` 3x5 bir matris. `B`’nin her sütunu ayrı bir sağ taraf. Bütün çözümleri 3x5 `X` matrisine, döngü kullanmadan hesapla.",
+     "code": "% A ve B hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "A = [2 0 0; 0 1 0; 0 0 4]; B = [2 4 6 8 10; 1 1 1 1 1; 4 8 0 0 4];",
+       "vars": {
+        "X": "[1 2 3 4 5; 1 1 1 1 1; 1 2 0 0 1]"
+       }
+      },
+      {
+       "setup": "A = [2 1 0; 1 3 1; 0 1 2]; B = magic(5); B = B(1:3, :);",
+       "hidden": true,
+       "vars": {
+        "X": "[5.375 14.5 0.5 4 8.125; 6.25 -5 0 1.12346670994454e-15 -1.25; -1.125 5.5 6.5 10 11.625]"
+       }
+      }
+     ],
+     "ban": [
+      "for",
+      "while"
+     ],
+     "hints": [
+      "`\\` sağdaki matrisin sütunlarını ayrı ayrı ele alır.",
+      "Tek satır yeter."
+     ],
+     "why": "k. sütun, `B(:, k)` için çözümdür. Aynı devreyi farklı kaynaklarla çözmek gibi durumlarda bir kerede hepsini bulursun.",
+     "solution": "X = A \\ B;\n"
+    },
+    {
+     "id": "lin-kosul",
+     "type": "read",
+     "title": "Hassas sistem",
+     "difficulty": "Zor",
+     "subtopic": "Doğrulama",
+     "body": "`cond(A)` 10¹⁰ büyüklüğünde çıktı. Bu ne anlatır?",
+     "code": "A = [1 1; 1 1 + 1e-10];\nb = [2; 2];\nx = A \\ b;\n",
+     "options": [
+      "Sistem çok hızlı çözülür",
+      "Verideki küçücük bir değişiklik çözümü çok değiştirebilir",
+      "Matrisin elemanları çok büyüktür",
+      "Çözüm tam sayıdır"
+     ],
+     "answer": 1,
+     "hints": [
+      "İki satır neredeyse aynı. Doğrular neredeyse paralel.",
+      "b’yi 1e-10 kadar değiştirirsen x ne kadar değişir?"
+     ],
+     "why": "Koşul sayısı büyükse sistem kötü koşulludur. Ölçüm hatası çözüme kat kat büyüyerek yansır, sonucun birkaç basamağına güvenilmez."
+    },
+    {
+     "id": "lin-uc",
+     "type": "script",
+     "title": "Üç bilinmeyen",
+     "difficulty": "Kolay",
+     "subtopic": "Matrise dökmek",
+     "body": "Sistemi çöz ve `x` sütun vektörüne koy (sırayla a, b, c): a + b + c = 6, 2a - c = -1, b + 3c = 11.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "vars": {
+        "x": "[1; 2; 3]"
+       }
+      }
+     ],
+     "hints": [
+      "Bir denklemde olmayan bilinmeyenin katsayısı kaçtır?",
+      "İkinci satır [2 0 -1]."
+     ],
+     "why": "Eksik bilinmeyenlerin yerine 0 yazmayı unutmak, katsayıları bir sütun kaydırır.",
+     "solution": "A = [1 1 1; 2 0 -1; 0 1 3];\nb = [6; -1; 11];\nx = A \\ b;\n",
+     "extra": true
+    },
+    {
+     "id": "lin-cramer",
+     "type": "script",
+     "title": "Cramer kuralı",
+     "difficulty": "Zor",
+     "subtopic": "Determinant ve rank",
+     "body": "`A` 2x2 ve `b` 2x1 hazır geliyor. Çözümü ters bölü ve `inv` kullanmadan, determinantlarla bul: x(k) = det(Ak) / det(A). Ak, k. sütunu `b` ile değiştirilmiş A’dır. Sonucu `x` sütununa koy.",
+     "examples": [
+      {
+       "in": "A = [2 1; 1 3]; b = [5; 10];",
+       "out": "x = [1; 3]"
+      }
+     ],
+     "code": "% A ve b hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "A = [2 1; 1 3]; b = [5; 10];",
+       "vars": {
+        "x": "[1; 3]"
+       }
+      },
+      {
+       "setup": "A = [1 -1; 1 1]; b = [0; 4];",
+       "hidden": true,
+       "vars": {
+        "x": "[2; 2]"
+       }
+      }
+     ],
+     "ban": [
+      "inv"
+     ],
+     "hints": [
+      "Her adımda A’nın bir kopyasıyla başla.",
+      "`B(:, k) = b;`"
+     ],
+     "why": "Kopyayı döngünün içinde almazsan ikinci adımda ilk sütun da değişmiş kalır. Büyük sistemlerde bu yöntem çok yavaştır, 2x2 ve 3x3 için kullanışlıdır.",
+     "solution": "x = zeros(2, 1);\nfor k = 1:2\n    B = A;\n    B(:, k) = b;\n    x(k) = det(B) / det(A);\nend\n",
+     "extra": true
+    },
+    {
+     "id": "lin-birim",
+     "type": "output",
+     "title": "Matris çarpı tersi",
+     "difficulty": "Kolay",
+     "subtopic": "Determinant ve rank",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "A = [2 0; 0 5];\nB = inv(A);\ndisp(round(A * B))\ndisp(det(A))\n",
+     "answer": "1 0\n0 1\n10",
+     "hints": [
+      "Bir matris tersiyle çarpılınca ne çıkar?",
+      "Köşegen matrisin determinantı köşegendekilerin çarpımıdır."
+     ],
+     "why": "A·A⁻¹ birim matristir. Determinantı sıfır olmayan her kare matrisin tersi vardır.",
+     "extra": true
+    },
+    {
+     "id": "lin-uclu",
+     "type": "script",
+     "title": "Üçlü köşegen matris",
+     "difficulty": "Zor",
+     "subtopic": "Problemi kurmak",
+     "body": "`n` hazır geliyor. Köşegeni 2, köşegenin hemen altı ve üstü -1, gerisi 0 olan nxn `A` matrisini kur. Sonra sağ tarafı birlerden oluşan sistemin çözümünü `x` sütununa koy.",
+     "examples": [
+      {
+       "in": "n = 3;",
+       "out": "A = [2 -1 0; -1 2 -1; 0 -1 2]\nx = [1.5; 2; 1.5]"
+      },
+      {
+       "in": "n = 4;",
+       "out": "A = [2 -1 0 0; -1 2 -1 0; 0 -1 2 -1; 0 0 -1 2]\nx = [2; 3; 3; 2]"
+      }
+     ],
+     "code": "% n hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "n = 3;",
+       "vars": {
+        "A": "[2 -1 0; -1 2 -1; 0 -1 2]",
+        "x": "[1.5; 2; 1.5]"
+       }
+      },
+      {
+       "setup": "n = 4;",
+       "vars": {
+        "A": "[2 -1 0 0; -1 2 -1 0; 0 -1 2 -1; 0 0 -1 2]",
+        "x": "[2; 3; 3; 2]"
+       }
+      },
+      {
+       "setup": "n = 6;",
+       "hidden": true,
+       "vars": {
+        "A": "[2 -1 0 0 0 0; -1 2 -1 0 0 0; 0 -1 2 -1 0 0; 0 0 -1 2 -1 0; 0 0 0 -1 2 -1; 0 0 0 0 -1 2]",
+        "x": "[3; 5; 6; 6; 5; 3]"
+       }
+      }
+     ],
+     "hints": [
+      "`diag(v, 1)` vektörü köşegenin bir üstüne, `diag(v, -1)` bir altına koyar.",
+      "Üst ve alt köşegenlerde kaç eleman var?"
+     ],
+     "why": "Üst ve alt köşegenlerde n - 1 eleman vardır. Isı iletimi ve ip gibi sorular bilgisayarda bu matrise dönüşür.",
+     "solution": "A = 2 * eye(n) - diag(ones(n-1, 1), 1) - diag(ones(n-1, 1), -1);\nx = A \\ ones(n, 1);\n",
+     "extra": true
+    },
+    {
+     "id": "lin-tek-mi",
+     "type": "script",
+     "title": "Tek çözüm denetimi",
+     "difficulty": "Orta",
+     "subtopic": "Determinant ve rank",
+     "body": "Kare `A` ve `b` hazır geliyor. A’nın rankı satır sayısına eşitse `x` çözümünü hesapla, değilse `x` boş dizi `[]` olsun.",
+     "examples": [
+      {
+       "in": "A = [1 1; 1 -1]; b = [4; 2];",
+       "out": "x = [3; 1]"
+      },
+      {
+       "in": "A = [1 2; 2 4]; b = [3; 6];",
+       "out": "x = []"
+      }
+     ],
+     "code": "% A ve b hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "A = [1 1; 1 -1]; b = [4; 2];",
+       "vars": {
+        "x": "[3; 1]"
+       }
+      },
+      {
+       "setup": "A = [1 2; 2 4]; b = [3; 6];",
+       "vars": {
+        "x": "zeros(0, 0)"
+       }
+      },
+      {
+       "setup": "A = [1 2 3; 4 5 6; 7 8 9]; b = [1; 1; 1];",
+       "hidden": true,
+       "vars": {
+        "x": "zeros(0, 0)"
+       }
+      }
+     ],
+     "hints": [
+      "`rank` bağımsız satır sayısını verir.",
+      "Tam ranklı değilse çözmeye çalışma."
+     ],
+     "why": "`det(A) == 0` güvenilir değildir: tekil bir matriste yuvarlama yüzünden 0 yerine 10⁻¹⁶ gibi bir sayı çıkabilir. `rank` bu payı hesaba katar.",
+     "solution": "if rank(A) == size(A, 1)\n    x = A \\ b;\nelse\n    x = [];\nend\n",
+     "extra": true
+    },
+    {
+     "id": "lin-kurma",
+     "type": "mcq",
+     "title": "Hangi matris?",
+     "difficulty": "Kolay",
+     "subtopic": "Matrise dökmek",
+     "body": "3x - 2y = 7 ve y + x = 4 sistemi A·[x; y] = b biçiminde yazılacak. A hangisi?",
+     "code": "% 3x - 2y = 7\n% y + x = 4\n",
+     "options": [
+      "`[3 -2; 1 1]`",
+      "`[3 -2; 1 4]`",
+      "`[3 1; -2 1]`",
+      "`[3 2; 1 1]`"
+     ],
+     "answer": 0,
+     "hints": [
+      "Sütunların sırası x, y. İkinci denklemde önce y yazılmış.",
+      "İşaretleri katsayıyla birlikte al."
+     ],
+     "why": "Denklemlerde bilinmeyenlerin sırası karışık yazılabilir, matriste ise sıra sabittir: ilk sütun x, ikinci sütun y.",
+     "extra": true
+    },
+    {
+     "id": "lin-fiyat",
+     "type": "script",
+     "title": "Sepetlerden fiyat bulmak",
+     "difficulty": "Orta",
+     "subtopic": "Problemi kurmak",
+     "body": "Üç fişte alınan adetler `N` matrisinde (her satır bir fiş, sütunlar kalem, defter, silgi), ödenen toplamlar `odenen` satır vektöründe. Birim fiyatları `f` sütununa hesapla.",
+     "examples": [
+      {
+       "in": "N = [1 1 1; 2 1 0; 0 1 3]; odenen = [60 55 75];",
+       "out": "f = [5; 45; 10]"
+      }
+     ],
+     "code": "% N ve odenen hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "N = [1 1 1; 2 1 0; 0 1 3]; odenen = [60 55 75];",
+       "vars": {
+        "f": "[5; 45; 10]"
+       }
+      },
+      {
+       "setup": "N = [2 0 1; 1 1 1; 0 3 1]; odenen = [25 45 95];",
+       "hidden": true,
+       "vars": {
+        "f": "[9.99999999999999; 30; 5.00000000000001]"
+       }
+      }
+     ],
+     "hints": [
+      "Hangisi bilinmeyen? N·f = odenen.",
+      "`odenen` satır vektörü, sütuna çevirmek gerekir."
+     ],
+     "why": "Adet matrisi çarpı fiyat sütunu ödenen tutarı verir. Üç bilinmeyen için birbirinden bağımsız üç fiş gerekir.",
+     "solution": "f = N \\ odenen';\n",
+     "extra": true
+    }
+   ]
+  },
+  {
+   "id": "polinomlar",
+   "questions": [
+    {
+     "id": "pol-deger",
+     "type": "script",
+     "title": "Polinomu yaz ve hesapla",
+     "difficulty": "Kolay",
+     "subtopic": "Katsayı vektörü",
+     "body": "p(x) = 2x³ - 5x + 1 polinomunun katsayılarını `p` vektörüne yaz ve `x0` noktasındaki değerini `y` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "x0 = 2;",
+       "out": "p = [2 0 -5 1]\ny = 7"
+      },
+      {
+       "in": "x0 = 0;",
+       "out": "p = [2 0 -5 1]\ny = 1"
+      }
+     ],
+     "code": "% x0 hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "x0 = 2;",
+       "vars": {
+        "p": "[2 0 -5 1]",
+        "y": "7"
+       }
+      },
+      {
+       "setup": "x0 = 0;",
+       "vars": {
+        "p": "[2 0 -5 1]",
+        "y": "1"
+       }
+      },
+      {
+       "setup": "x0 = -1.5;",
+       "hidden": true,
+       "vars": {
+        "p": "[2 0 -5 1]",
+        "y": "1.75"
+       }
+      }
+     ],
+     "hints": [
+      "x² terimi yok. Vektörde onun yeri boş bırakılabilir mi?",
+      "Katsayılar en büyük kuvvetten sabite doğru yazılır."
+     ],
+     "why": "Eksik kuvvetin yerine 0 yazılır. Yazmazsan [2 -5 1] ikinci dereceden bambaşka bir polinom olur.",
+     "solution": "p = [2 0 -5 1];\ny = polyval(p, x0);\n"
+    },
+    {
+     "id": "pol-okuma",
+     "type": "output",
+     "title": "Katsayılardan değer",
+     "difficulty": "Kolay",
+     "subtopic": "Katsayı vektörü",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "p = [1 -3 2];\ndisp(polyval(p, [0 1 2 3]))\n",
+     "answer": "2 0 0 2",
+     "hints": [
+      "p(x) = x² - 3x + 2",
+      "Sırayla x = 0, 1, 2, 3 koy."
+     ],
+     "why": "`polyval` bir vektör alınca her eleman için değer verir. Sıfır çıkan 1 ve 2 polinomun kökleridir."
+    },
+    {
+     "id": "pol-kok",
+     "type": "script",
+     "title": "Polinomun kökleri",
+     "difficulty": "Kolay",
+     "subtopic": "Kökler",
+     "body": "x² - 2x - 15 = 0 denkleminin köklerini `r` sütun vektörüne küçükten büyüğe sıralı koy.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "vars": {
+        "r": "[-3; 5]"
+       }
+      }
+     ],
+     "hints": [
+      "Katsayıları vektöre yaz.",
+      "`roots` kökleri verir, sırası garanti değildir. `sort` ile sırala."
+     ],
+     "why": "`roots` her dereceden polinomla çalışır ve karmaşık kökleri de verir. Sırasına güvenme, gerekiyorsa sırala.",
+     "solution": "r = sort(roots([1 -2 -15]));\n",
+     "targets": [
+      {
+       "site": "MATLAB Cody",
+       "name": "Remove the polynomials that have positive real elements of their roots.",
+       "level": "İngilizce",
+       "url": "https://www.mathworks.com/matlabcentral/cody/problems/85-remove-the-polynomials-that-have-positive-real-elements-of-their-roots"
+      }
+     ]
+    },
+    {
+     "id": "pol-dogru",
+     "type": "script",
+     "title": "Ölçümlere doğru uydur",
+     "difficulty": "Kolay",
+     "subtopic": "polyfit",
+     "body": "`x` ve `y` ölçümleri hazır geliyor. En iyi uyan doğrunun eğimini `m`, sabitini `n` değişkenine koy.",
+     "examples": [
+      {
+       "in": "x = [0 1 2 3]; y = [1 3 5 7];",
+       "out": "m = 2\nn = 1"
+      },
+      {
+       "in": "x = [1 2 3 4]; y = [2.1 3.9 6.2 7.8];",
+       "out": "m = 1.94\nn = 0.15"
+      }
+     ],
+     "code": "% x ve y hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "x = [0 1 2 3]; y = [1 3 5 7];",
+       "vars": {
+        "m": "2",
+        "n": "1"
+       }
+      },
+      {
+       "setup": "x = [1 2 3 4]; y = [2.1 3.9 6.2 7.8];",
+       "vars": {
+        "m": "1.94",
+        "n": "0.149999999999998"
+       }
+      },
+      {
+       "setup": "x = [0 5 10]; y = [10 4 1];",
+       "hidden": true,
+       "vars": {
+        "m": "-0.9",
+        "n": "9.5"
+       }
+      }
+     ],
+     "hints": [
+      "Doğru kaçıncı dereceden bir polinomdur?",
+      "`polyfit(x, y, 1)` iki katsayı verir: önce eğim, sonra sabit."
+     ],
+     "why": "`polyfit` hataların karelerinin toplamını en küçük yapan katsayıları bulur. Üçüncü değer polinomun derecesidir.",
+     "solution": "p = polyfit(x, y, 1);\nm = p(1);\nn = p(2);\n"
+    },
+    {
+     "id": "pol-tahmin",
+     "type": "script",
+     "title": "Ara değeri tahmin et",
+     "difficulty": "Orta",
+     "subtopic": "polyfit",
+     "body": "`x` ve `y` ölçümlerine ikinci dereceden bir polinom uydur ve `x0` noktasındaki tahmini `y0` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "x = [0 1 2 3]; y = [0 1 4 9]; x0 = 1.5;",
+       "out": "y0 = 2.25"
+      },
+      {
+       "in": "x = [0 1 2 3 4]; y = [1 2.8 9.1 19 33]; x0 = 2.5;",
+       "out": "y0 = 13.49"
+      }
+     ],
+     "code": "% x, y ve x0 hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "x = [0 1 2 3]; y = [0 1 4 9]; x0 = 1.5;",
+       "vars": {
+        "y0": "2.25"
+       }
+      },
+      {
+       "setup": "x = [0 1 2 3 4]; y = [1 2.8 9.1 19 33]; x0 = 2.5;",
+       "vars": {
+        "y0": "13.49"
+       }
+      },
+      {
+       "setup": "x = [-2 -1 0 1 2]; y = [5 2 1.1 1.9 5.2]; x0 = 0.5;",
+       "hidden": true,
+       "vars": {
+        "y0": "1.2675"
+       }
+      }
+     ],
+     "hints": [
+      "İki adım: uydur, sonra hesapla.",
+      "`polyfit` ile katsayıları, `polyval` ile değeri bul."
+     ],
+     "why": "`polyfit` ve `polyval` çoğu zaman birlikte kullanılır. Aynı katsayılarla istediğin kadar noktada değer hesaplayıp eğriyi çizebilirsin.",
+     "solution": "p = polyfit(x, y, 2);\ny0 = polyval(p, x0);\n"
+    },
+    {
+     "id": "pol-derece",
+     "type": "mcq",
+     "title": "Kaçıncı derece?",
+     "difficulty": "Orta",
+     "subtopic": "Uygun derece",
+     "body": "6 ölçüm noktasına 5. dereceden polinom uydurdun, eğri bütün noktalardan tam geçiyor. Neden yine de kötü bir model olabilir?",
+     "code": "x = 1:6;\np = polyfit(x, y, 5);\n",
+     "options": [
+      "5. derece polinomlar sürekli değildir",
+      "Eğri ölçüm hatalarını da izler ve noktaların arasında sert salınabilir",
+      "`polyfit` 5. dereceyi desteklemez",
+      "Noktalardan geçmesi gerekirdi ama geçmiyor"
+     ],
+     "answer": 1,
+     "hints": [
+      "6 katsayı, 6 nokta: modelin serbestliği ne kadar?",
+      "Yeni bir ölçüm gelse bu eğri onu tahmin edebilir mi?"
+     ],
+     "why": "Katsayı sayısı nokta sayısına eşitse eğri gürültüyü de ezberler. Olayı açıklayan en düşük dereceyi seç."
+    },
+    {
+     "id": "pol-hata",
+     "type": "script",
+     "title": "Uyum ne kadar iyi?",
+     "difficulty": "Orta",
+     "subtopic": "Uygun derece",
+     "body": "`x` ve `y` hazır geliyor. Doğru uydur ve tahminlerin ortalama kare hatasının karekökünü `rmse` değişkenine hesapla: sqrt(ortalama((tahmin - y)²)).",
+     "examples": [
+      {
+       "in": "x = [0 1 2 3]; y = [1 3 5 7];",
+       "out": "rmse = 9.1551e-16"
+      },
+      {
+       "in": "x = [1 2 3 4]; y = [2 4 5 4];",
+       "out": "rmse = 0.75829"
+      }
+     ],
+     "code": "% x ve y hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "x = [0 1 2 3]; y = [1 3 5 7];",
+       "vars": {
+        "rmse": "9.15513359704447e-16"
+       }
+      },
+      {
+       "setup": "x = [1 2 3 4]; y = [2 4 5 4];",
+       "vars": {
+        "rmse": "0.758287544405155"
+       }
+      },
+      {
+       "setup": "x = [0 1 2]; y = [0 1 0];",
+       "hidden": true,
+       "vars": {
+        "rmse": "0.471404520791032"
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 1e-7,
+      "rel": 0.000001
+     },
+     "hints": [
+      "Tahminler `polyval(p, x)`.",
+      "İçten dışa: fark, kare, ortalama, karekök."
+     ],
+     "why": "RMSE, ölçümle aynı birimdedir: \"model ortalama şu kadar yanılıyor\" diye okunur. Farkları karesini almadan ortalarsan artılarla eksiler birbirini götürür.",
+     "solution": "p = polyfit(x, y, 1);\nrmse = sqrt(mean((polyval(p, x) - y) .^ 2));\n"
+    },
+    {
+     "id": "pol-carp",
+     "type": "script",
+     "title": "İki polinomu çarp",
+     "difficulty": "Orta",
+     "subtopic": "Polinom işlemleri",
+     "body": "`p` ve `q` katsayı vektörleri hazır geliyor. Çarpımlarının katsayılarını `c` vektörüne hesapla.",
+     "examples": [
+      {
+       "in": "p = [1 2]; q = [1 -3];",
+       "out": "c = [1 -1 -6]"
+      },
+      {
+       "in": "p = [2 0 1]; q = [1 1];",
+       "out": "c = [2 2 1 1]"
+      }
+     ],
+     "code": "% p ve q hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "p = [1 2]; q = [1 -3];",
+       "vars": {
+        "c": "[1 -1 -6]"
+       }
+      },
+      {
+       "setup": "p = [2 0 1]; q = [1 1];",
+       "vars": {
+        "c": "[2 2 1 1]"
+       }
+      },
+      {
+       "setup": "p = 5; q = [1 2 3];",
+       "hidden": true,
+       "vars": {
+        "c": "[5 10 15]"
+       }
+      }
+     ],
+     "hints": [
+      "(x + 2)(x - 3) = x² - x - 6. Katsayılar [1 -1 -6].",
+      "Bunun hazır fonksiyonu `conv`."
+     ],
+     "why": "Polinom çarpımı katsayıların katlamasıdır (convolution). `p .* q` yalnızca karşılıklı katsayıları çarpar ve anlamlı bir sonuç vermez.",
+     "solution": "c = conv(p, q);\n"
+    },
+    {
+     "id": "pol-ters-sira",
+     "type": "fix",
+     "title": "Ters yazılmış katsayılar",
+     "difficulty": "Kolay",
+     "subtopic": "Katsayı vektörü",
+     "body": "p(x) = x² + 4x + 7 polinomunun x = 1’deki değeri 12, x = 2’deki 19 olmalı. Betik ikincisini yanlış buluyor. Düzelt.",
+     "code": "p = [7 4 1];\ny = polyval(p, [1 2]);\n",
+     "tests": [
+      {
+       "vars": {
+        "y": "[12 19]"
+       }
+      }
+     ],
+     "hints": [
+      "x = 1’de neden doğru çıkıyor? Bütün kuvvetler 1 iken sıra fark eder mi?",
+      "Katsayılar büyük kuvvetten küçüğe yazılır."
+     ],
+     "why": "x = 1 yanıltıcı bir sınama değeridir, katsayıların toplamını verir ve sıra hatasını gizler. Başka bir değerle de dene.",
+     "solution": "p = [1 4 7];\ny = polyval(p, [1 2]);\n"
+    },
+    {
+     "id": "pol-turev",
+     "type": "script",
+     "title": "Polinomun türevi",
+     "difficulty": "Orta",
+     "subtopic": "Polinom işlemleri",
+     "body": "`p` hazır geliyor. Türevinin katsayılarını `d` vektörüne koy ve türevin `x0` noktasındaki değerini `e` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "p = [1 0 -4 3]; x0 = 2;",
+       "out": "d = [3 0 -4]\ne = 8"
+      },
+      {
+       "in": "p = [5 1]; x0 = 10;",
+       "out": "d = 5\ne = 5"
+      }
+     ],
+     "code": "% p ve x0 hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "p = [1 0 -4 3]; x0 = 2;",
+       "vars": {
+        "d": "[3 0 -4]",
+        "e": "8"
+       }
+      },
+      {
+       "setup": "p = [5 1]; x0 = 10;",
+       "vars": {
+        "d": "5",
+        "e": "5"
+       }
+      },
+      {
+       "setup": "p = [1 1 1 1]; x0 = -1;",
+       "hidden": true,
+       "vars": {
+        "d": "[3 2 1]",
+        "e": "2"
+       }
+      }
+     ],
+     "hints": [
+      "x³ - 4x + 3 türevi 3x² - 4.",
+      "`polyder` katsayıları verir, `polyval` değeri."
+     ],
+     "why": "Türev de bir polinomdur ve katsayıları yine vektördür. İntegral için `polyint` var.",
+     "solution": "d = polyder(p);\ne = polyval(d, x0);\n"
+    },
+    {
+     "id": "pol-interp",
+     "type": "script",
+     "title": "Tablodan ara değer",
+     "difficulty": "Kolay",
+     "subtopic": "Ara değer bulma",
+     "body": "`T` sıcaklıkları ve `R` dirençleri ölçülmüş bir tablo. `T0` sıcaklığındaki direnci doğrusal ara değerle `R0` değişkenine bul.",
+     "examples": [
+      {
+       "in": "T = [0 20 40 60]; R = [100 108 116 123]; T0 = 30;",
+       "out": "R0 = 112"
+      },
+      {
+       "in": "T = [0 10]; R = [5 9]; T0 = 2.5;",
+       "out": "R0 = 6"
+      }
+     ],
+     "code": "% T, R ve T0 hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "T = [0 20 40 60]; R = [100 108 116 123]; T0 = 30;",
+       "vars": {
+        "R0": "112"
+       }
+      },
+      {
+       "setup": "T = [0 10]; R = [5 9]; T0 = 2.5;",
+       "vars": {
+        "R0": "6"
+       }
+      },
+      {
+       "setup": "T = [1 2 4]; R = [10 20 0]; T0 = 3.5;",
+       "hidden": true,
+       "vars": {
+        "R0": "5"
+       }
+      }
+     ],
+     "hints": [
+      "30, iki ölçümün arasında. En yakın iki noktayı doğruyla birleştir.",
+      "`interp1(x, y, x0)`"
+     ],
+     "why": "`interp1` ölçümlerin hepsinden geçer ve araları doğruyla doldurur. `polyfit` ise bütün noktalara tek bir eğri uydurur, noktalardan geçmek zorunda değildir.",
+     "solution": "R0 = interp1(T, R, T0);\n"
+    },
+    {
+     "id": "pol-koklerden",
+     "type": "script",
+     "title": "Köklerden polinom",
+     "difficulty": "Orta",
+     "subtopic": "Kökler",
+     "body": "Kökleri `r` vektöründe olan ve baş katsayısı 1 olan polinomun katsayılarını `p` satır vektörüne koy.",
+     "examples": [
+      {
+       "in": "r = [1 2];",
+       "out": "p = [1 -3 2]"
+      },
+      {
+       "in": "r = [0 -3 3];",
+       "out": "p = [1 0 -9 0]"
+      }
+     ],
+     "code": "% r hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "r = [1 2];",
+       "vars": {
+        "p": "[1 -3 2]"
+       }
+      },
+      {
+       "setup": "r = [0 -3 3];",
+       "vars": {
+        "p": "[1 0 -9 0]"
+       }
+      },
+      {
+       "setup": "r = 4;",
+       "hidden": true,
+       "vars": {
+        "p": "[1 -4]"
+       }
+      }
+     ],
+     "hints": [
+      "Kökler 1 ve 2 ise (x - 1)(x - 2).",
+      "`roots` işleminin tersi `poly`."
+     ],
+     "why": "`poly(roots(p))` baş katsayısı 1’e bölünmüş p’yi geri verir. Denetim soruları hazırlarken kullanışlıdır.",
+     "solution": "p = poly(r);\n",
+     "extra": true
+    },
+    {
+     "id": "pol-ciz",
+     "type": "plot",
+     "title": "Ölçüm ve uydurulan doğru",
+     "difficulty": "Orta",
+     "subtopic": "polyfit",
+     "body": "`x` ve `y` hazır geliyor. Ölçümleri siyah dairelerle, uydurulan doğruyu aynı x noktalarında kırmızı çizgiyle aynı grafikte göster.",
+     "code": "% x ve y hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "items": [
+         {
+          "x": "0:4",
+          "y": "[1 2.9 5.1 7 9]",
+          "style": "none",
+          "marker": "o",
+          "color": "k"
+         },
+         {
+          "x": "0:4",
+          "y": "polyval(polyfit(0:4, [1 2.9 5.1 7 9], 1), 0:4)",
+          "style": "-",
+          "color": "r"
+         }
+        ]
+       },
+       "setup": "x = 0:4; y = [1 2.9 5.1 7 9];"
+      }
+     ],
+     "hints": [
+      "Önce katsayılar, sonra her x için tahmin.",
+      "`polyval(p, x)` doğrunun y değerlerini verir."
+     ],
+     "why": "Model ile veriyi üst üste görmek, tek bir hata sayısından daha çok şey anlatır: sapmaların düzenli olup olmadığını görürsün.",
+     "solution": "p = polyfit(x, y, 1);\nplot(x, y, 'ko', x, polyval(p, x), 'r-')\n",
+     "extra": true
+    },
+    {
+     "id": "pol-ustel",
+     "type": "script",
+     "title": "Üstel modeli doğruya çevir",
+     "difficulty": "Zor",
+     "subtopic": "polyfit",
+     "body": "v(t) = V0 · e^(-t/tau) biçiminde sönen `t` ve `v` ölçümleri hazır geliyor. `log(v)` değerlerine doğru uydurarak `V0` ve `tau` değerlerini bul.",
+     "examples": [
+      {
+       "in": "t = 0:4; v = 10 * exp(-t / 2);",
+       "out": "V0 = 10\ntau = 2"
+      },
+      {
+       "in": "t = [0 1 2 3]; v = [8 4 2 1];",
+       "out": "V0 = 8\ntau = 1.4427"
+      }
+     ],
+     "code": "% t ve v hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "t = 0:4; v = 10 * exp(-t / 2);",
+       "vars": {
+        "V0": "10",
+        "tau": "2"
+       }
+      },
+      {
+       "setup": "t = [0 1 2 3]; v = [8 4 2 1];",
+       "vars": {
+        "V0": "7.99999999999999",
+        "tau": "1.44269504088896"
+       }
+      },
+      {
+       "setup": "t = [0 5 10]; v = [3 1.5 0.8];",
+       "hidden": true,
+       "vars": {
+        "V0": "2.96790366970189",
+        "tau": "7.56569382748766"
+       }
+      }
+     ],
+     "hints": [
+      "log(v) = log(V0) - t/tau. Bu t’ye göre bir doğru.",
+      "Eğim -1/tau, sabit log(V0)."
+     ],
+     "why": "Logaritma almak üstel eğriyi doğruya çevirir, sonra bildiğin yöntemi kullanırsın. Sabiti geri çevirirken `exp` almayı unutma.",
+     "solution": "p = polyfit(t, log(v), 1);\ntau = -1 / p(1);\nV0 = exp(p(2));\n",
+     "extra": true
+    },
+    {
+     "id": "pol-interp-disi",
+     "type": "truefalse",
+     "title": "Tablonun dışı",
+     "difficulty": "Orta",
+     "subtopic": "Ara değer bulma",
+     "body": "`interp1([0 10], [1 2], 15)` son iki noktadan geçen doğruyu uzatıp 2.5 verir.",
+     "code": "y = interp1([0 10], [1 2], 15);\n",
+     "answer": 1,
+     "hints": [
+      "15, tablonun içinde mi?",
+      "Ölçülmemiş bölge için MATLAB ne der?"
+     ],
+     "why": "Tablonun dışında `NaN` verir. Uzatmak istersen `interp1(x, y, x0, 'linear', 'extrap')` yazarsın, ama ölçmediğin bölgeye güvenmek risklidir.",
+     "extra": true
+    },
+    {
+     "id": "pol-topla",
+     "type": "output",
+     "title": "Farklı dereceleri toplamak",
+     "difficulty": "Orta",
+     "subtopic": "Polinom işlemleri",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "p = [1 2 3];\nq = [4 5];\ns = p + [0 q];\ndisp(s)\n",
+     "answer": "1 6 8",
+     "hints": [
+      "p ikinci, q birinci dereceden. Kuvvetler hizalanmalı.",
+      "q’nun başına bir 0 eklenmiş."
+     ],
+     "why": "(x² + 2x + 3) + (4x + 5) = x² + 6x + 8. Uzunlukları eşitlemeden toplamak boyut hatası verir.",
+     "extra": true
+    },
+    {
+     "id": "pol-tepe",
+     "type": "script",
+     "title": "Parabolün tepe noktası",
+     "difficulty": "Orta",
+     "subtopic": "Polinom işlemleri",
+     "body": "`p` ikinci dereceden bir polinomun katsayıları. Türevin sıfır olduğu x değerini `xt`, oradaki polinom değerini `yt` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "p = [1 -4 1];",
+       "out": "xt = 2\nyt = -3"
+      },
+      {
+       "in": "p = [-2 0 5];",
+       "out": "xt = 0\nyt = 5"
+      }
+     ],
+     "code": "% p hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "p = [1 -4 1];",
+       "vars": {
+        "xt": "2",
+        "yt": "-3"
+       }
+      },
+      {
+       "setup": "p = [-2 0 5];",
+       "vars": {
+        "xt": "0",
+        "yt": "5"
+       }
+      },
+      {
+       "setup": "p = [0.5 3 0];",
+       "hidden": true,
+       "vars": {
+        "xt": "-3",
+        "yt": "-4.5"
+       }
+      }
+     ],
+     "hints": [
+      "Türevin katsayıları `polyder(p)`. Birinci dereceden bir polinomun kaç kökü var?",
+      "Bulduğun x’i polinomda yerine koy."
+     ],
+     "why": "Tepe ya da çukur noktasında eğim sıfırdır. Aynı yöntem daha yüksek derecelerde bütün aday noktaları verir.",
+     "solution": "xt = roots(polyder(p));\nyt = polyval(p, xt);\n",
+     "extra": true
+    },
+    {
+     "id": "pol-kac-katsayi",
+     "type": "mcq",
+     "title": "Kaç katsayı?",
+     "difficulty": "Kolay",
+     "subtopic": "polyfit",
+     "body": "`p = polyfit(x, y, 3)` sonucunda `p` kaç elemanlı olur?",
+     "code": "x = 1:10;\ny = x .^ 2;\np = polyfit(x, y, 3);\n",
+     "options": [
+      "3",
+      "4",
+      "10",
+      "2"
+     ],
+     "answer": 1,
+     "hints": [
+      "x³, x², x ve...",
+      "Sabit terimi unutma."
+     ],
+     "why": "n. dereceden polinomun n + 1 katsayısı vardır. Bu yüzden en az n + 1 nokta gerekir.",
+     "extra": true
+    }
+   ]
+  },
+  {
+   "id": "kok-bulma",
+   "questions": [
+    {
+     "id": "kok-fzero",
+     "type": "script",
+     "title": "cos(x) = x",
+     "difficulty": "Kolay",
+     "subtopic": "fzero",
+     "body": "cos(x) = x denkleminin çözümünü `fzero` ile bul ve `x` değişkenine koy. Başlangıç tahmini 1 olsun.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "vars": {
+        "x": "0.739085133215161"
+       }
+      }
+     ],
+     "hints": [
+      "`fzero` fonksiyonun **sıfırını** arar. Eşitliği f(x) = 0 biçimine getir.",
+      "`f = @(x) cos(x) - x;`"
+     ],
+     "why": "Her eşitlik, bir tarafı öteki tarafa geçirilerek kök problemine dönüşür.",
+     "solution": "f = @(x) cos(x) - x;\nx = fzero(f, 1);\n"
+    },
+    {
+     "id": "kok-aralik",
+     "type": "mcq",
+     "title": "İşaret değişimi",
+     "difficulty": "Kolay",
+     "subtopic": "İşaret değişimi",
+     "body": "Sürekli bir f için f(2) = -3 ve f(5) = 4 ise ne söyleyebilirsin?",
+     "code": "f = @(x) x^2 - 7;\ndisp(f(2))\ndisp(f(5))\n",
+     "options": [
+      "2 ile 5 arasında en az bir kök vardır",
+      "Tam olarak bir kök vardır",
+      "Kök 3.5’tir",
+      "Bir şey söylenemez"
+     ],
+     "answer": 0,
+     "hints": [
+      "Eğri eksenin altından üstüne geçiyor. Kopmadan nasıl geçebilir?",
+      "Birden çok kez kesebilir mi?"
+     ],
+     "why": "Sürekli bir eğri eksiden artıya geçerken sıfırdan geçmek zorundadır. Kaç kez geçtiğini ise işaretler söylemez."
+    },
+    {
+     "id": "kok-aralikli",
+     "type": "script",
+     "title": "Aralık vererek ara",
+     "difficulty": "Orta",
+     "subtopic": "fzero",
+     "body": "`f` hazır geliyor ve `a` ile `b` noktalarında işareti farklı. Aradaki kökü `fzero` ile, aralık vererek bul ve `x` değişkenine koy.",
+     "examples": [
+      {
+       "in": "f = @(x) x^2 - 2; a = 0; b = 2;",
+       "out": "x = 1.4142"
+      },
+      {
+       "in": "f = @(x) exp(x) - 5; a = 0; b = 3;",
+       "out": "x = 1.6094"
+      }
+     ],
+     "code": "% f, a ve b hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "f = @(x) x^2 - 2; a = 0; b = 2;",
+       "vars": {
+        "x": "1.41421356237309"
+       }
+      },
+      {
+       "setup": "f = @(x) exp(x) - 5; a = 0; b = 3;",
+       "vars": {
+        "x": "1.6094379124341"
+       }
+      },
+      {
+       "setup": "f = @(x) x^3 - x - 1; a = 1; b = 2;",
+       "hidden": true,
+       "vars": {
+        "x": "1.32471795724475"
+       }
+      }
+     ],
+     "hints": [
+      "`fzero` ikinci değer olarak tek bir tahmin ya da iki uçlu bir aralık alır.",
+      "`[a b]`"
+     ],
+     "why": "Aralık vermek daha güvenlidir: kök kesinlikle o aralıkta aranır. Tek tahminle `fzero` başka bir köke gidebilir.",
+     "solution": "x = fzero(f, [a b]);\n"
+    },
+    {
+     "id": "kok-ikiye-bolme",
+     "type": "function",
+     "title": "İkiye bölme yöntemi",
+     "difficulty": "Orta",
+     "subtopic": "İkiye bölme",
+     "body": "`ikiyebol(f, a, b)` aralığı 50 kez ikiye bölerek kökü bulsun ve son aralığın ortasını versin. f(a) ve f(b) ters işaretli. `fzero` kullanma.",
+     "examples": [
+      {
+       "in": "x = ikiyebol(@(x) x^2 - 3, 0, 3);",
+       "out": "x = 1.7321"
+      },
+      {
+       "in": "x = ikiyebol(@(x) 5 - x, 0, 8);",
+       "out": "x = 5"
+      }
+     ],
+     "code": "function x = ikiyebol(f, a, b)\n    % Kodunu buraya yaz\n    \nend\n",
+     "cursor": {
+      "line": 3,
+      "column": 5
+     },
+     "func": "ikiyebol",
+     "tests": [
+      {
+       "call": "x = ikiyebol(@(x) x^2 - 3, 0, 3);",
+       "vars": {
+        "x": "1.73205080756888"
+       }
+      },
+      {
+       "call": "x = ikiyebol(@(x) 5 - x, 0, 8);",
+       "vars": {
+        "x": "5"
+       }
+      },
+      {
+       "call": "x = ikiyebol(@(x) sin(x), 3, 4);",
+       "hidden": true,
+       "vars": {
+        "x": "3.14159265358979"
+       }
+      }
+     ],
+     "ban": [
+      "fzero",
+      "fsolve",
+      "roots"
+     ],
+     "tolerance": {
+      "rel": 0.000001,
+      "abs": 1e-8
+     },
+     "hints": [
+      "Ortadaki noktanın işareti hangi uçla aynı?",
+      "f(a) ve f(m) ters işaretliyse kök soldadır, sağ ucu m yap."
+     ],
+     "why": "Her adım aralığı yarıya indirir. 50 adımda başlangıç aralığı 10¹⁵ kat küçülür.",
+     "solution": "function x = ikiyebol(f, a, b)\n    for k = 1:50\n        m = (a + b) / 2;\n        if f(a) * f(m) <= 0\n            b = m;\n        else\n            a = m;\n        end\n    end\n    x = (a + b) / 2;\nend\n"
+    },
+    {
+     "id": "kok-newton",
+     "type": "script",
+     "title": "Bir Newton adımı",
+     "difficulty": "Orta",
+     "subtopic": "Newton yöntemi",
+     "body": "`f`, türevi `df` ve `x0` hazır geliyor. Newton yönteminin bir adımını uygula: x1 = x0 - f(x0) / f’(x0).",
+     "examples": [
+      {
+       "in": "f = @(x) x^2 - 2; df = @(x) 2 * x; x0 = 1;",
+       "out": "x1 = 1.5"
+      },
+      {
+       "in": "f = @(x) x^3 - 8; df = @(x) 3 * x^2; x0 = 3;",
+       "out": "x1 = 2.2963"
+      }
+     ],
+     "code": "% f, df ve x0 hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "f = @(x) x^2 - 2; df = @(x) 2 * x; x0 = 1;",
+       "vars": {
+        "x1": "1.5"
+       }
+      },
+      {
+       "setup": "f = @(x) x^3 - 8; df = @(x) 3 * x^2; x0 = 3;",
+       "vars": {
+        "x1": "2.2962962962963"
+       }
+      },
+      {
+       "setup": "f = @(x) cos(x); df = @(x) -sin(x); x0 = 1;",
+       "hidden": true,
+       "vars": {
+        "x1": "1.64209261593433"
+       }
+      }
+     ],
+     "hints": [
+      "Formülü olduğu gibi yaz.",
+      "`df(x0)` türevin o noktadaki değeri."
+     ],
+     "why": "Adım, eğriye x0’da çizilen teğetin yatay ekseni kestiği yerdir. Teğet yataysa (türev 0) yöntem çöker.",
+     "solution": "x1 = x0 - f(x0) / df(x0);\n"
+    },
+    {
+     "id": "kok-newton-tam",
+     "type": "function",
+     "title": "Newton yöntemi",
+     "difficulty": "Zor",
+     "subtopic": "Newton yöntemi",
+     "body": "`newton(f, df, x)` adım büyüklüğü 1e-10’dan küçük olana kadar ya da en çok 50 adım Newton yöntemini uygulasın. Kökü ve kaç adım yapıldığını versin.",
+     "examples": [
+      {
+       "in": "[x, n] = newton(@(x) x^2 - 2, @(x) 2 * x, 1);",
+       "out": "x = 1.4142\nn = 5"
+      },
+      {
+       "in": "[x, n] = newton(@(x) 2 * x - 6, @(x) 2, 0);",
+       "out": "x = 3\nn = 2"
+      }
+     ],
+     "code": "function [x, n] = newton(f, df, x)\n    % Kodunu buraya yaz\n    \nend\n",
+     "cursor": {
+      "line": 3,
+      "column": 5
+     },
+     "func": "newton",
+     "tests": [
+      {
+       "call": "[x, n] = newton(@(x) x^2 - 2, @(x) 2 * x, 1);",
+       "vars": {
+        "x": "1.4142135623731",
+        "n": "5"
+       }
+      },
+      {
+       "call": "[x, n] = newton(@(x) 2 * x - 6, @(x) 2, 0);",
+       "vars": {
+        "x": "3",
+        "n": "2"
+       }
+      },
+      {
+       "call": "[x, n] = newton(@(x) exp(x) - 3, @(x) exp(x), 0);",
+       "hidden": true,
+       "vars": {
+        "x": "1.09861228866811",
+        "n": "7"
+       }
+      },
+      {
+       "call": "[x, n] = newton(@(x) x^2 + 1, @(x) 2 * x, 0.7); x = 0;",
+       "hidden": true,
+       "vars": {
+        "x": "0",
+        "n": "50"
+       }
+      }
+     ],
+     "hints": [
+      "Döngü iki şeye bakmalı: adım yeterince küçüldü mü, sınır aşıldı mı?",
+      "`adim = f(x) / df(x);` hesapla, x’ten çıkar, sayacı artır."
+     ],
+     "why": "Üst sınır olmasaydı kökü olmayan x² + 1 için döngü hiç bitmezdi. Yinelemeli her yöntemde bir sınır koy.",
+     "solution": "function [x, n] = newton(f, df, x)\n    n = 0;\n    adim = 1;\n    while abs(adim) >= 1e-10 && n < 50\n        adim = f(x) / df(x);\n        x = x - adim;\n        n = n + 1;\n    end\nend\n"
+    },
+    {
+     "id": "kok-adim",
+     "type": "output",
+     "title": "İkiye bölmede aralık",
+     "difficulty": "Kolay",
+     "subtopic": "İkiye bölme",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "L = 8;\nn = 0;\nwhile L > 0.5\n    L = L / 2;\n    n = n + 1;\nend\ndisp(n)\n",
+     "answer": "4",
+     "hints": [
+      "8, 4, 2, 1, 0.5",
+      "Döngü L > 0.5 iken sürüyor."
+     ],
+     "why": "Her adım aralığı yarıya indirir. Gereken adım sayısı önceden hesaplanabilir: log2(başlangıç / istenen)."
+    },
+    {
+     "id": "kok-esitlik",
+     "type": "fix",
+     "title": "Kökü bulunmayan denklem",
+     "difficulty": "Orta",
+     "subtopic": "Denklemi hazırlamak",
+     "body": "x³ = 10 denkleminin çözümü `x` olmalı ama betik 0 buluyor. Düzelt.",
+     "code": "f = @(x) x^3;\nx = fzero(f, 2);\n",
+     "tests": [
+      {
+       "vars": {
+        "x": "2.15443469003188"
+       }
+      }
+     ],
+     "hints": [
+      "`fzero` f(x) = 0 yapan yeri arar. Şu an hangi denklem çözülüyor?",
+      "Sağ taraftaki 10’u sola geçir."
+     ],
+     "why": "f(x) = x³ yazınca çözülen denklem x³ = 0 olur. Sabiti unutmak hata iletisi üretmez.",
+     "solution": "f = @(x) x^3 - 10;\nx = fzero(f, 2);\n"
+    },
+    {
+     "id": "kok-tarama",
+     "type": "script",
+     "title": "Kökleri tarayarak bul",
+     "difficulty": "Zor",
+     "subtopic": "İşaret değişimi",
+     "body": "`f` ve ızgara noktaları `x` hazır geliyor. İşaretin değiştiği her aralık için `fzero` ile kökü bul ve hepsini sırayla `k` satır vektörüne koy. Hiçbir ızgara noktası tam kök değil.",
+     "examples": [
+      {
+       "in": "f = @(x) sin(x); x = 1:10;",
+       "out": "k = [3.1416 6.2832 9.4248]"
+      },
+      {
+       "in": "f = @(x) x^2 - 2; x = [-3.5 -1 0.5 3];",
+       "out": "k = [-1.4142 1.4142]"
+      }
+     ],
+     "code": "% f ve x hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "f = @(x) sin(x); x = 1:10;",
+       "vars": {
+        "k": "[3.14159265358979 6.28318530717959 9.42477796076938]"
+       }
+      },
+      {
+       "setup": "f = @(x) x^2 - 2; x = [-3.5 -1 0.5 3];",
+       "vars": {
+        "k": "[-1.41421356237309 1.41421356237309]"
+       }
+      },
+      {
+       "setup": "f = @(x) x^3 - 3 * x + 1; x = -2.5:0.3:2.5;",
+       "hidden": true,
+       "vars": {
+        "k": "[-1.87938524157182 0.347296355333861 1.53208888623796]"
+       }
+      }
+     ],
+     "tolerance": {
+      "rel": 0.000001,
+      "abs": 1e-8
+     },
+     "hints": [
+      "Komşu iki noktanın çarpımı eksiyse arada kök var.",
+      "Bu aralıkların sıra numaralarını `find` ile al, her biri için `fzero(f, [sol sağ])`."
+     ],
+     "why": "Tek bir `fzero` tek kök bulur. Önce kabaca tarayıp aralıkları ayırmak bütün kökleri yakalamanın yoludur, yeter ki ızgara iki kökü aynı aralığa düşürmesin.",
+     "solution": "y = arrayfun(f, x);\nyer = find(y(1:end-1) .* y(2:end) < 0);\nk = zeros(1, numel(yer));\nfor n = 1:numel(yer)\n    k(n) = fzero(f, [x(yer(n)) x(yer(n) + 1)]);\nend\n"
+    },
+    {
+     "id": "kok-tek-tahmin",
+     "type": "truefalse",
+     "title": "En yakın kök",
+     "difficulty": "Orta",
+     "subtopic": "fzero",
+     "body": "`fzero(f, x0)` her zaman `x0` noktasına en yakın kökü bulur.",
+     "code": "f = @(x) sin(x);\nx = fzero(f, 2);\n",
+     "answer": 1,
+     "hints": [
+      "`fzero` tahminin çevresinde işaret değişimi arar. Bu her zaman en yakın köke mi götürür?",
+      "Kesin bir aralıkta aramak için ne yazılır?"
+     ],
+     "why": "Tek tahminle hangi köke gideceği garanti değildir. Belli bir kökü istiyorsan aralığı sen ver."
+    },
+    {
+     "id": "kok-newton-kotu",
+     "type": "read",
+     "title": "Newton neden kaçtı?",
+     "difficulty": "Zor",
+     "subtopic": "Newton yöntemi",
+     "body": "f(x) = x³ - 3x için x0 = 1 ile başlandı. Ne olur?",
+     "code": "f = @(x) x^3 - 3 * x;\ndf = @(x) 3 * x^2 - 3;\nx1 = 1 - f(1) / df(1);\n",
+     "options": [
+      "Kök 1 bulunur",
+      "Türev 0 olduğu için sonuç sonsuza gider",
+      "Birkaç adımda 0’a yaklaşır",
+      "Söz dizimi hatası çıkar"
+     ],
+     "answer": 1,
+     "hints": [
+      "df(1) kaç?",
+      "-(-2) / 0"
+     ],
+     "why": "x = 1’de teğet yataydır ve yatay ekseni hiç kesmez. Başka bir başlangıç seçmek sorunu çözer, örneğin x0 = 2."
+    },
+    {
+     "id": "kok-diyot",
+     "type": "script",
+     "title": "Diyotun çalışma noktası",
+     "difficulty": "Zor",
+     "subtopic": "Denklemi hazırlamak",
+     "body": "`E` volt kaynak, `R` ohm direnç ve bir diyot seri bağlı. Diyot akımı 1e-12 · (e^(v / 0.025) - 1) amper. Diyot gerilimi `v`, (E - v) / R = diyot akımı eşitliğini sağlıyor. `v` değerini 0 ile 1 arasında bul.",
+     "examples": [
+      {
+       "in": "E = 5; R = 1000;",
+       "out": "v = 0.55537"
+      },
+      {
+       "in": "E = 3; R = 220;",
+       "out": "v = 0.57805"
+      }
+     ],
+     "code": "% E ve R hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "E = 5; R = 1000;",
+       "vars": {
+        "v": "0.555374038859295"
+       }
+      },
+      {
+       "setup": "E = 3; R = 220;",
+       "vars": {
+        "v": "0.578049172800791"
+       }
+      },
+      {
+       "setup": "E = 12; R = 10000;",
+       "hidden": true,
+       "vars": {
+        "v": "0.521528848796603"
+       }
+      }
+     ],
+     "tolerance": {
+      "rel": 0.000001,
+      "abs": 1e-9
+     },
+     "hints": [
+      "İki tarafın farkını f olarak yaz.",
+      "f(0) artı, f(1) eksi. Aralık `[0 1]`."
+     ],
+     "why": "Bu denklem elle çözülemez, çünkü v hem üstte hem dışarıda geçiyor. Doğrusal olmayan devreler hep böyle sayısal çözülür.",
+     "solution": "f = @(v) (E - v) / R - 1e-12 * (exp(v / 0.025) - 1);\nv = fzero(f, [0 1]);\n",
+     "extra": true
+    },
+    {
+     "id": "kok-fminbnd",
+     "type": "script",
+     "title": "En küçük noktayı bul",
+     "difficulty": "Orta",
+     "subtopic": "En küçük değer",
+     "body": "`f` hazır geliyor. 0 ile 5 arasındaki en küçük değerini veren x noktasını `fminbnd` ile bul ve `x` değişkenine, oradaki değeri `y` değişkenine koy.",
+     "examples": [
+      {
+       "in": "f = @(x) (x - 2)^2 + 1;",
+       "out": "x = 2\ny = 1"
+      },
+      {
+       "in": "f = @(x) x + 4 / (x + 0.1);",
+       "out": "x = 1.9\ny = 3.9"
+      }
+     ],
+     "code": "% f hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "f = @(x) (x - 2)^2 + 1;",
+       "vars": {
+        "x": "2",
+        "y": "1"
+       }
+      },
+      {
+       "setup": "f = @(x) x + 4 / (x + 0.1);",
+       "vars": {
+        "x": "1.90000692307826",
+        "y": "3.90000000002396"
+       }
+      },
+      {
+       "setup": "f = @(x) cos(x);",
+       "hidden": true,
+       "vars": {
+        "x": "3.14159529743323",
+        "y": "-0.999999999996505"
+       }
+      }
+     ],
+     "tolerance": {
+      "rel": 0.001,
+      "abs": 0.001
+     },
+     "hints": [
+      "`fzero` gibi çalışır ama sıfırı değil en küçük yeri arar.",
+      "İkinci sonuç o noktadaki değerdir: `[x, y] = fminbnd(f, a, b)`."
+     ],
+     "why": "En büyüğü arıyorsan fonksiyonun eksilisini verirsin: `fminbnd(@(x) -f(x), a, b)`.",
+     "solution": "[x, y] = fminbnd(f, 0, 5);\n",
+     "extra": true
+    },
+    {
+     "id": "kok-sabit-nokta",
+     "type": "script",
+     "title": "Sabit nokta yinelemesi",
+     "difficulty": "Orta",
+     "subtopic": "Denklemi hazırlamak",
+     "body": "x = g(x) biçimindeki denklemi çözmek için `x0` ile başlayıp x = g(x) adımını `N` kez uygula. `g`, `x0` ve `N` hazır geliyor. Sonucu `x` değişkenine koy.",
+     "examples": [
+      {
+       "in": "g = @(x) cos(x); x0 = 1; N = 5;",
+       "out": "x = 0.70137"
+      },
+      {
+       "in": "g = @(x) sqrt(x + 2); x0 = 0; N = 3;",
+       "out": "x = 1.9616"
+      }
+     ],
+     "code": "% g, x0 ve N hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "g = @(x) cos(x); x0 = 1; N = 5;",
+       "vars": {
+        "x": "0.701368773622757"
+       }
+      },
+      {
+       "setup": "g = @(x) sqrt(x + 2); x0 = 0; N = 3;",
+       "vars": {
+        "x": "1.96157056080646"
+       }
+      },
+      {
+       "setup": "g = @(x) x / 2 + 1 / x; x0 = 1; N = 4;",
+       "hidden": true,
+       "vars": {
+        "x": "1.41421356237469"
+       }
+      }
+     ],
+     "hints": [
+      "Döngünün içinde tek satır var.",
+      "Başlangıcı döngüden önce ver."
+     ],
+     "why": "g eğrisinin eğimi kökün çevresinde 1’den küçükse adımlar köke yaklaşır, büyükse uzaklaşır.",
+     "solution": "x = x0;\nfor k = 1:N\n    x = g(x);\nend\n",
+     "extra": true
+    },
+    {
+     "id": "kok-isaret",
+     "type": "output",
+     "title": "Hangi aralıkta?",
+     "difficulty": "Kolay",
+     "subtopic": "İşaret değişimi",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "f = @(x) x.^2 - 5;\nx = 0:4;\ny = f(x);\ndisp(sign(y))\ndisp(find(y(1:end-1) .* y(2:end) < 0))\n",
+     "answer": "-1 -1 -1 1 1\n3",
+     "hints": [
+      "f değerleri: -5, -4, -1, 4, 11.",
+      "3. ve 4. nokta arasında işaret değişiyor."
+     ],
+     "why": "Kök x(3) = 2 ile x(4) = 3 arasında: karekök 5 ≈ 2.236. `find` sonucu x değeri değil sıra numarasıdır.",
+     "extra": true
+    },
+    {
+     "id": "kok-durma",
+     "type": "mcq",
+     "title": "Ne zaman dursun?",
+     "difficulty": "Orta",
+     "subtopic": "Newton yöntemi",
+     "body": "Yinelemeli bir yöntemde döngüyü bitirmek için en güvenli koşul hangisi?",
+     "code": "% x: yeni değer, eski: önceki değer, n: adım sayısı\n",
+     "options": [
+      "`x == eski`",
+      "`abs(x - eski) < 1e-9 || n >= 100`",
+      "`n >= 100`",
+      "`f(x) == 0`"
+     ],
+     "answer": 1,
+     "hints": [
+      "Kesirli sayılarda `==` neden sorunlu?",
+      "Yöntem yaklaşmazsa ne olur?"
+     ],
+     "why": "Küçük fark koşulu yaklaşınca, adım sınırı yaklaşmayınca durdurur. İkisi birlikte gerekir.",
+     "extra": true
+    },
+    {
+     "id": "kok-depo",
+     "type": "script",
+     "title": "Depodaki su",
+     "difficulty": "Orta",
+     "subtopic": "Denklemi hazırlamak",
+     "body": "Küre biçimindeki bir depoda, yüksekliği `h` olan suyun hacmi V = pi · h² · (3R - h) / 3. `R` ve `V` hazır geliyor. 0 ile 2R arasındaki su yüksekliğini `h` değişkenine bul.",
+     "examples": [
+      {
+       "in": "R = 3; V = 30;",
+       "out": "h = 2.0269"
+      },
+      {
+       "in": "R = 1; V = 2;",
+       "out": "h = 0.96994"
+      }
+     ],
+     "code": "% R ve V hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "R = 3; V = 30;",
+       "vars": {
+        "h": "2.02690572831001"
+       }
+      },
+      {
+       "setup": "R = 1; V = 2;",
+       "vars": {
+        "h": "0.969944055256693"
+       }
+      },
+      {
+       "setup": "R = 3; V = 18 * pi;",
+       "hidden": true,
+       "vars": {
+        "h": "3"
+       }
+      }
+     ],
+     "hints": [
+      "V’yi sola geçirince f(h) = 0 biçimi çıkar.",
+      "Depo boşken f eksi, doluyken artı. Aralık `[0 2*R]`."
+     ],
+     "why": "Bilinmeyen `h`, sabitler `R` ve `V`. Üçüncü dereceden olduğu için h’yi yalnız bırakmak zordur, sayısal arama ise tek satır.",
+     "solution": "f = @(h) pi * h^2 * (3 * R - h) / 3 - V;\nh = fzero(f, [0 2 * R]);\n",
+     "extra": true
+    },
+    {
+     "id": "kok-kesisim",
+     "type": "script",
+     "title": "İki eğrinin kesiştiği yer",
+     "difficulty": "Kolay",
+     "subtopic": "Denklemi hazırlamak",
+     "body": "`f` ve `g` anonim fonksiyonları, `a` ve `b` uçları hazır geliyor. İki eğri bu aralıkta bir kez kesişiyor. Kesişme noktasının x değerini `x`, y değerini `y` değişkenine koy.",
+     "examples": [
+      {
+       "in": "f = @(x) x^2; g = @(x) x + 2; a = 0; b = 3;",
+       "out": "x = 2\ny = 4"
+      },
+      {
+       "in": "f = @(x) exp(-x); g = @(x) x; a = 0; b = 1;",
+       "out": "x = 0.56714\ny = 0.56714"
+      }
+     ],
+     "code": "% f, g, a ve b hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "f = @(x) x^2; g = @(x) x + 2; a = 0; b = 3;",
+       "vars": {
+        "x": "2",
+        "y": "4"
+       }
+      },
+      {
+       "setup": "f = @(x) exp(-x); g = @(x) x; a = 0; b = 1;",
+       "vars": {
+        "x": "0.567143290409784",
+        "y": "0.567143290409784"
+       }
+      },
+      {
+       "setup": "f = @(x) 3 * x; g = @(x) 10 - x^2; a = 0; b = 5;",
+       "hidden": true,
+       "vars": {
+        "x": "2",
+        "y": "6"
+       }
+      }
+     ],
+     "hints": [
+      "Kesişmede f(x) = g(x). Farkları kaç olur?",
+      "`fzero(@(t) f(t) - g(t), [a b])`"
+     ],
+     "why": "İki fonksiyonun farkı yeni bir fonksiyondur ve kökü kesişme noktasıdır.",
+     "solution": "x = fzero(@(t) f(t) - g(t), [a b]);\ny = f(x);\n",
+     "extra": true
+    }
+   ]
+  },
+  {
+   "id": "turev-integral",
+   "questions": [
+    {
+     "id": "tur-ileri",
+     "type": "script",
+     "title": "Bir noktada eğim",
+     "difficulty": "Kolay",
+     "subtopic": "Sayısal türev",
+     "body": "`f` ve `x0` hazır geliyor. h = 1e-6 alıp f’nin `x0` noktasındaki türevini **merkezi fark** ile `d` değişkenine hesapla: (f(x0 + h) - f(x0 - h)) / (2h).",
+     "examples": [
+      {
+       "in": "f = @(x) x^2; x0 = 3;",
+       "out": "d = 6"
+      },
+      {
+       "in": "f = @(x) sin(x); x0 = 0;",
+       "out": "d = 1"
+      }
+     ],
+     "code": "% f ve x0 hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "f = @(x) x^2; x0 = 3;",
+       "vars": {
+        "d": "6.00000000083867"
+       }
+      },
+      {
+       "setup": "f = @(x) sin(x); x0 = 0;",
+       "vars": {
+        "d": "0.999999999999833"
+       }
+      },
+      {
+       "setup": "f = @(x) exp(2 * x); x0 = 0.5;",
+       "hidden": true,
+       "vars": {
+        "d": "5.43656365681322"
+       }
+      }
+     ],
+     "tolerance": {
+      "rel": 0.00001,
+      "abs": 0.000001
+     },
+     "hints": [
+      "Formülü olduğu gibi yaz. Payda iki parçalı.",
+      "`/ (2 * h)`, parantezi unutma."
+     ],
+     "why": "`/ 2 * h` yazarsan önce 2’ye bölünür, sonra h ile çarpılır. Merkezi fark, tek yönlü farktan çok daha doğrudur.",
+     "solution": "h = 1e-6;\nd = (f(x0 + h) - f(x0 - h)) / (2 * h);\n"
+    },
+    {
+     "id": "tur-hiz",
+     "type": "script",
+     "title": "Konumdan hız",
+     "difficulty": "Kolay",
+     "subtopic": "Veriden türev",
+     "body": "`t` anları ve `x` konumları hazır geliyor. Komşu ölçümler arasındaki ortalama hızları `v` vektörüne hesapla.",
+     "examples": [
+      {
+       "in": "t = [0 1 2 3]; x = [0 5 20 45];",
+       "out": "v = [5 15 25]"
+      },
+      {
+       "in": "t = [0 0.5 2]; x = [0 1 7];",
+       "out": "v = [2 4]"
+      }
+     ],
+     "code": "% t ve x hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "t = [0 1 2 3]; x = [0 5 20 45];",
+       "vars": {
+        "v": "[5 15 25]"
+       }
+      },
+      {
+       "setup": "t = [0 0.5 2]; x = [0 1 7];",
+       "vars": {
+        "v": "[2 4]"
+       }
+      },
+      {
+       "setup": "t = [1 3 4]; x = [10 4 4];",
+       "hidden": true,
+       "vars": {
+        "v": "[-3 0]"
+       }
+      }
+     ],
+     "hints": [
+      "Hız, konum farkının zaman farkına bölümü.",
+      "`diff(x)` ve `diff(t)` aynı uzunlukta iki vektör."
+     ],
+     "why": "`v`, `x`’ten bir eleman kısadır. Her değer iki ölçüm arasındaki aralığa aittir, o yüzden çizerken aralığın ortasındaki anla eşleştirmek daha doğru.",
+     "solution": "v = diff(x) ./ diff(t);\n"
+    },
+    {
+     "id": "tur-trapz",
+     "type": "script",
+     "title": "Hızdan yol",
+     "difficulty": "Kolay",
+     "subtopic": "trapz",
+     "body": "`t` ve `v` ölçümleri hazır geliyor. Alınan toplam yolu yamuk kuralıyla `s` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "t = [0 1 2 3]; v = [0 10 10 0];",
+       "out": "s = 20"
+      },
+      {
+       "in": "t = [0 0.5 2]; v = [2 4 1];",
+       "out": "s = 5.25"
+      }
+     ],
+     "code": "% t ve v hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "t = [0 1 2 3]; v = [0 10 10 0];",
+       "vars": {
+        "s": "20"
+       }
+      },
+      {
+       "setup": "t = [0 0.5 2]; v = [2 4 1];",
+       "vars": {
+        "s": "5.25"
+       }
+      },
+      {
+       "setup": "t = 0:4; v = [3 3 3 3 3];",
+       "hidden": true,
+       "vars": {
+        "s": "12"
+       }
+      }
+     ],
+     "hints": [
+      "Hız-zaman eğrisinin altındaki alan yolu verir.",
+      "`trapz(x, y)`: önce yatay eksen."
+     ],
+     "why": "`trapz` her aralıkta bir yamuk alanı hesaplayıp toplar. `trapz(v)` yazarsan aralıkları 1 sayar ve zamanı yok sayar.",
+     "solution": "s = trapz(t, v);\n"
+    },
+    {
+     "id": "tur-integral",
+     "type": "script",
+     "title": "Belirli integral",
+     "difficulty": "Kolay",
+     "subtopic": "integral",
+     "body": "e^(-x²) fonksiyonunun `a` ile `b` arasındaki integralini `I` değişkenine hesapla. Uçlar hazır geliyor.",
+     "examples": [
+      {
+       "in": "a = 0; b = 1;",
+       "out": "I = 0.74682"
+      },
+      {
+       "in": "a = -2; b = 2;",
+       "out": "I = 1.7642"
+      }
+     ],
+     "code": "% a ve b hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "a = 0; b = 1;",
+       "vars": {
+        "I": "0.746824132812427"
+       }
+      },
+      {
+       "setup": "a = -2; b = 2;",
+       "vars": {
+        "I": "1.76416278152484"
+       }
+      },
+      {
+       "setup": "a = 0.5; b = 3;",
+       "hidden": true,
+       "vars": {
+        "I": "0.424926341846729"
+       }
+      }
+     ],
+     "hints": [
+      "`integral(f, a, b)` fonksiyonu vektörlerle çağırır. Kuvvet işaretin nasıl olmalı?",
+      "`.^`"
+     ],
+     "why": "`integral` f’yi birçok noktada **bir kerede** hesaplar. Bu yüzden anonim fonksiyonda noktalı işaretler şarttır.",
+     "solution": "I = integral(@(x) exp(-x .^ 2), a, b);\n"
+    },
+    {
+     "id": "tur-diff-uzunluk",
+     "type": "output",
+     "title": "diff kaç eleman verir?",
+     "difficulty": "Kolay",
+     "subtopic": "Veriden türev",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "x = [1 4 9 16 25];\nd = diff(x);\ndisp(d)\ndisp(numel(d))\n",
+     "answer": "3 5 7 9\n4",
+     "hints": [
+      "Komşu farkları yaz.",
+      "5 elemanın arasında 4 boşluk var."
+     ],
+     "why": "Türev vektörü her zaman bir eleman kısadır. İki kez `diff` alırsan iki eleman kısalır."
+    },
+    {
+     "id": "tur-h-secimi",
+     "type": "mcq",
+     "title": "h ne kadar küçük olmalı?",
+     "difficulty": "Orta",
+     "subtopic": "Sayısal türev",
+     "body": "İleri farkla türev alırken h’yi 1e-3’ten 1e-15’e küçülttün ve sonuç **kötüleşti**. Neden?",
+     "code": "f = @(x) sin(x);\nh = 1e-15;\nd = (f(1 + h) - f(1)) / h;\n",
+     "options": [
+      "MATLAB 1e-15 sayısını saklayamaz",
+      "Birbirine çok yakın iki sayının farkında yuvarlama hatası baskın hale gelir",
+      "`sin` küçük sayılarda çalışmaz",
+      "Türev tanımı h küçülünce geçersizdir"
+     ],
+     "answer": 1,
+     "hints": [
+      "f(1 + h) ile f(1) kaç basamakta ayrılıyor?",
+      "Farkın kendisi 1e-16 büyüklüğünde bir hata taşıyor ve h’ye bölünüyor."
+     ],
+     "why": "Çok büyük h’de formülün hatası, çok küçük h’de yuvarlama hatası büyür. İleri farkta 1e-8, merkezi farkta 1e-5 dolayları iyi bir seçimdir."
+    },
+    {
+     "id": "tur-cumtrapz",
+     "type": "script",
+     "title": "Yolun zamanla değişimi",
+     "difficulty": "Orta",
+     "subtopic": "Birikimli integral",
+     "body": "`t` ve `v` hazır geliyor. Her ana kadar alınan yolu `s` vektörüne hesapla. `s`, `t` ile aynı uzunlukta olsun ve 0’dan başlasın.",
+     "examples": [
+      {
+       "in": "t = 0:3; v = [0 2 4 6];",
+       "out": "s = [0 1 4 9]"
+      },
+      {
+       "in": "t = [0 0.5 1.5]; v = [1 1 3];",
+       "out": "s = [0 0.5 2.5]"
+      }
+     ],
+     "code": "% t ve v hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "t = 0:3; v = [0 2 4 6];",
+       "vars": {
+        "s": "[0 1 4 9]"
+       }
+      },
+      {
+       "setup": "t = [0 0.5 1.5]; v = [1 1 3];",
+       "vars": {
+        "s": "[0 0.5 2.5]"
+       }
+      },
+      {
+       "setup": "t = 0:4; v = [5 0 -5 0 5];",
+       "hidden": true,
+       "vars": {
+        "s": "[0 2.5 0 -2.5 0]"
+       }
+      }
+     ],
+     "hints": [
+      "Tek bir sayı değil, her an için bir değer isteniyor.",
+      "`trapz`’ın birikimli hali `cumtrapz`."
+     ],
+     "why": "`s(end)`, `trapz(t, v)` ile aynıdır. İvmeden hıza, akımdan yüke geçerken bu fonksiyon kullanılır.",
+     "solution": "s = cumtrapz(t, v);\n"
+    },
+    {
+     "id": "tur-nokta-unut",
+     "type": "fix",
+     "title": "İntegral hata veriyor",
+     "difficulty": "Orta",
+     "subtopic": "integral",
+     "body": "∫ x·sin(x) dx, 0’dan `b`’ye kadar hesaplanacak. Betik boyut hatası veriyor. Düzelt.",
+     "examples": [
+      {
+       "in": "b = pi;",
+       "out": "I = 3.1416"
+      },
+      {
+       "in": "b = 1;",
+       "out": "I = 0.30117"
+      }
+     ],
+     "code": "% b hazır geliyor\nI = integral(@(x) x * sin(x), 0, b);\n",
+     "tests": [
+      {
+       "setup": "b = pi;",
+       "vars": {
+        "I": "3.14159265358979"
+       }
+      },
+      {
+       "setup": "b = 1;",
+       "vars": {
+        "I": "0.301168678939757"
+       }
+      },
+      {
+       "setup": "b = 2 * pi;",
+       "hidden": true,
+       "vars": {
+        "I": "-6.28318530717959"
+       }
+      }
+     ],
+     "hints": [
+      "`integral` fonksiyonuna tek sayı mı gönderiyor, vektör mü?",
+      "İki vektörün çarpımında hangi işaret gerekiyordu?"
+     ],
+     "why": "Fonksiyonun tek sayıyla çalışması yetmez. `f([1 2 3])` ile denersen hatayı `integral` olmadan da görürsün.",
+     "solution": "I = integral(@(x) x .* sin(x), 0, b);\n"
+    },
+    {
+     "id": "tur-yamuk",
+     "type": "function",
+     "title": "Yamuk kuralını yaz",
+     "difficulty": "Zor",
+     "subtopic": "trapz",
+     "body": "`yamuk(f, a, b, n)` aralığı n eşit parçaya bölerek yamuk kuralıyla integrali versin. `trapz` ve `integral` kullanma. `f` vektörle çalışıyor.",
+     "examples": [
+      {
+       "in": "I = yamuk(@(x) x, 0, 2, 4);",
+       "out": "I = 2"
+      },
+      {
+       "in": "I = yamuk(@(x) x .^ 2, 0, 1, 2);",
+       "out": "I = 0.375"
+      }
+     ],
+     "code": "function I = yamuk(f, a, b, n)\n    % Kodunu buraya yaz\n    \nend\n",
+     "cursor": {
+      "line": 3,
+      "column": 5
+     },
+     "func": "yamuk",
+     "tests": [
+      {
+       "call": "I = yamuk(@(x) x, 0, 2, 4);",
+       "vars": {
+        "I": "2"
+       }
+      },
+      {
+       "call": "I = yamuk(@(x) x .^ 2, 0, 1, 2);",
+       "vars": {
+        "I": "0.375"
+       }
+      },
+      {
+       "call": "I = yamuk(@(x) sin(x), 0, pi, 100);",
+       "hidden": true,
+       "vars": {
+        "I": "1.99983550388744"
+       }
+      },
+      {
+       "call": "I = yamuk(@(x) x .^ 3, -1, 3, 1);",
+       "hidden": true,
+       "vars": {
+        "I": "52"
+       }
+      }
+     ],
+     "ban": [
+      "trapz",
+      "integral",
+      "cumtrapz",
+      "quad"
+     ],
+     "hints": [
+      "n parça için kaç nokta gerekir?",
+      "İç noktalar iki yamukta birden geçer, uçlar yalnızca birinde. h · (y1/2 + y2 + ... + yn/2)"
+     ],
+     "why": "n parça n + 1 nokta demektir. Uçların ağırlığı yarım olduğu için toplamdan yarıları çıkarılır.",
+     "solution": "function I = yamuk(f, a, b, n)\n    x = linspace(a, b, n + 1);\n    y = f(x);\n    h = (b - a) / n;\n    I = h * (sum(y) - (y(1) + y(end)) / 2);\nend\n"
+    },
+    {
+     "id": "tur-ters-uc",
+     "type": "truefalse",
+     "title": "Uçları değiştirmek",
+     "difficulty": "Kolay",
+     "subtopic": "integral",
+     "body": "`integral(f, 0, 2)` ile `integral(f, 2, 0)` aynı sonucu verir.",
+     "code": "f = @(x) x + 1;\na = integral(f, 0, 2);\nb = integral(f, 2, 0);\n",
+     "answer": 1,
+     "hints": [
+      "Matematikte integralin uçları yer değiştirince ne olur?",
+      "İşareti düşün."
+     ],
+     "why": "Uçlar yer değiştirince işaret değişir: 4 ve -4."
+    },
+    {
+     "id": "tur-gradient",
+     "type": "script",
+     "title": "Aynı uzunlukta türev",
+     "difficulty": "Orta",
+     "subtopic": "Veriden türev",
+     "body": "`x` eşit aralıklı, adımı `h`. `y` değerlerinin türevini `d` vektörüne hesapla, `d` ile `y` aynı uzunlukta olsun. İç noktalarda merkezi, uçlarda tek yönlü fark kullanılacak.",
+     "examples": [
+      {
+       "in": "h = 1; y = [0 1 4 9 16];",
+       "out": "d = [1 2 4 6 7]"
+      },
+      {
+       "in": "h = 0.5; y = [2 2 3];",
+       "out": "d = [0 1 2]"
+      }
+     ],
+     "code": "% h ve y hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "h = 1; y = [0 1 4 9 16];",
+       "vars": {
+        "d": "[1 2 4 6 7]"
+       }
+      },
+      {
+       "setup": "h = 0.5; y = [2 2 3];",
+       "vars": {
+        "d": "[0 1 2]"
+       }
+      },
+      {
+       "setup": "h = 0.1; y = [1 0 1 0 1 0];",
+       "hidden": true,
+       "vars": {
+        "d": "[-10 0 0 0 0 -10]"
+       }
+      }
+     ],
+     "hints": [
+      "Bu işin hazır fonksiyonu var, tam da bu kuralı uygular.",
+      "`gradient(y, h)`"
+     ],
+     "why": "İç noktalarda (y(k+1) - y(k-1)) / 2h, uçlarda komşu fark kullanılır. Uzunluk korunduğu için aynı x ile çizebilirsin.",
+     "solution": "d = gradient(y, h);\n"
+    },
+    {
+     "id": "tur-sonsuz",
+     "type": "script",
+     "title": "Sonsuza kadar integral",
+     "difficulty": "Orta",
+     "subtopic": "integral",
+     "body": "e^(-a·x) fonksiyonunun 0’dan sonsuza kadar integralini `I` değişkenine sayısal olarak hesapla. `a` artı bir sayı, hazır geliyor.",
+     "examples": [
+      {
+       "in": "a = 1;",
+       "out": "I = 1"
+      },
+      {
+       "in": "a = 4;",
+       "out": "I = 0.25"
+      }
+     ],
+     "code": "% a hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "a = 1;",
+       "vars": {
+        "I": "1"
+       }
+      },
+      {
+       "setup": "a = 4;",
+       "vars": {
+        "I": "0.25"
+       }
+      },
+      {
+       "setup": "a = 0.5;",
+       "hidden": true,
+       "vars": {
+        "I": "2"
+       }
+      }
+     ],
+     "hints": [
+      "Üst sınır olarak sonsuz yazılabilir mi?",
+      "`Inf`"
+     ],
+     "why": "`integral` sonsuz uçları kendisi dönüştürür. Cevap 1/a olmalı, elle bildiğin bir sonuçla karşılaştırmak iyi bir sınamadır.",
+     "solution": "I = integral(@(x) exp(-a * x), 0, Inf);\n",
+     "extra": true
+    },
+    {
+     "id": "tur-ortalama",
+     "type": "script",
+     "title": "Fonksiyonun ortalaması",
+     "difficulty": "Orta",
+     "subtopic": "integral",
+     "body": "`f` vektörle çalışan bir fonksiyon. `a` ile `b` arasındaki ortalama değerini `m` değişkenine hesapla: integral / (b - a).",
+     "examples": [
+      {
+       "in": "f = @(x) x .^ 2; a = 0; b = 3;",
+       "out": "m = 3"
+      },
+      {
+       "in": "f = @(x) sin(x); a = 0; b = pi;",
+       "out": "m = 0.63662"
+      }
+     ],
+     "code": "% f, a ve b hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "f = @(x) x .^ 2; a = 0; b = 3;",
+       "vars": {
+        "m": "3"
+       }
+      },
+      {
+       "setup": "f = @(x) sin(x); a = 0; b = pi;",
+       "vars": {
+        "m": "0.636619772367581"
+       }
+      },
+      {
+       "setup": "f = @(x) 1 ./ x; a = 1; b = 2;",
+       "hidden": true,
+       "vars": {
+        "m": "0.693147180559945"
+       }
+      }
+     ],
+     "hints": [
+      "Eğrinin altındaki alanı aynı alana sahip bir dikdörtgene çevir.",
+      "Alanı genişliğe böl."
+     ],
+     "why": "Uçlardaki iki değerin ortalaması yalnızca doğrularda doğru sonuç verir.",
+     "solution": "m = integral(f, a, b) / (b - a);\n",
+     "extra": true
+    },
+    {
+     "id": "tur-rms",
+     "type": "script",
+     "title": "Etkin değer",
+     "difficulty": "Zor",
+     "subtopic": "integral",
+     "body": "`v` bir periyodu `T` olan bir gerilim fonksiyonu, vektörle çalışıyor. Etkin (RMS) değerini `Vrms` değişkenine hesapla: v² fonksiyonunun bir periyottaki ortalamasının karekökü.",
+     "examples": [
+      {
+       "in": "v = @(t) 10 * sin(2 * pi * 50 * t); T = 0.02;",
+       "out": "Vrms = 7.0711"
+      },
+      {
+       "in": "v = @(t) 5 + 0 * t; T = 1;",
+       "out": "Vrms = 5"
+      }
+     ],
+     "code": "% v ve T hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "v = @(t) 10 * sin(2 * pi * 50 * t); T = 0.02;",
+       "vars": {
+        "Vrms": "7.07106781186547"
+       }
+      },
+      {
+       "setup": "v = @(t) 5 + 0 * t; T = 1;",
+       "vars": {
+        "Vrms": "5"
+       }
+      },
+      {
+       "setup": "v = @(t) 2 + 3 * cos(2 * pi * t); T = 1;",
+       "hidden": true,
+       "vars": {
+        "Vrms": "2.91547594742265"
+       }
+      }
+     ],
+     "hints": [
+      "Üç adım: karesi, ortalaması, karekökü.",
+      "Karesinin integralini alırken `@(t) v(t) .^ 2` yaz."
+     ],
+     "why": "Sinüs için sonuç genlik / √2, burada 7.07 V. Şebekedeki 230 V da etkin değerdir, tepe değeri yaklaşık 325 V.",
+     "solution": "Vrms = sqrt(integral(@(t) v(t) .^ 2, 0, T) / T);\n",
+     "extra": true
+    },
+    {
+     "id": "tur-ivme",
+     "type": "script",
+     "title": "Konumdan ivme",
+     "difficulty": "Zor",
+     "subtopic": "Veriden türev",
+     "body": "`h` saniye aralıklarla ölçülen konumlar `x` vektöründe. İç noktalardaki ivmeyi `a` vektörüne hesapla: (x(k+1) - 2x(k) + x(k-1)) / h².",
+     "examples": [
+      {
+       "in": "h = 1; x = [0 1 4 9 16];",
+       "out": "a = [2 2 2]"
+      },
+      {
+       "in": "h = 0.1; x = [0 0.05 0.2 0.45];",
+       "out": "a = [10 10]"
+      }
+     ],
+     "code": "% h ve x hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "h = 1; x = [0 1 4 9 16];",
+       "vars": {
+        "a": "[2 2 2]"
+       }
+      },
+      {
+       "setup": "h = 0.1; x = [0 0.05 0.2 0.45];",
+       "vars": {
+        "a": "[10 10]"
+       }
+      },
+      {
+       "setup": "h = 2; x = [3 3 7 1 1];",
+       "hidden": true,
+       "vars": {
+        "a": "[1 -2.5 1.5]"
+       }
+      }
+     ],
+     "hints": [
+      "Farkın farkı. `diff` iki kez alınabilir.",
+      "`diff(x, 2)` ikinci farkı verir, h’nin karesine böl."
+     ],
+     "why": "İkinci türev gürültüyü çok büyütür. Gerçek ölçümlerde önce yumuşatmak ya da eğri uydurmak gerekir.",
+     "solution": "a = diff(x, 2) / h^2;\n",
+     "extra": true
+    },
+    {
+     "id": "tur-yamuk-elle",
+     "type": "output",
+     "title": "Elle bir yamuk",
+     "difficulty": "Kolay",
+     "subtopic": "trapz",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "x = [0 2 4];\ny = [1 3 5];\ndisp(trapz(x, y))\ndisp(trapz(y))\n",
+     "answer": "12\n6",
+     "hints": [
+      "İlk yamuk: genişlik 2, kenarlar 1 ve 3. Alanı 4.",
+      "İkinci satırda genişlikler 1 sayılıyor."
+     ],
+     "why": "4 + 8 = 12. x verilmeyince aralıklar 1 kabul edilir ve yarısı çıkar. x’i yazmayı unutmak sessiz bir hatadır.",
+     "extra": true
+    },
+    {
+     "id": "tur-iki-egri",
+     "type": "script",
+     "title": "İki eğri arasındaki alan",
+     "difficulty": "Orta",
+     "subtopic": "integral",
+     "body": "`f` ve `g` vektörle çalışıyor, `a` ile `b` arasında f(x) ≥ g(x). Aradaki alanı `A` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "f = @(x) x; g = @(x) x .^ 2; a = 0; b = 1;",
+       "out": "A = 0.16667"
+      },
+      {
+       "in": "f = @(x) 4 - x .^ 2; g = @(x) 0 * x; a = -2; b = 2;",
+       "out": "A = 10.667"
+      }
+     ],
+     "code": "% f, g, a ve b hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "f = @(x) x; g = @(x) x .^ 2; a = 0; b = 1;",
+       "vars": {
+        "A": "0.166666666666667"
+       }
+      },
+      {
+       "setup": "f = @(x) 4 - x .^ 2; g = @(x) 0 * x; a = -2; b = 2;",
+       "vars": {
+        "A": "10.6666666666667"
+       }
+      },
+      {
+       "setup": "f = @(x) exp(x); g = @(x) x - 1; a = 0; b = 2;",
+       "hidden": true,
+       "vars": {
+        "A": "6.38905609893065"
+       }
+      }
+     ],
+     "hints": [
+      "Üstteki eğriden alttakini çıkar.",
+      "`@(x) f(x) - g(x)`"
+     ],
+     "why": "İki integrali ayrı ayrı alıp çıkarmak da aynı sonucu verir.",
+     "solution": "A = integral(@(x) f(x) - g(x), a, b);\n",
+     "extra": true
+    },
+    {
+     "id": "tur-yamuk-hata",
+     "type": "mcq",
+     "title": "Nokta sayısını iki katına çıkarmak",
+     "difficulty": "Orta",
+     "subtopic": "trapz",
+     "body": "Düzgün bir fonksiyonda yamuk kuralının nokta aralığını yarıya indirirsen hata yaklaşık nasıl değişir?",
+     "code": "f = @(x) sin(x);\nx1 = linspace(0, pi, 11);\nx2 = linspace(0, pi, 21);\n",
+     "options": [
+      "Yarıya iner",
+      "Dörtte birine iner",
+      "Değişmez",
+      "Sekizde birine iner"
+     ],
+     "answer": 1,
+     "hints": [
+      "Hata h² ile orantılı.",
+      "(h/2)² = h²/4"
+     ],
+     "why": "Aralığı 10’da birine indirirsen hata 100’de birine iner. `integral` bunu kendisi ayarlar ve gereken yerlerde noktaları sıklaştırır.",
+     "extra": true
+    }
+   ]
+  },
+  {
+   "id": "diferansiyel",
+   "questions": [
+    {
+     "id": "dif-euler-adim",
+     "type": "script",
+     "title": "Bir Euler adımı",
+     "difficulty": "Kolay",
+     "subtopic": "Euler yöntemi",
+     "body": "y’ = -2y + t denklemi için `t0`, `y0` ve adım `h` hazır geliyor. Bir Euler adımı sonraki değeri `y1` değişkenine hesapla: y1 = y0 + h · f(t0, y0).",
+     "examples": [
+      {
+       "in": "t0 = 0; y0 = 1; h = 0.1;",
+       "out": "y1 = 0.8"
+      },
+      {
+       "in": "t0 = 2; y0 = 0; h = 0.5;",
+       "out": "y1 = 1"
+      }
+     ],
+     "code": "% t0, y0 ve h hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "t0 = 0; y0 = 1; h = 0.1;",
+       "vars": {
+        "y1": "0.8"
+       }
+      },
+      {
+       "setup": "t0 = 2; y0 = 0; h = 0.5;",
+       "vars": {
+        "y1": "1"
+       }
+      },
+      {
+       "setup": "t0 = 1; y0 = 3; h = 0.01;",
+       "hidden": true,
+       "vars": {
+        "y1": "2.95"
+       }
+      }
+     ],
+     "hints": [
+      "f(t, y), denklemin sağ tarafı: -2y + t.",
+      "Eğimi hesapla, h ile çarp, y0’a ekle."
+     ],
+     "why": "Euler yöntemi o andaki eğimin adım boyunca değişmediğini varsayar. h küçüldükçe bu varsayım gerçeğe yaklaşır.",
+     "solution": "y1 = y0 + h * (-2 * y0 + t0);\n"
+    },
+    {
+     "id": "dif-euler",
+     "type": "script",
+     "title": "Euler ile soğuma",
+     "difficulty": "Orta",
+     "subtopic": "Euler yöntemi",
+     "body": "T’ = -0.1 · (T - 20), T(0) = `T0`. h = 1 adımla `N` Euler adımı at ve bütün sıcaklıkları başlangıç dahil 1x(N+1) `T` vektörüne koy.",
+     "examples": [
+      {
+       "in": "T0 = 90; N = 3;",
+       "out": "T = [90 83 76.7 71.03]"
+      },
+      {
+       "in": "T0 = 20; N = 2;",
+       "out": "T = [20 20 20]"
+      }
+     ],
+     "code": "% T0 ve N hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "T0 = 90; N = 3;",
+       "vars": {
+        "T": "[90 83 76.7 71.03]"
+       }
+      },
+      {
+       "setup": "T0 = 20; N = 2;",
+       "vars": {
+        "T": "[20 20 20]"
+       }
+      },
+      {
+       "setup": "T0 = 0; N = 20;",
+       "hidden": true,
+       "vars": {
+        "T": "[0 2 3.8 5.42 6.878 8.1902 9.37118 10.434062 11.3906558 12.25159022 13.026431198 13.7237880782 14.35140927038 14.916268343342 15.4246415090078 15.882177358107 16.2939596222963 16.6645636600667 16.99810729406 17.298296564654 17.5684669081886]"
+       }
+      }
+     ],
+     "hints": [
+      "İlk eleman başlangıç değeri.",
+      "T(k+1) = T(k) + h · (-0.1 · (T(k) - 20))"
+     ],
+     "why": "N adım N + 1 nokta demektir. Her adım bir öncekine bağlı olduğu için döngü gerekir.",
+     "solution": "T = zeros(1, N + 1);\nT(1) = T0;\nfor k = 1:N\n    T(k+1) = T(k) - 0.1 * (T(k) - 20);\nend\n"
+    },
+    {
+     "id": "dif-ode45",
+     "type": "script",
+     "title": "İlk ode45",
+     "difficulty": "Kolay",
+     "subtopic": "ode45",
+     "body": "y’ = -`a` · y, y(0) = `y0` denklemini 0’dan `T`’ye kadar `ode45` ile çöz. Son andaki değeri `ys` değişkenine koy.",
+     "examples": [
+      {
+       "in": "a = 1; y0 = 1; T = 2;",
+       "out": "ys = 0.13534"
+      },
+      {
+       "in": "a = 0.5; y0 = 10; T = 4;",
+       "out": "ys = 1.3534"
+      }
+     ],
+     "code": "% a, y0 ve T hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "a = 1; y0 = 1; T = 2;",
+       "vars": {
+        "ys": "0.135335310715315"
+       }
+      },
+      {
+       "setup": "a = 0.5; y0 = 10; T = 4;",
+       "vars": {
+        "ys": "1.35335308673027"
+       }
+      },
+      {
+       "setup": "a = 3; y0 = 2; T = 1;",
+       "hidden": true,
+       "vars": {
+        "ys": "0.0995744351383299"
+       }
+      }
+     ],
+     "tolerance": {
+      "rel": 0.001,
+      "abs": 0.0001
+     },
+     "hints": [
+      "`ode45(f, [başlangıç bitiş], ilk değer)`. f iki girdi almalı: t ve y.",
+      "`@(t, y) -a * y`"
+     ],
+     "why": "Sağ tarafta `t` geçmese de fonksiyonun ilk girdisi `t` olmalı, çünkü `ode45` onu hep iki değerle çağırır. Sonuç yaklaşıktır, burada binde bir hata kabul ediliyor.",
+     "solution": "[t, y] = ode45(@(t, y) -a * y, [0 T], y0);\nys = y(end);\n"
+    },
+    {
+     "id": "dif-girdi-sirasi",
+     "type": "mcq",
+     "title": "Girdilerin sırası",
+     "difficulty": "Kolay",
+     "subtopic": "ode45",
+     "body": "y’ = 3t - y denklemi için `ode45`’e hangi fonksiyon verilir?",
+     "code": "% dy/dt = 3t - y\n",
+     "options": [
+      "`@(y, t) 3*t - y`",
+      "`@(t, y) 3*t - y`",
+      "`@(t) 3*t - y`",
+      "`3*t - y`"
+     ],
+     "answer": 1,
+     "hints": [
+      "`ode45` fonksiyonu f(t, y) diye çağırır.",
+      "İlk girdi her zaman zaman."
+     ],
+     "why": "Girdileri ters yazarsan hata çıkmaz, y ile t yer değiştirmiş başka bir denklem çözülür."
+    },
+    {
+     "id": "dif-rc",
+     "type": "script",
+     "title": "RC devresinin dolması",
+     "difficulty": "Orta",
+     "subtopic": "ode45",
+     "body": "Kondansatör gerilimi v’ = (`E` - v) / (`R` · `C`), v(0) = 0. `ode45` ile 0’dan `T`’ye kadar çöz, son gerilimi `v` değişkenine koy.",
+     "examples": [
+      {
+       "in": "E = 5; R = 1000; C = 1e-3; T = 1;",
+       "out": "v = 3.1606"
+      },
+      {
+       "in": "E = 12; R = 2000; C = 1e-3; T = 3;",
+       "out": "v = 9.3224"
+      }
+     ],
+     "code": "% E, R, C ve T hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "E = 5; R = 1000; C = 1e-3; T = 1;",
+       "vars": {
+        "v": "3.16060278930943"
+       }
+      },
+      {
+       "setup": "E = 12; R = 2000; C = 1e-3; T = 3;",
+       "vars": {
+        "v": "9.32243799786755"
+       }
+      },
+      {
+       "setup": "E = 9; R = 100; C = 1e-2; T = 5;",
+       "hidden": true,
+       "vars": {
+        "v": "8.93935380611183"
+       }
+      }
+     ],
+     "tolerance": {
+      "rel": 0.001,
+      "abs": 0.0001
+     },
+     "hints": [
+      "Başlangıç değeri 0.",
+      "Sağ tarafı `@(t, v) (E - v) / (R * C)` diye yaz."
+     ],
+     "why": "R · C saniye sonunda gerilim E’nin yaklaşık %63’ü olur. Elle bulunan çözüm E(1 - e^(-t/RC)) ile karşılaştırıp yöntemi sınayabilirsin.",
+     "solution": "[t, y] = ode45(@(t, v) (E - v) / (R * C), [0 T], 0);\nv = y(end);\n"
+    },
+    {
+     "id": "dif-anlar",
+     "type": "script",
+     "title": "İstenen anlarda çözüm",
+     "difficulty": "Orta",
+     "subtopic": "ode45",
+     "body": "`f` (t ve y alan bir fonksiyon), `y0` ve `ts` anları hazır geliyor. Çözümü tam bu anlarda isteyerek `ode45` ile çöz ve değerleri 1xn `y` satır vektörüne koy. `ts` en az 3 elemanlı ve 0’dan başlıyor.",
+     "examples": [
+      {
+       "in": "f = @(t, y) -y; y0 = 1; ts = [0 1 2];",
+       "out": "y = [1 0.36788 0.13534]"
+      },
+      {
+       "in": "f = @(t, y) 2 * t; y0 = 5; ts = [0 0.5 1 3];",
+       "out": "y = [5 5.25 6 14]"
+      }
+     ],
+     "code": "% f, y0 ve ts hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "f = @(t, y) -y; y0 = 1; ts = [0 1 2];",
+       "vars": {
+        "y": "[1 0.36787942178838 0.135335310715315]"
+       }
+      },
+      {
+       "setup": "f = @(t, y) 2 * t; y0 = 5; ts = [0 0.5 1 3];",
+       "vars": {
+        "y": "[5 5.25 6 14]"
+       }
+      },
+      {
+       "setup": "f = @(t, y) y * (1 - y); y0 = 0.1; ts = 0:5;",
+       "hidden": true,
+       "vars": {
+        "y": "[0.1 0.231969298059809 0.450853634748744 0.690568144040808 0.858486653679327 0.942825694483362]"
+       }
+      }
+     ],
+     "tolerance": {
+      "rel": 0.001,
+      "abs": 0.0001
+     },
+     "hints": [
+      "İkinci girdi iki elemandan uzun olursa `ode45` ne yapar?",
+      "Sonuç sütun gelir, satıra çevir."
+     ],
+     "why": "İki elemanlı aralıkta anları `ode45` kendisi seçer. Üç ve daha fazla eleman verirsen sonuç yalnızca o anlarda döner, adımlar içeride yine kendiliğinden ayarlanır.",
+     "solution": "[t, s] = ode45(f, ts, y0);\ny = s';\n"
+    },
+    {
+     "id": "dif-ikinci",
+     "type": "script",
+     "title": "İkinci mertebeden sisteme",
+     "difficulty": "Zor",
+     "subtopic": "İkinci mertebe",
+     "body": "Yay-kütle sistemi: x’’ = -`k` / `m` · x, x(0) = `x0`, x’(0) = 0. u = [x; x’] seçip `ode45` ile 0’dan `T`’ye kadar çöz. Son andaki konumu `x` değişkenine koy. Ayar olarak `odeset('RelTol', 1e-8, 'AbsTol', 1e-8)` kullan.",
+     "examples": [
+      {
+       "in": "k = 4; m = 1; x0 = 1; T = 1;",
+       "out": "x = -0.41615"
+      },
+      {
+       "in": "k = 9; m = 4; x0 = 0.5; T = 2;",
+       "out": "x = -0.495"
+      }
+     ],
+     "code": "% k, m, x0 ve T hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "k = 4; m = 1; x0 = 1; T = 1;",
+       "vars": {
+        "x": "-0.416146835937952"
+       }
+      },
+      {
+       "setup": "k = 9; m = 4; x0 = 0.5; T = 2;",
+       "vars": {
+        "x": "-0.494996245032613"
+       }
+      },
+      {
+       "setup": "k = 1; m = 1; x0 = -2; T = 3;",
+       "hidden": true,
+       "vars": {
+        "x": "1.97998498866732"
+       }
+      }
+     ],
+     "tolerance": {
+      "rel": 0.001,
+      "abs": 0.0001
+     },
+     "hints": [
+      "u(1) konum, u(2) hız. u(1)’in türevi ne?",
+      "`[u(2); -k / m * u(1)]` sütun vektörü olmalı."
+     ],
+     "why": "İkinci mertebeden bir denklem, iki tane birinci mertebeden denkleme dönüşür. `u`’nun her satırı bir an, ilk sütunu konum, ikincisi hızdır.",
+     "solution": "ayar = odeset('RelTol', 1e-8, 'AbsTol', 1e-8);\n[t, u] = ode45(@(t, u) [u(2); -k / m * u(1)], [0 T], [x0; 0], ayar);\nx = u(end, 1);\n"
+    },
+    {
+     "id": "dif-boyut",
+     "type": "output",
+     "title": "Çözümün boyutu",
+     "difficulty": "Orta",
+     "subtopic": "İkinci mertebe",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "[t, u] = ode45(@(t, u) [u(2); -u(1)], [0 1 2 3], [1; 0]);\ndisp(size(t))\ndisp(size(u))\n",
+     "answer": "4 1\n4 2",
+     "hints": [
+      "Dört an istendi.",
+      "İki bilinmeyen var: konum ve hız."
+     ],
+     "why": "Satırlar anlar, sütunlar bilinmeyenlerdir. Konumu çizmek için `plot(t, u(:, 1))` yazılır."
+    },
+    {
+     "id": "dif-isaret",
+     "type": "fix",
+     "title": "Durmadan uzaklaşan sarkaç",
+     "difficulty": "Orta",
+     "subtopic": "İkinci mertebe",
+     "body": "Denklem x’’ = -x, x(0) = 0, x’(0) = 1. Çözüm -1 ile 1 arasında salınmalı ama betikte konum sürekli büyüyor. Düzelt. Son konum `x` içinde olmalı.",
+     "examples": [
+      {
+       "in": "T = 1;",
+       "out": "x = 0.84147"
+      }
+     ],
+     "code": "% T hazır geliyor\n[t, u] = ode45(@(t, u) [u(2); u(1)], [0 T], [0; 1]);\nx = u(end, 1);\n",
+     "tests": [
+      {
+       "setup": "T = 1;",
+       "vars": {
+        "x": "0.84147098293708"
+       }
+      },
+      {
+       "setup": "T = 2;",
+       "hidden": true,
+       "vars": {
+        "x": "0.909297279245727"
+       }
+      }
+     ],
+     "tolerance": {
+      "rel": 0.001,
+      "abs": 0.0001
+     },
+     "hints": [
+      "İkinci satır x’’ için ne diyor? Denklemle karşılaştır.",
+      "u(1) konumun kendisi, işareti eksi olmalı."
+     ],
+     "why": "x’’ = +x denkleminin çözümü üstel büyür. İşaret hatası ileti vermez, çözümün nasıl davranması gerektiğini bilmek bu yüzden önemli.",
+     "solution": "[t, u] = ode45(@(t, u) [u(2); -u(1)], [0 T], [0; 1]);\nx = u(end, 1);\n"
+    },
+    {
+     "id": "dif-adim-yari",
+     "type": "truefalse",
+     "title": "Adımı yarıya indirmek",
+     "difficulty": "Orta",
+     "subtopic": "Doğruluk",
+     "body": "Euler yönteminde adımı yarıya indirince hata yaklaşık yarıya iner.",
+     "code": "% y' = -y, y(0) = 1, t = 1\n",
+     "answer": 0,
+     "hints": [
+      "Euler birinci mertebeden bir yöntemdir.",
+      "Hata h ile mi, h² ile mi orantılı?"
+     ],
+     "why": "Hata h ile orantılıdır. Bir basamak daha doğruluk için 10 kat fazla adım gerekir, bu yüzden `ode45` gibi yöntemler kullanılır."
+    },
+    {
+     "id": "dif-ne-zaman",
+     "type": "script",
+     "title": "Ne zaman ulaşır?",
+     "difficulty": "Zor",
+     "subtopic": "Çözümü kullanmak",
+     "body": "Depodaki su yüksekliği h’ = -`k` · √h, h(0) = `h0`. `ts = linspace(0, 20, 2001)` anlarında çözüp yüksekliğin ilk kez `esik` altına indiği anı `t1` değişkenine koy. Bu anın 20’den önce olduğu biliniyor.",
+     "examples": [
+      {
+       "in": "k = 0.2; h0 = 4; esik = 1;",
+       "out": "t1 = 10"
+      },
+      {
+       "in": "k = 0.1; h0 = 1; esik = 0.5;",
+       "out": "t1 = 5.86"
+      }
+     ],
+     "code": "% k, h0 ve esik hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "k = 0.2; h0 = 4; esik = 1;",
+       "vars": {
+        "t1": "10"
+       }
+      },
+      {
+       "setup": "k = 0.1; h0 = 1; esik = 0.5;",
+       "vars": {
+        "t1": "5.86"
+       }
+      },
+      {
+       "setup": "k = 0.5; h0 = 9; esik = 2;",
+       "hidden": true,
+       "vars": {
+        "t1": "6.35"
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 0.0201,
+      "rel": 0
+     },
+     "hints": [
+      "Yükseklik eksiye düşerse √ karmaşık olur, `max(h, 0)` ile koru.",
+      "`find(h < esik, 1)` ilk uyan sırayı verir."
+     ],
+     "why": "Çözüm bir vektör olduğu için mantıksal dizi ve `find` burada da işe yarar. Bulunan an ızgara aralığı kadar (0.01 s) yaklaşıktır.",
+     "solution": "ts = linspace(0, 20, 2001);\n[t, h] = ode45(@(t, h) -k * sqrt(max(h, 0)), ts, h0);\nn = find(h < esik, 1);\nt1 = t(n);\n"
+    },
+    {
+     "id": "dif-nufus",
+     "type": "script",
+     "title": "Sınırlı büyüme",
+     "difficulty": "Orta",
+     "subtopic": "ode45",
+     "body": "Nüfus modeli: N’ = `r` · N · (1 - N / `K`), N(0) = `N0`. 0’dan `T`’ye çöz, sondaki nüfusu `N` değişkenine koy.",
+     "examples": [
+      {
+       "in": "r = 1; K = 100; N0 = 10; T = 2;",
+       "out": "N = 45.085"
+      },
+      {
+       "in": "r = 0.5; K = 50; N0 = 50; T = 5;",
+       "out": "N = 50"
+      }
+     ],
+     "code": "% r, K, N0 ve T hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "r = 1; K = 100; N0 = 10; T = 2;",
+       "vars": {
+        "N": "45.0853066237691"
+       }
+      },
+      {
+       "setup": "r = 0.5; K = 50; N0 = 50; T = 5;",
+       "vars": {
+        "N": "50"
+       }
+      },
+      {
+       "setup": "r = 2; K = 10; N0 = 1; T = 3;",
+       "hidden": true,
+       "vars": {
+        "N": "9.78177888099544"
+       }
+      }
+     ],
+     "tolerance": {
+      "rel": 0.001,
+      "abs": 0.0001
+     },
+     "hints": [
+      "Sağ tarafı bir anonim fonksiyona yaz.",
+      "`@(t, N) r * N * (1 - N / K)`"
+     ],
+     "why": "N küçükken büyüme üsteldir, K’ye yaklaştıkça yavaşlar. N0 = K ise nüfus hiç değişmez, ikinci test bunu sınar.",
+     "solution": "[t, y] = ode45(@(t, N) r * N * (1 - N / K), [0 T], N0);\nN = y(end);\n",
+     "extra": true
+    },
+    {
+     "id": "dif-euler-fonk",
+     "type": "function",
+     "title": "Genel Euler fonksiyonu",
+     "difficulty": "Zor",
+     "subtopic": "Euler yöntemi",
+     "body": "`euler(f, t, y0)` fonksiyonu, `t` satır vektöründeki anlarda Euler yöntemiyle çözümü 1xn `y` vektörü olarak versin. Adımlar eşit olmayabilir. f(t, y) biçiminde çağrılır.",
+     "examples": [
+      {
+       "in": "y = euler(@(t, y) -y, [0 0.5 1], 8);",
+       "out": "y = [8 4 2]"
+      },
+      {
+       "in": "y = euler(@(t, y) t, 0:3, 0);",
+       "out": "y = [0 0 1 3]"
+      }
+     ],
+     "code": "function y = euler(f, t, y0)\n    % Kodunu buraya yaz\n    \nend\n",
+     "cursor": {
+      "line": 3,
+      "column": 5
+     },
+     "func": "euler",
+     "tests": [
+      {
+       "call": "y = euler(@(t, y) -y, [0 0.5 1], 8);",
+       "vars": {
+        "y": "[8 4 2]"
+       }
+      },
+      {
+       "call": "y = euler(@(t, y) t, 0:3, 0);",
+       "vars": {
+        "y": "[0 0 1 3]"
+       }
+      },
+      {
+       "call": "y = euler(@(t, y) y + t, [0 1 1.5 3], 1);",
+       "hidden": true,
+       "vars": {
+        "y": "[1 2 3.5 11]"
+       }
+      }
+     ],
+     "hints": [
+      "Adım büyüklüğü her turda t(k+1) - t(k).",
+      "Döngü n - 1 kez döner."
+     ],
+     "why": "Adımı zaman vektöründen almak, fonksiyonu her aralıkla kullanılabilir yapar.",
+     "solution": "function y = euler(f, t, y0)\n    n = numel(t);\n    y = zeros(1, n);\n    y(1) = y0;\n    for k = 1:n-1\n        y(k+1) = y(k) + (t(k+1) - t(k)) * f(t(k), y(k));\n    end\nend\n",
+     "extra": true
+    },
+    {
+     "id": "dif-kararsiz",
+     "type": "read",
+     "title": "Büyük adımda ne olur?",
+     "difficulty": "Zor",
+     "subtopic": "Doğruluk",
+     "body": "y’ = -10y, y(0) = 1 denklemi h = 0.3 adımla Euler yöntemiyle çözülüyor. Değerler nasıl ilerler?",
+     "code": "y = 1;\nh = 0.3;\nfor k = 1:4\n    y = y + h * (-10 * y);\nend\n",
+     "options": [
+      "Yavaşça 0’a iner",
+      "İşaret değiştirerek büyür",
+      "1’de sabit kalır",
+      "Hemen 0 olur"
+     ],
+     "answer": 1,
+     "hints": [
+      "Her adımda y kaçla çarpılıyor? 1 - 10h",
+      "1 - 3 = -2"
+     ],
+     "why": "Gerçek çözüm hızla söner, ama adım çok büyük olduğu için sayısal çözüm her adımda -2 ile çarpılıp patlar. h < 0.2 olmalı.",
+     "extra": true
+    },
+    {
+     "id": "dif-serbest",
+     "type": "script",
+     "title": "Hava dirençli düşüş",
+     "difficulty": "Orta",
+     "subtopic": "ode45",
+     "body": "Bir paraşütçünün hızı v’ = 9.81 - `c` · v², v(0) = 0. `T` saniye sonraki hızını `v` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "c = 0.005; T = 3;",
+       "out": "v = 25.748"
+      },
+      {
+       "in": "c = 0.3; T = 10;",
+       "out": "v = 5.7179"
+      }
+     ],
+     "code": "% c ve T hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "c = 0.005; T = 3;",
+       "vars": {
+        "v": "25.7481722211773"
+       }
+      },
+      {
+       "setup": "c = 0.3; T = 10;",
+       "vars": {
+        "v": "5.71790949517981"
+       }
+      },
+      {
+       "setup": "c = 0.01; T = 8;",
+       "hidden": true,
+       "vars": {
+        "v": "30.9063567364369"
+       }
+      }
+     ],
+     "tolerance": {
+      "rel": 0.001,
+      "abs": 0.0001
+     },
+     "hints": [
+      "Aşağı yön artı. Direnç hızın karesiyle artıyor.",
+      "`@(t, v) 9.81 - c * v ^ 2`"
+     ],
+     "why": "Hız arttıkça direnç ağırlığa yaklaşır ve ivme sıfıra iner. Limit hız √(9.81 / c).",
+     "solution": "[t, y] = ode45(@(t, v) 9.81 - c * v ^ 2, [0 T], 0);\nv = y(end);\n",
+     "extra": true
+    },
+    {
+     "id": "dif-ciz",
+     "type": "plot",
+     "title": "Çözümü çiz",
+     "difficulty": "Orta",
+     "subtopic": "Çözümü kullanmak",
+     "body": "y’ = -0.5y, y(0) = 4 denklemini `ts = 0:0.5:6` anlarında çöz ve y’yi t’ye göre çiz. Yatay eksenin adı `t`, dikeyin `y` olsun.",
+     "code": "% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 2,
+      "column": 1
+     },
+     "tests": [
+      {
+       "figure": {
+        "xlabel": "t",
+        "ylabel": "y",
+        "items": [
+         {
+          "x": "0:0.5:6",
+          "y": "4 * exp(-0.5 * (0:0.5:6))"
+         }
+        ]
+       }
+      }
+     ],
+     "tolerance": {
+      "rel": 0.001,
+      "abs": 0.0001
+     },
+     "hints": [
+      "`ode45`’e bütün anları ver.",
+      "`plot(t, y)` yeter, ikisi de sütun gelir."
+     ],
+     "why": "Çözüm eğrisine bakmak, tek bir son değerden daha çok şey söyler. Beklediğin gibi sönüyor mu?",
+     "solution": "ts = 0:0.5:6;\nayar = odeset('RelTol', 1e-8, 'AbsTol', 1e-8);\n[t, y] = ode45(@(t, y) -0.5 * y, ts, 4, ayar);\nplot(t, y)\nxlabel('t')\nylabel('y')\n",
+     "extra": true
+    },
+    {
+     "id": "dif-iki-depo",
+     "type": "script",
+     "title": "Birbirine bağlı iki depo",
+     "difficulty": "Zor",
+     "subtopic": "İkinci mertebe",
+     "body": "İki deponun su yüksekliği h1 ve h2: h1’ = -`a` · (h1 - h2), h2’ = `a` · (h1 - h2). Başlangıç yükseklikleri `b` sütun vektöründe. `T` anındaki yükseklikleri 1x2 `h` satır vektörüne koy.",
+     "examples": [
+      {
+       "in": "a = 0.5; b = [10; 0]; T = 1;",
+       "out": "h = [6.8394 3.1606]"
+      },
+      {
+       "in": "a = 1; b = [3; 3]; T = 2;",
+       "out": "h = [3 3]"
+      }
+     ],
+     "code": "% a, b ve T hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "a = 0.5; b = [10; 0]; T = 1;",
+       "vars": {
+        "h": "[6.83939721135575 3.16060278864424]"
+       }
+      },
+      {
+       "setup": "a = 1; b = [3; 3]; T = 2;",
+       "vars": {
+        "h": "[3 3]"
+       }
+      },
+      {
+       "setup": "a = 0.2; b = [1; 7]; T = 4;",
+       "hidden": true,
+       "vars": {
+        "h": "[3.39431041800606 4.60568958199394]"
+       }
+      }
+     ],
+     "tolerance": {
+      "rel": 0.001,
+      "abs": 0.0001
+     },
+     "hints": [
+      "Bilinmeyenler u(1) ve u(2). İki türevi sütun vektörü olarak yaz.",
+      "Son satırın tamamı `u(end, :)`."
+     ],
+     "why": "Toplam su değişmez, yükseklikler ortalamada buluşur. Bir büyüklüğün korunduğunu bilmek, çözümü sınamanın kolay bir yoludur.",
+     "solution": "[t, u] = ode45(@(t, u) [-a * (u(1) - u(2)); a * (u(1) - u(2))], [0 T], b);\nh = u(end, :);\n",
+     "extra": true
+    },
+    {
+     "id": "dif-hazirla",
+     "type": "mcq",
+     "title": "Hangi sistem?",
+     "difficulty": "Orta",
+     "subtopic": "İkinci mertebe",
+     "body": "x’’ + 2x’ + 5x = 0 denklemi u(1) = x, u(2) = x’ ile yazılıyor. Hangisi doğru?",
+     "code": "% x'' + 2x' + 5x = 0\n",
+     "options": [
+      "`[u(2); -2*u(1) - 5*u(2)]`",
+      "`[u(2); -5*u(1) - 2*u(2)]`",
+      "`[u(1); 5*u(1) + 2*u(2)]`",
+      "`[-5*u(1); -2*u(2)]`"
+     ],
+     "answer": 1,
+     "hints": [
+      "x’’ yalnız bırakılınca: x’’ = -5x - 2x’",
+      "x = u(1), x’ = u(2)"
+     ],
+     "why": "İlk satır her zaman x’ = u(2). İkinci satır x’’ için bulduğun ifadedir.",
+     "extra": true
+    }
+   ]
+  },
+  {
+   "id": "istatistik",
+   "questions": [
+    {
+     "id": "ist-uclu",
+     "type": "script",
+     "title": "Ortalama ve ortanca",
+     "difficulty": "Kolay",
+     "subtopic": "Merkez ölçüleri",
+     "body": "`v` hazır geliyor. Ortalamasını `ort`, ortancasını (medyan) `med` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "v = [2 3 4 100];",
+       "out": "ort = 27.25\nmed = 3.5"
+      },
+      {
+       "in": "v = [5 1 3];",
+       "out": "ort = 3\nmed = 3"
+      }
+     ],
+     "code": "% v hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "v = [2 3 4 100];",
+       "vars": {
+        "ort": "27.25",
+        "med": "3.5"
+       }
+      },
+      {
+       "setup": "v = [5 1 3];",
+       "vars": {
+        "ort": "3",
+        "med": "3"
+       }
+      },
+      {
+       "setup": "v = [7 7 8 9 1 2];",
+       "hidden": true,
+       "vars": {
+        "ort": "5.66666666666667",
+        "med": "7"
+       }
+      }
+     ],
+     "hints": [
+      "İkisinin de hazır fonksiyonu var.",
+      "`mean` ve `median`"
+     ],
+     "why": "Tek bir aykırı değer (100) ortalamayı 27.25’e çekiyor, ortanca 3.5’te kalıyor. Aykırı değer şüphesi varsa ikisini karşılaştır.",
+     "solution": "ort = mean(v);\nmed = median(v);\n"
+    },
+    {
+     "id": "ist-std",
+     "type": "script",
+     "title": "Ölçüm belirsizliği",
+     "difficulty": "Kolay",
+     "subtopic": "Yayılım",
+     "body": "`v` aynı büyüklüğün tekrarlı ölçümleri. Standart sapmasını `s`, ortalamanın belirsizliğini (s / √n) `u` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "v = [9.8 9.9 9.7 9.8];",
+       "out": "s = 0.08165\nu = 0.040825"
+      },
+      {
+       "in": "v = [1 2 3 4 5];",
+       "out": "s = 1.5811\nu = 0.70711"
+      }
+     ],
+     "code": "% v hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "v = [9.8 9.9 9.7 9.8];",
+       "vars": {
+        "s": "0.081649658092773",
+        "u": "0.0408248290463865"
+       }
+      },
+      {
+       "setup": "v = [1 2 3 4 5];",
+       "vars": {
+        "s": "1.58113883008419",
+        "u": "0.707106781186548"
+       }
+      },
+      {
+       "setup": "v = [100 102 98 101 99 100];",
+       "hidden": true,
+       "vars": {
+        "s": "1.4142135623731",
+        "u": "0.577350269189626"
+       }
+      }
+     ],
+     "hints": [
+      "`std` örneklemin standart sapmasını verir.",
+      "Ölçüm sayısının karekökü ile böl."
+     ],
+     "why": "`std` n - 1’e böler, bu tekrarlı ölçümler için doğru olandır. Ölçüm sayısını 4 katına çıkarmak belirsizliği yarıya indirir.",
+     "solution": "s = std(v);\nu = s / sqrt(numel(v));\n"
+    },
+    {
+     "id": "ist-var",
+     "type": "output",
+     "title": "Varyans ile standart sapma",
+     "difficulty": "Kolay",
+     "subtopic": "Yayılım",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "v = [1 3 5];\ndisp(var(v))\ndisp(std(v))\n",
+     "answer": "4\n2",
+     "hints": [
+      "Ortalama 3, farkların kareleri 4, 0, 4.",
+      "Toplam 8, bölen n - 1 = 2."
+     ],
+     "why": "Varyans 8 / 2 = 4, standart sapma onun karekökü. Standart sapma veriyle aynı birimdedir, varyans ise birimin karesindedir."
+    },
+    {
+     "id": "ist-hangi-merkez",
+     "type": "mcq",
+     "title": "Ortalama mı, ortanca mı?",
+     "difficulty": "Kolay",
+     "subtopic": "Merkez ölçüleri",
+     "body": "Bir sokaktaki 20 evin fiyatından biri diğerlerinin 50 katı. Tipik fiyatı hangisi daha iyi anlatır?",
+     "code": "f = [2 * ones(1, 19), 100];\n",
+     "options": [
+      "`mean(f)`",
+      "`median(f)`",
+      "`max(f)`",
+      "`sum(f)`"
+     ],
+     "answer": 1,
+     "hints": [
+      "Tek bir ev ortalamayı ne kadar oynatır?",
+      "Sıraya dizince ortadaki değer değişir mi?"
+     ],
+     "why": "Ortalama 6.9 çıkar, sokakta o fiyata tek bir ev yok. Ortanca 2’dir ve aykırı değerden etkilenmez."
+    },
+    {
+     "id": "ist-sirala",
+     "type": "script",
+     "title": "İkinci diziyi birlikte sırala",
+     "difficulty": "Orta",
+     "subtopic": "Sıralama",
+     "body": "`ad` hücre dizisi ve `puan` vektörü aynı sırada. Puanı en yüksekten en düşüğe sırala: `p` sıralı puanlar, `a` aynı sıradaki adlar olsun. Puanların hepsi farklı.",
+     "examples": [
+      {
+       "in": "ad = {'Ece', 'Can', 'Su'}; puan = [70 95 82];",
+       "out": "p = [95 82 70]\na = {'Can', 'Su', 'Ece'}"
+      }
+     ],
+     "code": "% ad ve puan hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "ad = {'Ece', 'Can', 'Su'}; puan = [70 95 82];",
+       "vars": {
+        "p": "[95 82 70]",
+        "a": "{'Can', 'Su', 'Ece'}"
+       }
+      },
+      {
+       "setup": "ad = {'x', 'y'}; puan = [1 2];",
+       "hidden": true,
+       "vars": {
+        "p": "[2 1]",
+        "a": "{'y', 'x'}"
+       }
+      }
+     ],
+     "hints": [
+      "Azalan sıra için `'descend'`.",
+      "`sort` ikinci sonuç olarak eski yerleri verir. Onu adlara indeks olarak uygula."
+     ],
+     "why": "İki diziyi ayrı ayrı sıralarsan eşleşme bozulur. Sıra numaralarını (`k`) birinden alıp ötekine uygulamak gerekir.",
+     "solution": "[p, k] = sort(puan, 'descend');\na = ad(k);\n"
+    },
+    {
+     "id": "ist-sutun",
+     "type": "script",
+     "title": "Sensör karşılaştırması",
+     "difficulty": "Orta",
+     "subtopic": "Sütun istatistikleri",
+     "body": "`A` matrisinin her sütunu bir sensörün ölçümleri. Standart sapması en küçük olan sensörün sütun numarasını `k` değişkenine koy.",
+     "examples": [
+      {
+       "in": "A = [1 10 5; 3 10.1 6; 5 9.9 4];",
+       "out": "k = 2"
+      },
+      {
+       "in": "A = [1 1; 2 9];",
+       "out": "k = 1"
+      }
+     ],
+     "code": "% A hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "A = [1 10 5; 3 10.1 6; 5 9.9 4];",
+       "vars": {
+        "k": "2"
+       }
+      },
+      {
+       "setup": "A = [1 1; 2 9];",
+       "vars": {
+        "k": "1"
+       }
+      },
+      {
+       "setup": "A = [4 0; 4.5 0.2; 3.5 0.1; 4 0.1];",
+       "hidden": true,
+       "vars": {
+        "k": "2"
+       }
+      }
+     ],
+     "hints": [
+      "`std(A)` kaç sayı verir?",
+      "`min` ikinci sonuç olarak yeri verir."
+     ],
+     "why": "`std`, `mean` gibi sütun sütun çalışır. En küçük sapma en kararlı sensör demektir.",
+     "solution": "[s, k] = min(std(A));\n"
+    },
+    {
+     "id": "ist-zar",
+     "type": "script",
+     "title": "Rastgele zar",
+     "difficulty": "Kolay",
+     "subtopic": "Rastgele sayılar",
+     "body": "1xN boyutunda, 1 ile 6 arasında rastgele tam sayılardan oluşan `z` vektörünü oluştur. `N` hazır geliyor. Test; boyutu, bütün değerlerin tam sayı olduğunu ve 1 ile 6’nın ikisinin de göründüğünü `ok` ile kontrol eder, `ok` satırını silme.",
+     "examples": [
+      {
+       "in": "N = 500;",
+       "out": "ok = true"
+      }
+     ],
+     "code": "% N hazır geliyor\nz = [];\n\nok = isequal(size(z), [1 N]) && all(z == round(z)) && min(z) == 1 && max(z) == 6;\n",
+     "tests": [
+      {
+       "setup": "N = 500;",
+       "vars": {
+        "ok": "true"
+       }
+      },
+      {
+       "setup": "N = 1000;",
+       "hidden": true,
+       "vars": {
+        "ok": "true"
+       }
+      }
+     ],
+     "hints": [
+      "Tam sayı üreten fonksiyon `randi`.",
+      "`randi(en büyük, satır, sütun)`"
+     ],
+     "why": "`rand` 0 ile 1 arasında kesirli sayılar verir. Rastgele sonuçlar değerle değil, özellikleriyle sınanır.",
+     "solution": "z = randi(6, 1, N);\nok = isequal(size(z), [1 N]) && all(z == round(z)) && min(z) == 1 && max(z) == 6;\n"
+    },
+    {
+     "id": "ist-monte",
+     "type": "script",
+     "title": "Rastgele noktalarla pi",
+     "difficulty": "Zor",
+     "subtopic": "Benzetim",
+     "body": "`N` noktayı birim karede (x ve y 0 ile 1 arasında) rastgele seç. Çeyrek dairenin (x² + y² ≤ 1) içine düşenlerin oranını 4 ile çarparak `p` değişkenine koy. Test, sonucun pi’ye 0.05’ten yakın olmasına bakar.",
+     "code": "% N hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "N = 100000;",
+       "vars": {
+        "p": "3.14556"
+       }
+      },
+      {
+       "setup": "N = 200000;",
+       "hidden": true,
+       "vars": {
+        "p": "3.14454"
+       }
+      }
+     ],
+     "tolerance": {
+      "abs": 0.05,
+      "rel": 0
+     },
+     "hints": [
+      "Daire içinde olma koşulu mantıksal bir dizi verir.",
+      "Oran, mantıksal dizinin ortalamasıdır."
+     ],
+     "why": "Alan oranı pi/4 olduğu için noktaların oranı da ona yaklaşır. Hata √N ile azalır: bir basamak daha için 100 kat fazla nokta gerekir.",
+     "solution": "x = rand(1, N);\ny = rand(1, N);\np = 4 * mean(x .^ 2 + y .^ 2 <= 1);\n"
+    },
+    {
+     "id": "ist-korelasyon",
+     "type": "read",
+     "title": "İlişki ne kadar güçlü?",
+     "difficulty": "Orta",
+     "subtopic": "İlişki ölçmek",
+     "body": "`r` ne olur?",
+     "code": "x = 1:10;\ny = 7 - 2 * x;\nR = corrcoef(x, y);\nr = R(1, 2);\n",
+     "options": [
+      "1",
+      "-1",
+      "0",
+      "-2"
+     ],
+     "answer": 1,
+     "hints": [
+      "Bütün noktalar tam bir doğru üzerinde mi?",
+      "Eğim eksi. Katsayı eğimi mi, uyumu mu ölçer?"
+     ],
+     "why": "Noktalar azalan bir doğru üzerinde olduğu için korelasyon -1. Eğimin büyüklüğü sonucu etkilemez."
+    },
+    {
+     "id": "ist-aykiri",
+     "type": "script",
+     "title": "Aykırı ölçümleri at",
+     "difficulty": "Zor",
+     "subtopic": "Yayılım",
+     "body": "`v` hazır geliyor. Ortalamadan uzaklığı 2 standart sapmadan fazla olan ölçümleri at, kalanları sırasını bozmadan `g` vektörüne, kalanların ortalamasını `m` değişkenine koy.",
+     "examples": [
+      {
+       "in": "v = [10 11 9 10 12 10 9 11 40];",
+       "out": "g = [10 11 9 10 12 10 9 11]\nm = 10.25"
+      },
+      {
+       "in": "v = [1 2 3];",
+       "out": "g = [1 2 3]\nm = 2"
+      }
+     ],
+     "code": "% v hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "v = [10 11 9 10 12 10 9 11 40];",
+       "vars": {
+        "g": "[10 11 9 10 12 10 9 11]",
+        "m": "10.25"
+       }
+      },
+      {
+       "setup": "v = [1 2 3];",
+       "vars": {
+        "g": "[1 2 3]",
+        "m": "2"
+       }
+      },
+      {
+       "setup": "v = [-50 4 5 6 5 4 5 6 5 5];",
+       "hidden": true,
+       "vars": {
+        "g": "[4 5 6 5 4 5 6 5 5]",
+        "m": "5"
+       }
+      }
+     ],
+     "hints": [
+      "Uzaklığın mutlak değeri ile 2 · std karşılaştırılır.",
+      "Mantıksal indeksle kalanları seç."
+     ],
+     "why": "Sınır, bütün verinin ortalaması ve sapmasıyla hesaplanır. Aykırı değer atmak bir karardır, raporda mutlaka yazılmalıdır.",
+     "solution": "g = v(abs(v - mean(v)) <= 2 * std(v));\nm = mean(g);\n"
+    },
+    {
+     "id": "ist-rand-aralik",
+     "type": "truefalse",
+     "title": "rand ile aralık",
+     "difficulty": "Kolay",
+     "subtopic": "Rastgele sayılar",
+     "body": "`5 + 3 * rand(1, 1000)` ile üretilen sayılar 5 ile 8 arasındadır.",
+     "code": "x = 5 + 3 * rand(1, 1000);\n",
+     "answer": 0,
+     "hints": [
+      "`rand` 0 ile 1 arası verir. 3 ile çarpınca aralık ne olur?",
+      "Sonra 5 eklenince?"
+     ],
+     "why": "Kalıp: `a + (b - a) * rand(1, n)` a ile b arasında üretir."
+    },
+    {
+     "id": "ist-mod",
+     "type": "script",
+     "title": "En sık görülen",
+     "difficulty": "Kolay",
+     "subtopic": "Merkez ölçüleri",
+     "body": "`v` hazır geliyor. En sık geçen değeri `m`, kaç kez geçtiğini `n` değişkenine koy. Eşitlikte küçük olanı al.",
+     "examples": [
+      {
+       "in": "v = [3 1 3 2 3];",
+       "out": "m = 3\nn = 3"
+      },
+      {
+       "in": "v = [5 5 2 2];",
+       "out": "m = 2\nn = 2"
+      }
+     ],
+     "code": "% v hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "v = [3 1 3 2 3];",
+       "vars": {
+        "m": "3",
+        "n": "3"
+       }
+      },
+      {
+       "setup": "v = [5 5 2 2];",
+       "vars": {
+        "m": "2",
+        "n": "2"
+       }
+      },
+      {
+       "setup": "v = 9;",
+       "hidden": true,
+       "vars": {
+        "m": "9",
+        "n": "1"
+       }
+      }
+     ],
+     "hints": [
+      "En sık değeri veren fonksiyon `mode`.",
+      "Kaç kez geçtiğini mantıksal diziyle say."
+     ],
+     "why": "`mode` eşitlikte en küçüğü verir. Kesirli ölçümlerde anlamlı değildir, çünkü aynı değer nadiren iki kez çıkar.",
+     "solution": "m = mode(v);\nn = sum(v == m);\n",
+     "targets": [
+      {
+       "site": "MATLAB Cody",
+       "name": "Which values occur exactly three times?",
+       "level": "İngilizce",
+       "url": "https://www.mathworks.com/matlabcentral/cody/problems/39-which-values-occur-exactly-three-times"
+      }
+     ],
+     "extra": true
+    },
+    {
+     "id": "ist-hist",
+     "type": "script",
+     "title": "Aralıklara göre say",
+     "difficulty": "Orta",
+     "subtopic": "Dağılım",
+     "body": "`v` 0 ile 100 arasında puanlar (100 hariç). 10’luk aralıklara göre kaç puan düştüğünü 1x10 `n` vektörüne hesapla: n(1) 0-9.99, n(2) 10-19.99...",
+     "examples": [
+      {
+       "in": "v = [5 12 18 55 99.5 50];",
+       "out": "n = [1 2 0 0 0 2 0 0 0 1]"
+      }
+     ],
+     "code": "% v hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "v = [5 12 18 55 99.5 50];",
+       "vars": {
+        "n": "[1 2 0 0 0 2 0 0 0 1]"
+       }
+      },
+      {
+       "setup": "v = [0 10 20 30 30 30];",
+       "hidden": true,
+       "vars": {
+        "n": "[1 1 1 3 0 0 0 0 0 0]"
+       }
+      }
+     ],
+     "hints": [
+      "k. aralığın alt ve üst sınırı ne?",
+      "Alt sınır dahil, üst sınır hariç: `v >= 10*(k-1) & v < 10*k`."
+     ],
+     "why": "`hist(v, 5:10:95)` benzer bir sayım yapar ve sonuç almazsan grafiğini çizer. Sınırların hangi aralığa ait olduğuna karar vermek önemlidir.",
+     "solution": "n = zeros(1, 10);\nfor k = 1:10\n    n(k) = sum(v >= 10 * (k - 1) & v < 10 * k);\nend\n",
+     "extra": true
+    },
+    {
+     "id": "ist-hareketli",
+     "type": "script",
+     "title": "Gürültüyü yumuşat",
+     "difficulty": "Zor",
+     "subtopic": "Dağılım",
+     "body": "`v` ve tek sayı `w` hazır geliyor. Her noktanın çevresindeki `w` elemanın ortalamasını hesapla. Yalnızca pencerenin tam sığdığı yerleri al: `y`, numel(v) - w + 1 elemanlı satır vektörü olsun.",
+     "examples": [
+      {
+       "in": "v = [1 2 3 4 5]; w = 3;",
+       "out": "y = [2 3 4]"
+      },
+      {
+       "in": "v = [0 0 9 0 0]; w = 3;",
+       "out": "y = [3 3 3]"
+      }
+     ],
+     "code": "% v ve w hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "v = [1 2 3 4 5]; w = 3;",
+       "vars": {
+        "y": "[2 3 4]"
+       }
+      },
+      {
+       "setup": "v = [0 0 9 0 0]; w = 3;",
+       "vars": {
+        "y": "[3 3 3]"
+       }
+      },
+      {
+       "setup": "v = [2 4 6 8 10 0]; w = 5;",
+       "hidden": true,
+       "vars": {
+        "y": "[6 5.6]"
+       }
+      }
+     ],
+     "hints": [
+      "Döngüyle: k. pencere `v(k:k+w-1)`.",
+      "`conv(v, ones(1, w) / w, 'valid')` aynı işi tek satırda yapar."
+     ],
+     "why": "Pencere büyüdükçe gürültü azalır ama hızlı değişimler de silinir. Hareketli ortalama en basit süzgeçtir.",
+     "solution": "y = conv(v, ones(1, w) / w, 'valid');\n",
+     "extra": true
+    },
+    {
+     "id": "ist-sort",
+     "type": "output",
+     "title": "sort ve unique",
+     "difficulty": "Kolay",
+     "subtopic": "Sıralama",
+     "body": "Bu kod ekrana ne yazar?",
+     "code": "v = [4 2 4 1];\n[s, k] = sort(v);\ndisp(s)\ndisp(k)\ndisp(unique(v))\n",
+     "answer": "1 2 4 4\n4 2 1 3\n1 2 4",
+     "hints": [
+      "`k` her elemanın eski yerini gösterir. En küçük olan 1, 4. sıradaydı.",
+      "`unique` tekrarları atar ve sıralar."
+     ],
+     "why": "`v(k)` ile `s` aynıdır. Eşit değerler eski sırasını korur.",
+     "extra": true
+    },
+    {
+     "id": "ist-tohum",
+     "type": "mcq",
+     "title": "Aynı rastgele sayılar",
+     "difficulty": "Orta",
+     "subtopic": "Rastgele sayılar",
+     "body": "Betiğin başında `rand('seed', 1)` ya da MATLAB’daki `rng(1)` satırı ne işe yarar?",
+     "code": "% rng(1)\nx = rand(1, 3);\n",
+     "options": [
+      "Sayıları daha rastgele yapar",
+      "Her çalıştırmada aynı sayı dizisini üretir",
+      "Yalnızca 1 üretir",
+      "Üretimi hızlandırır"
+     ],
+     "answer": 1,
+     "hints": [
+      "Rastgele sayılar bir formülle, bir başlangıç değerinden üretilir.",
+      "Sonucunu başkası da aynen elde edebilsin istiyorsan?"
+     ],
+     "why": "Başlangıç değeri (tohum) aynıysa dizi de aynıdır. Benzetim sonuçlarını tekrar edilebilir kılar. Bu uygulama her çalıştırmadan önce tohumu sıfırlar.",
+     "extra": true
+    },
+    {
+     "id": "ist-normallestir",
+     "type": "script",
+     "title": "z puanı",
+     "difficulty": "Orta",
+     "subtopic": "Yayılım",
+     "body": "`v` hazır geliyor. Her elemanın ortalamadan kaç standart sapma uzakta olduğunu `z` vektörüne hesapla.",
+     "examples": [
+      {
+       "in": "v = [1 2 3];",
+       "out": "z = [-1 0 1]"
+      },
+      {
+       "in": "v = [10 20 30 40];",
+       "out": "z = [-1.1619 -0.3873 0.3873 1.1619]"
+      }
+     ],
+     "code": "% v hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "v = [1 2 3];",
+       "vars": {
+        "z": "[-1 0 1]"
+       }
+      },
+      {
+       "setup": "v = [10 20 30 40];",
+       "vars": {
+        "z": "[-1.16189500386223 -0.387298334620742 0.387298334620742 1.16189500386223]"
+       }
+      },
+      {
+       "setup": "v = [5 5 8];",
+       "hidden": true,
+       "vars": {
+        "z": "[-0.577350269189626 -0.577350269189626 1.15470053837925]"
+       }
+      }
+     ],
+     "hints": [
+      "Önce ortalamayı çıkar.",
+      "Kalanı standart sapmaya böl. Parantezi unutma."
+     ],
+     "why": "z puanlarının ortalaması 0, standart sapması 1 olur. Farklı sınavlardaki notları karşılaştırmak için kullanılır.",
+     "solution": "z = (v - mean(v)) / std(v);\n",
+     "extra": true
+    },
+    {
+     "id": "ist-yuruyus",
+     "type": "script",
+     "title": "Rastgele yürüyüş",
+     "difficulty": "Orta",
+     "subtopic": "Benzetim",
+     "body": "`a` vektöründe adımlar var: her eleman 1 (sağa) ya da -1 (sola). 0 noktasından başlayan birinin her adımdan sonraki konumunu `x` vektörüne, başlangıçtan en çok ne kadar uzaklaştığını `u` değişkenine hesapla.",
+     "examples": [
+      {
+       "in": "a = [1 1 -1 1];",
+       "out": "x = [1 2 1 2]\nu = 2"
+      },
+      {
+       "in": "a = [-1 -1 -1 1 1];",
+       "out": "x = [-1 -2 -3 -2 -1]\nu = 3"
+      }
+     ],
+     "code": "% a hazır geliyor\n% Kodunu buraya yaz\n\n",
+     "cursor": {
+      "line": 3,
+      "column": 1
+     },
+     "tests": [
+      {
+       "setup": "a = [1 1 -1 1];",
+       "vars": {
+        "x": "[1 2 1 2]",
+        "u": "2"
+       }
+      },
+      {
+       "setup": "a = [-1 -1 -1 1 1];",
+       "vars": {
+        "x": "[-1 -2 -3 -2 -1]",
+        "u": "3"
+       }
+      },
+      {
+       "setup": "a = [1 -1 1 -1];",
+       "hidden": true,
+       "vars": {
+        "x": "[1 0 1 0]",
+        "u": "1"
+       }
+      }
+     ],
+     "hints": [
+      "Konum, o ana kadarki adımların toplamı.",
+      "Uzaklık işarete bakmaz."
+     ],
+     "why": "Adımları `2 * randi(2, 1, N) - 3` ile rastgele üretirsin. N adımdan sonra tipik uzaklık N değil √N kadardır.",
+     "solution": "x = cumsum(a);\nu = max(abs(x));\n",
+     "extra": true
+    }
+   ]
+  }
+ ]
+}

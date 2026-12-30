@@ -209,3 +209,91 @@ En sık karşına çıkacak ileti budur:
 İkisi de "x adında bir şey bilmiyorum" der. Önce harfleri kontrol et, sonra o değişkene daha yukarıda değer verip vermediğine bak.
 
 Bazen hata gösterilen satırda değil, ondan önceki satırda başlar. Satır doğru görünüyorsa bir üstüne bak.
+
+# fprintf ile hizalı tablo
+> Genişlik ve özel işaretler
+
+`%.2f` yalnızca noktadan sonraki basamağı ayarlar. Noktadan önce yazdığın sayı ise değere ayrılan en az genişliktir:
+
+```matlab
+fprintf('%8.2f\n', 3.5)
+fprintf('%8.2f\n', 1250)
+```
+
+```cikti
+    3.50
+ 1250.00
+```
+
+İki değer de 8 karakterlik alana sağa yaslandı, noktalar alt alta geldi. Sola yaslamak için genişliğin önüne eksi konur: `%-8.2f`.
+
+Tam sayılarda da aynı kural geçerli. Başa sıfır koymak istersen genişliğin önüne 0 yazarsın, saat yazarken işe yarar:
+
+```matlab
+fprintf('%02d:%02d\n', 9, 5)
+```
+
+```cikti
+09:05
+```
+
+## Özel işaretler
+
+Bazı karakterlerin `fprintf` içinde özel anlamı var, kendilerini yazdırmak için iki kez yazılırlar:
+
+- `%%` tek bir yüzde işareti
+- `\\` tek bir ters bölü
+- `''` tek tırnak
+
+```matlab
+fprintf('Doluluk: %%%d\n', 75)
+fprintf('Ali''nin notu\n')
+```
+
+```cikti
+Doluluk: %75
+Ali'nin notu
+```
+
+`\t` ise bir sonraki sütuna atlar.
+
+# Uzun satırlar ve düzen
+> Kod düzeni
+
+Uzun bir hesabı bölmek için satırın sonuna üç nokta koyarsın. MATLAB satırın aşağıda sürdüğünü anlar:
+
+```matlab
+toplam = 120 + 80 ...
+       + 45 + 5;
+disp(toplam)
+```
+
+```cikti
+250
+```
+
+Üç nokta yoksa ilk satır orada biter, ikinci satır da ayrı bir komut sayılır.
+
+## Okunur kod için birkaç alışkanlık
+
+- Betiğin başına ne yaptığını anlatan bir yorum yaz.
+- Girdileri en üste topla. Değer değişince aşağıyı aramak gerekmez.
+- İşaretlerin iki yanına boşluk koy: `a = b + c`.
+- Yorumda kodun ne yaptığını değil, neden yaptığını yaz. `x = x + 1; % x bir artar` kimseye bir şey anlatmaz.
+
+```matlab
+% Pil ömrü tahmini
+kapasite = 2400;    % mAh
+akim = 80;          % mA
+
+saat = kapasite / akim;
+fprintf('%d saat\n', saat)
+```
+
+```cikti
+30 saat
+```
+
+## Bölümler
+
+`%%` ile başlayan satır betiği bölümlere ayırır. MATLAB’ın düzenleyicisinde Ctrl + Enter yalnızca o bölümü çalıştırır. Uzun betikleri parça parça denemek için kullanışlıdır.
