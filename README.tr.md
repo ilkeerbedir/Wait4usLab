@@ -1,12 +1,14 @@
 # Wait4usLab
 
+![Wait4usLab](docs/images/banner.png)
+
 [English](./README.md) · **Türkçe** · [Deutsch](./README.de.md)
 
 Wait4usLab'i MATLAB'ı sıfırdan öğrenmek, mühendislik derslerinde kullanabilecek seviyeye gelmek ve pencereler arasında gidip gelmeden soru çözmek için geliştirdim.
 
 Soru solda, editör ve terminal sağda duruyor. Kod bilgisayarda kurulu olan MATLAB ile çalışıyor, MATLAB yoksa GNU Octave ile. Konular değişkenlerden başlıyor ve her sorunun anlatımı kodun yanında açılabiliyor.
 
-![Soru ekranı](docs/screenshot.png)
+![Kod yazılıyor, grafik çiziliyor ve cevap kontrol ediliyor](docs/images/demo.gif)
 
 ## Özellikler
 
@@ -30,6 +32,28 @@ Soru solda, editör ve terminal sağda duruyor. Kod bilgisayarda kurulu olan MAT
 
 Her konunun genel bir anlatımı, bir de alt başlıkları için kısa anlatımları var, bunlar toplam 220 tane. Sorular hem MATLAB'da hem ek paketsiz Octave'da çalışacak şekilde yazıldı. Bir soru çözülünce, MATLAB Cody'de aynı fikri isteyen bir soru varsa bağlantısı çıkıyor.
 
+## Ekran görüntüleri
+
+| ![Anlatım sorunun yanında açık](docs/images/question.png) | ![Grafik sekmesinde bir yüzey](docs/images/plot.png) |
+| --- | --- |
+| Sorunun anlatımı kodun yanında açılıyor | Çizilen grafik kendi sekmesinde |
+| ![Hatalar sekmesi](docs/images/error.png) | ![Değişkenler sekmesi](docs/images/variables.png) |
+| Hatanın Türkçe açıklaması ve motorun kendi iletisi | Çalıştırdıktan sonra kalan değişkenler |
+| ![Müfredat sayfası](docs/images/curriculum.png) | ![Konu anlatımı sayfası](docs/images/lesson.png) |
+| Müfredat, ana sorular ve ek alıştırmalar | Konu anlatımları, örneklerin çıktısıyla |
+
+## Nasıl çalışıyor
+
+```mermaid
+flowchart LR
+    kod["Yazdığın kod"] --> surec["Denetim süreci"]
+    surec -- "istek dosyası" --> motor["MATLAB ya da Octave<br>(arka planda açık)"]
+    motor -- "değişkenler, çıktı, grafik" --> surec
+    surec --> sonuc["Beklenen değerlerle karşılaştırma"]
+```
+
+Motor ayrı bir süreçte durduğu için takılan bir kod pencereyi dondurmuyor. Her test temiz bir çalışma alanıyla başlıyor.
+
 ## Kurulum
 
 Windows 10 veya 11 (64 bit) ve şu ikisinden biri gerekiyor:
@@ -39,13 +63,15 @@ Windows 10 veya 11 (64 bit) ve şu ikisinden biri gerekiyor:
 
 Motor uygulamanın içinde gelmiyor, ayrıca kurulması gerekiyor. İkisi de yoksa uygulama ilk açılışta ne yapılacağını anlatıyor.
 
-`Wait4usLab-setup.exe` dosyasını çalıştır. Kurmak istemezsen `Wait4usLab-windows.zip` dosyasını bir klasöre çıkar ve `Wait4usLab.exe` dosyasını aç. Uygulama imzalı olmadığı için Windows uyarı gösterebilir. "Ek bilgi", sonra "Yine de çalıştır" seç.
+Hazır kurulum dosyası henüz yayında değil. Aşağıdaki `npm run package` komutu `dist` klasörüne iki dosya çıkarır: `Wait4usLab-setup.exe` uygulamayı kurar, `Wait4usLab-windows.zip` ise kurulum istemez, bir klasöre çıkarıp `Wait4usLab.exe` dosyasını açarsın. Uygulama imzalı olmadığı için Windows uyarı gösterebilir. "Ek bilgi", sonra "Yine de çalıştır" seç.
 
 ### Kaynak koddan
 
-[Node.js](https://nodejs.org) 22.12 veya üstü gerekiyor. Bu komutları proje klasöründe çalıştır:
+[Node.js](https://nodejs.org) 22.12 veya üstü gerekiyor.
 
 ```bash
+git clone https://github.com/ilkeerbedir/Wait4usLab.git
+cd Wait4usLab
 npm install
 npx install-electron
 npm run build

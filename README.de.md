@@ -1,12 +1,14 @@
 # Wait4usLab
 
+![Wait4usLab](docs/images/banner.png)
+
 [English](./README.md) · [Türkçe](./README.tr.md) · **Deutsch**
 
 Ich habe Wait4usLab entwickelt, damit man MATLAB von null an lernen und danach in technischen Fächern benutzen kann. Beim Lösen muss man nicht zwischen Fenstern wechseln.
 
 Links steht die Aufgabe, rechts sind der Editor und das Terminal. Der Code läuft mit dem MATLAB, das auf dem Computer installiert ist. Ohne MATLAB benutzt die App GNU Octave. Die Themen beginnen mit Variablen, und zu jeder Aufgabe kann man die Erklärung neben dem Code öffnen. Die App selbst ist auf Türkisch.
 
-![Aufgabenansicht](docs/screenshot.png)
+![Code schreiben, eine Grafik zeichnen und die Antwort prüfen](docs/images/demo.gif)
 
 ## Funktionen
 
@@ -30,6 +32,28 @@ Es gibt 500 Aufgaben in 28 Themen. 304 davon gehören zum Hauptweg, 196 sind zus
 
 Zu jedem Thema gibt es eine Übersicht und kürzere Lektionen zu den Unterthemen, zusammen 220. Die Aufgaben funktionieren in MATLAB und auch in Octave ohne zusätzliche Pakete. Nach einer gelösten Aufgabe zeigt die App einen Link zu einer Aufgabe mit der gleichen Idee bei MATLAB Cody, wenn es eine gibt.
 
+## Screenshots
+
+| ![Die Erklärung neben dem Code](docs/images/question.png) | ![Eine Fläche im Tab für Grafiken](docs/images/plot.png) |
+| --- | --- |
+| Die Erklärung zu einer Aufgabe öffnet sich neben dem Code | Grafiken haben einen eigenen Tab |
+| ![Der Tab mit den Fehlern](docs/images/error.png) | ![Der Tab mit den Variablen](docs/images/variables.png) |
+| Ein Fehler auf Türkisch erklärt, mit der originalen Meldung | Die Variablen nach dem Ausführen |
+| ![Der Lehrplan](docs/images/curriculum.png) | ![Eine Lektion](docs/images/lesson.png) |
+| Der Lehrplan mit Hauptaufgaben und zusätzlichen Übungen | Die Lektionen zeigen auch die Ausgabe der Beispiele |
+
+## So funktioniert es
+
+```mermaid
+flowchart LR
+    code["Dein Code"] --> judge["Prüfprozess"]
+    judge -- "Datei mit der Anfrage" --> engine["MATLAB oder Octave<br>(bleibt offen)"]
+    engine -- "Variablen, Ausgabe, Grafik" --> judge
+    judge --> result["Vergleich mit den erwarteten Werten"]
+```
+
+MATLAB oder Octave läuft in einem eigenen Prozess. Deshalb friert das Fenster nicht ein, wenn der Code hängt. Jeder Test beginnt mit einem leeren Workspace.
+
 ## Installation
 
 Du brauchst Windows 10 oder 11 (64 Bit) und eines von diesen beiden Programmen:
@@ -39,13 +63,15 @@ Du brauchst Windows 10 oder 11 (64 Bit) und eines von diesen beiden Programmen:
 
 MATLAB und Octave sind nicht in der App enthalten, du musst eines davon extra installieren. Wenn beide fehlen, erklärt die App beim ersten Start, was du tun kannst.
 
-Starte `Wait4usLab-setup.exe`. Wenn du nichts installieren willst, entpacke `Wait4usLab-windows.zip` und öffne `Wait4usLab.exe`. Die App ist nicht signiert, deshalb zeigt Windows vielleicht eine Warnung. Klicke auf "Weitere Informationen" und dann auf "Trotzdem ausführen".
+Es gibt noch keinen fertigen Download. Der Befehl `npm run package` weiter unten erstellt zwei Dateien in `dist`: `Wait4usLab-setup.exe` installiert die App. `Wait4usLab-windows.zip` funktioniert ohne Installation, du entpackst die Datei und öffnest `Wait4usLab.exe`. Die App ist nicht signiert, deshalb zeigt Windows vielleicht eine Warnung. Klicke auf "Weitere Informationen" und dann auf "Trotzdem ausführen".
 
 ### Aus dem Quellcode
 
-Du brauchst [Node.js](https://nodejs.org) 22.12 oder neuer. Führe diese Befehle im Projektordner aus:
+Du brauchst [Node.js](https://nodejs.org) 22.12 oder neuer.
 
 ```bash
+git clone https://github.com/ilkeerbedir/Wait4usLab.git
+cd Wait4usLab
 npm install
 npx install-electron
 npm run build

@@ -1,12 +1,14 @@
 # Wait4usLab
 
+![Wait4usLab](docs/images/banner.png)
+
 **English** · [Türkçe](./README.tr.md) · [Deutsch](./README.de.md)
 
 I built Wait4usLab for learning MATLAB from zero, getting good enough to use it in engineering courses, and solving questions without switching between windows.
 
 The question is on the left, the editor and the terminal are on the right. The code runs in the MATLAB that is installed on the computer, or in GNU Octave if there is no MATLAB. The topics start with variables, and the lesson for each question can be opened next to the code. The app itself is in Turkish.
 
-![Question screen](docs/screenshot.png)
+![Writing code, drawing a figure and checking the answer](docs/images/demo.gif)
 
 ## Features
 
@@ -30,6 +32,28 @@ There are 500 questions in 28 topics, 304 on the main path and 196 for extra pra
 
 Every topic has an overview and shorter lessons for its subtopics, 220 in total. The questions are written so that they work in MATLAB and in Octave without extra packages. After a solved question, the app links to a MATLAB Cody problem with the same idea, if there is one.
 
+## Screenshots
+
+| ![Lesson open next to the code](docs/images/question.png) | ![A surface in the figure tab](docs/images/plot.png) |
+| --- | --- |
+| The lesson for a question opens next to the code | Figures have their own tab |
+| ![The errors tab](docs/images/error.png) | ![The variables tab](docs/images/variables.png) |
+| An error explained in Turkish, with the engine's own message | The variables that are left after a run |
+| ![The curriculum page](docs/images/curriculum.png) | ![A lesson page](docs/images/lesson.png) |
+| The curriculum with main questions and extra practice | Lessons show the output of their examples |
+
+## How it works
+
+```mermaid
+flowchart LR
+    code["Your code"] --> judge["Judge process"]
+    judge -- "request file" --> engine["MATLAB or Octave<br>(stays open)"]
+    engine -- "variables, output, figure" --> judge
+    judge --> result["Comparison with the expected values"]
+```
+
+The engine runs in a process of its own, so code that hangs doesn't freeze the window. Every test starts with a clean workspace.
+
 ## Installation
 
 You need Windows 10 or 11 (64-bit) and one of these two:
@@ -39,13 +63,15 @@ You need Windows 10 or 11 (64-bit) and one of these two:
 
 The engine doesn't come with the app, it has to be installed separately. If neither of them is there, the app explains what to do when it starts for the first time.
 
-Run `Wait4usLab-setup.exe`. If you don't want to install anything, unzip `Wait4usLab-windows.zip` and open `Wait4usLab.exe`. The app isn't signed, so Windows may show a warning. Choose "More info", then "Run anyway".
+There is no ready-made download yet. The command `npm run package` below creates two files in `dist`: `Wait4usLab-setup.exe` installs the app, and `Wait4usLab-windows.zip` works without installation, you unzip it and open `Wait4usLab.exe`. The app isn't signed, so Windows may show a warning. Choose "More info", then "Run anyway".
 
 ### From source
 
-You need [Node.js](https://nodejs.org) 22.12 or newer. Run these commands in the project folder:
+You need [Node.js](https://nodejs.org) 22.12 or newer.
 
 ```bash
+git clone https://github.com/ilkeerbedir/Wait4usLab.git
+cd Wait4usLab
 npm install
 npx install-electron
 npm run build
