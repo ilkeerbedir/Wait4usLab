@@ -27,6 +27,9 @@ export function TaskPanel() {
   )
 }
 
+/** Short statements stay in one piece, a line only ends between them. */
+const Statements = ({ children }: { children: string }) => <>{children.split(/(?<=; )(?![^[]*\])/).map((x, i) => <span key={i} style={{ display: 'inline-block' }}>{x}</span>)}</>
+
 function Task({ q }: { q: PublicQuestion }) {
   const s = useParts('qid', 'states', 'contests', 'questions', 'reveals'), list = currentList(s), pad = (n: number): string => String(n).padStart(2, '0'), contest = !!contestOf(s), solved = isSolved(s, q.id) && !contest, r = s.reveals[q.id]
   const extra = track(s, q.topicId, true).filter(x => !isSolved(s, x.id)), done = solved && !q.extra && extra.length > 0 && list.every(x => isSolved(s, x.id))
@@ -40,7 +43,7 @@ function Task({ q }: { q: PublicQuestion }) {
       {q.output && <><h2>İstenen</h2><div className="body"><Text>{q.output}</Text></div></>}
       {!!q.constraints?.length && <><h2>Kısıtlar</h2>{q.constraints.map(c => <div key={c} className="limit">{c}</div>)}</>}
       {!!q.examples?.length && (
-        <><h2>Örnekler</h2><table className="ex"><thead><tr><th>Girdi</th><th>Çıktı</th></tr></thead><tbody>{q.examples.map((e, i) => <tr key={i}><td>{e.in || <span className="passive">yok</span>}</td><td>{e.out}</td></tr>)}</tbody></table></>
+        <><h2>Örnekler</h2><table className="ex"><thead><tr><th>Girdi</th><th>Çıktı</th></tr></thead><tbody>{q.examples.map((e, i) => <tr key={i}><td>{e.in ? <Statements>{e.in}</Statements> : <span className="passive">yok</span>}</td><td>{e.out}</td></tr>)}</tbody></table></>
       )}
       {isAnswerType(q.type) && <Answer q={q} solved={solved} />}
       {!contest && <Lesson q={q} />}

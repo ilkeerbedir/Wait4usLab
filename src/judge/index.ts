@@ -1,16 +1,17 @@
 // Talks to MATLAB or Octave in a process of its own, so nothing that hangs there can freeze the window.
 import './stdio'
-import { readFile, rm } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
+import { readFile, rm, writeFile } from 'node:fs/promises'
 import type { EngineChoice, EngineInfo, Question, RunResult, SelfTestProgress, Settings } from '@shared/types'
 import { check, run } from './check'
 import { findEngines } from './detect'
 import { Engine } from './engine'
 import { report, selfTest, type SelfTestInput } from './selftest'
 
-export interface Paths { build: string; server: string }
+export interface Paths { build: string; server: string; /** remembers the engine of the last start */ memory: string }
 export type EngineSettings = Pick<Settings, 'engine' | 'matlabPath' | 'octavePath'>
 export type JudgeRequest =
-  | { op: 'detect'; settings: EngineSettings }
+  | { op: 'detect'; settings: EngineSettings; again: boolean }
   | { op: 'check'; question: Question; code: string }
   | { op: 'run'; question: Question | null; code: string }
   | { op: 'stop' }
@@ -33,17 +34,40 @@ async function launch(c: EngineChoice): Promise<void> {
   await e.start()
   info = { ...info, found: true, kind: c.kind, path: c.path, startMs: e.startMs, graphics: e.graphics, error: undefined, name: c.kind === 'matlab' ? 'MATLAB R' + e.version.replace(/^R/, '') : 'Octave ' + e.version.split('.').slice(0, 2).join('.') }
 }
-function detect(s: EngineSettings): Promise<EngineInfo> {
+/** The engine that worked last time and the ones that did not start. Looking for engines again would only cost time at every start. */
+interface Memory { choice: EngineChoice; failed: string[] }
+const recall = async (): Promise<Memory | null> => { try { return JSON.parse(await readFile(paths.memory, 'utf8')) as Memory } catch { return null } }
+const allowed = (s: EngineSettings, c: EngineChoice): boolean => (s.engine === 'auto' || s.engine === c.kind) && [c.path, ''].includes(c.kind === 'matlab' ? s.matlabPath : s.octavePath)
+
+function detect(s: EngineSettings, again: boolean): Promise<EngineInfo> {
   const mine = ++turn
   engine?.stopNow(); engine = null
   emit({ type: 'engine', info: null })
   starting = (async () => {
-    const all = await findEngines(s.matlabPath, s.octavePath), errors: string[] = []
+    const errors: string[] = [], failed: string[] = [], old = again ? null : await recall()
+    if (mine !== turn) return
+    if (old && allowed(s, old.choice) && existsSync(old.choice.path)) {
+      try {
+        info = { ...NONE, all: [old.choice] }
+        await launch(old.choice)
+        if (mine !== turn) return
+        emit({ type: 'engine', info })
+        // the full list follows, a better engine that was installed meanwhile is used from the next start on
+        void findEngines(s.matlabPath, s.octavePath).then(all => {
+          if (mine !== turn) return
+          info = { ...info, all }; emit({ type: 'engine', info })
+          const best = all.find(c => allowed(s, c) && !old.failed.includes(c.path))
+          if (best && best.path !== old.choice.path) void rm(paths.memory, { force: true })
+        })
+        return
+      } catch { if (mine !== turn) return }
+    }
+    const all = await findEngines(s.matlabPath, s.octavePath)
     if (mine !== turn) return
     info = { ...NONE, all }
     // the newest MATLAB comes first, Octave only when no MATLAB starts
     for (const c of all.filter(c => s.engine === 'auto' || c.kind === s.engine)) {
-      try { await launch(c); break } catch (e) { if (mine !== turn) return; errors.push((e as Error).message) }
+      try { await launch(c); void writeFile(paths.memory, JSON.stringify({ choice: c, failed } satisfies Memory)).catch(() => {}); break } catch (e) { if (mine !== turn) return; errors.push((e as Error).message); failed.push(c.path) }
     }
     if (mine !== turn) return
     if (!info.found) info.error = errors[0]
@@ -74,7 +98,7 @@ async function withImage<T extends { image?: string }>(r: T): Promise<T> {
 
 async function handle(m: JudgeRequest): Promise<unknown> {
   switch (m.op) {
-    case 'detect': return detect(m.settings)
+    case 'detect': return detect(m.settings, m.again)
     case 'check': case 'run': return later(async () => {
       cancelled = false
       const e = await ready()

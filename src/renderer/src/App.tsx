@@ -37,8 +37,8 @@ export function App() {
     return () => clearTimeout(t)
   }, [contest])
 
-  // the editor is loaded when the home page is on the screen, or at once if a question is opened earlier
-  useEffect(() => { if (view === 'work') setWork(true); else if (!work) { const t = setTimeout(() => setWork(true), 900); return () => clearTimeout(t) } }, [view, work])
+  // the editor is loaded as soon as the home page is drawn, or at once if a question is opened earlier
+  useEffect(() => { if (view === 'work') setWork(true); else if (!work) { const t = requestIdleCallback(() => setWork(true), { timeout: 600 }); return () => cancelIdleCallback(t) } }, [view, work])
   return (
     <div className="app">
       <TopBar />

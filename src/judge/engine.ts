@@ -3,6 +3,7 @@ import { copyFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promis
 import { basename, join } from 'node:path'
 import type { EngineError } from '@shared/diagnostics'
 import type { Axes } from '@shared/compare'
+import { assignedNames, usedNames } from '@shared/lexer'
 import type { EngineChoice, Value } from '@shared/types'
 import { octaveEnv } from './detect'
 
@@ -15,7 +16,7 @@ export interface Answer {
   t: number; ms: number; long: boolean; out: string; err: EngineError | null
   vars: Record<string, Value | null>; want: Record<string, Value>; figs?: Axes[]; image?: boolean; imageError?: string; broken?: string
 }
-export interface Job { op: 'run' | 'check'; files: Record<string, string>; steps: Step[]; /** time for each step */ limitMs: number; image?: boolean }
+export interface Job { op: 'run' | 'check'; files: Record<string, string>; steps: Step[]; /** code that needs the slow way of clearing the engine */ full?: boolean; /** time for each step */ limitMs: number; image?: boolean }
 export interface JobResult { answers: Answer[]; /** what ended the job before all steps were done */ stopped: 'time' | 'quit' | 'user' | null; imageFile?: string; /** the last words of an engine that ended by itself */ said?: string }
 
 export class EngineFailure extends Error {}
@@ -97,7 +98,7 @@ export class Engine {
     await mkdir(folder)
     for (const [name, text] of Object.entries(job.files)) await writeFile(join(folder, name), text.endsWith('\n') ? text : text + '\n')
     const pack = (l: string[], sep: number): string => l.join(String.fromCharCode(sep))
-    const text = pack([pack([job.op, folder, image], 31), ...job.steps.map(s => pack([s.setup ?? '', s.script ?? '', s.call ?? '', pack(Object.keys(s.vars ?? {}), 29), pack(Object.values(s.vars ?? {}), 29), s.figure ? '1' : ''], 31))], 30)
+    const text = pack([pack([job.op, folder, image, pack(Object.keys(job.files).map(f => f.replace(/\.m$/, '')), 29), job.full ? '1' : ''], 31), ...job.steps.map(s => pack([s.setup ?? '', s.script ?? '', s.call ?? '', pack(Object.keys(s.vars ?? {}), 29), pack(Object.values(s.vars ?? {}), 29), s.figure ? '1' : '', needsSetup(s) ? '1' : ''], 31))], 30)
     await writeFile(request + '.tmp', text); await rename(request + '.tmp', request) // the engine never sees half a request
     const answers: Answer[] = []
     let stopped: JobResult['stopped'] = null, used = 0, since = performance.now(), looked = since
@@ -138,5 +139,11 @@ export class Engine {
     else { try { process.kill(-p.pid!, 'SIGKILL') } catch { /* it is already gone */ } }
     if (dir) setTimeout(() => { rm(dir, { recursive: true, force: true, maxRetries: 3 }).catch(() => {}) }, WIN ? 1500 : 50).unref()
   }
+}
+/** Most expected values are plain numbers. Only the others need the given variables. */
+function needsSetup(s: Step): boolean {
+  if (!s.setup || !s.vars) return false
+  const given = new Set(assignedNames(s.setup))
+  return Object.values(s.vars).some(e => [...usedNames(e)].some(n => given.has(n)))
 }
 function isRunning(pid: number): boolean { try { process.kill(pid, 0); return true } catch (e) { return (e as NodeJS.ErrnoException).code === 'EPERM' } }

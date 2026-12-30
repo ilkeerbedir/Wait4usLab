@@ -7,7 +7,7 @@ import { EngineFailure, type Engine } from './engine'
 
 /** A small program that shows why the answer of a question is right. `out` is what it prints, `error` that it has to fail. */
 export interface Proof { code: string; out?: string; error?: boolean }
-export interface Checks { wrong: Record<string, string[]>; proof: Record<string, Proof[]> }
+export interface Checks { wrong: Record<string, string[]>; proof: Record<string, Proof[]>; /** a second solution that reaches the same result on another way */ second: Record<string, string> }
 export interface LessonText { id: string; title: string; body: string; parts: LessonPart[] }
 export interface SelfTestInput { questions: Question[]; samples: Question[]; checks: Checks; lessons: LessonText[]; appVersion: string }
 export interface Finding { area: 'soru' | 'cevap' | 'anlatım' | 'hata iletisi' | 'motor'; id: string; what: string; detail: string }
@@ -42,11 +42,16 @@ export const PROBES: [name: string, code: string, want: RegExp][] = [
 ]
 
 const pieces = (text: string): { lang: string; text: string }[] => [...text.matchAll(/^```(\w*)\n([\s\S]*?)^```$/gm)].map(m => ({ lang: m[1], text: m[2] }))
-/** Code blocks of the lessons with the output that is printed below them. */
-export function examples(lessons: LessonText[]): { id: string; code: string; out: string | null; error: boolean }[] {
+export interface Example { id: string; code: string; out: string | null; error: boolean; files: Record<string, string> }
+/** Code blocks of the lessons with the output that is printed below them. A block that starts with "function" is a file of its own, the blocks after it in the same part call it. */
+export function examples(lessons: LessonText[]): Example[] {
   return lessons.flatMap(l => [{ title: 'genel', body: l.body }, ...l.parts].flatMap(p => {
-    const b = pieces(p.body)
-    return b.flatMap((x, i) => (x.lang === 'matlab' || x.lang === 'hatali' ? [{ id: `${l.id}, ${p.title}, ${i + 1}. blok`, code: x.text, out: b[i + 1]?.lang === 'cikti' ? b[i + 1].text : null, error: x.lang === 'hatali' }] : []))
+    const b = pieces(p.body), files: Record<string, string> = {}
+    return b.flatMap((x, i): Example[] => {
+      const name = x.text.match(/^function\b(?:[^=(\n]*=)?\s*(\w+)/)?.[1]
+      if (x.lang === 'matlab' && name) { files[name + '.m'] = x.text; return [] }
+      return x.lang === 'matlab' || x.lang === 'hatali' ? [{ id: `${l.id}, ${p.title}, ${i + 1}. blok`, code: x.text, out: b[i + 1]?.lang === 'cikti' ? b[i + 1].text : null, error: x.lang === 'hatali', files: { ...files } }] : []
+    })
   }))
 }
 
@@ -56,26 +61,27 @@ export interface SelfTestResult { findings: Finding[]; probes: { name: string; m
 export async function selfTest(input: SelfTestInput, revive: () => Promise<Engine>, onProgress: (p: SelfTestProgress) => void = () => {}): Promise<SelfTestResult> {
   const findings: Finding[] = [], probes: SelfTestResult['probes'] = [], times: number[] = [], restarts: number[] = [], counts: Record<string, number> = {}
   const add = (area: Finding['area'], id: string, what: string, detail = ''): void => { findings.push({ area, id, what, detail: detail.trim() }) }
-  const all = [...input.questions, ...input.samples], blocks = examples(input.lessons), tasks: (() => Promise<void>)[] = []
+  const all = [...input.questions, ...input.samples], second = input.checks.second ?? {}, blocks = examples(input.lessons), tasks: (() => Promise<void>)[] = []
   const task = (area: Finding['area'], id: string, f: () => Promise<void>): void => {
     counts[area] = (counts[area] ?? 0) + 1
     tasks.push(async () => { try { await f() } catch (e) { add(area, id, 'sınama yarıda kaldı', (e as Error).message); if (!(e instanceof EngineFailure)) throw e } })
   }
 
   for (const q of all.filter(q => !isAnswerType(q.type))) task('soru', q.id, async () => {
-    const t0 = performance.now(), r = await check(await revive(), q, q.solution!)
+    const t0 = performance.now(), r = await check(await revive(), q, q.solution!, false)
     times.push(Math.round(performance.now() - t0))
     if (r.verdict !== 'Accepted') add('soru', q.id, 'referans çözüm geçmedi: ' + r.verdict, [r.explain, r.problems?.raw, ...r.tests.filter(t => t.verdict !== 'Accepted').map(t => `Test ${t.index} beklenen: ${t.expected ?? '(gizli)'}\nTest ${t.index} gelen: ${t.actual ?? '(gizli)'}`)].filter(Boolean).join('\n'))
-    if ((await check(await revive(), q, q.code)).verdict === 'Accepted') add('soru', q.id, 'başlangıç kodu geçiyor')
-    for (const [n, w] of (input.checks.wrong[q.id] ?? []).entries()) if ((await check(await revive(), q, w)).verdict === 'Accepted') add('soru', q.id, `${n + 1}. yanlış çözüm geçiyor`, w)
+    if (second[q.id]) { const s = await check(await revive(), { ...q, ban: undefined, use: undefined, type: 'script' }, second[q.id], false); if (s.verdict !== 'Accepted') add('soru', q.id, 'ikinci yol başka bir sonuç veriyor', [s.explain, s.problems?.raw].filter(Boolean).join('\n')) }
+    if ((await check(await revive(), q, q.code, false)).verdict === 'Accepted') add('soru', q.id, 'başlangıç kodu geçiyor')
+    for (const [n, w] of (input.checks.wrong[q.id] ?? []).entries()) if ((await check(await revive(), q, w, false)).verdict === 'Accepted') add('soru', q.id, `${n + 1}. yanlış çözüm geçiyor`, w)
   })
   for (const q of all.filter(q => isAnswerType(q.type))) {
     const proofs = q.type === 'output' ? [{ code: q.code, out: String(q.answer) }, ...(input.checks.proof[q.id] ?? [])] : input.checks.proof[q.id] ?? []
     task('cevap', q.id, async () => { for (const p of proofs) await compare('cevap', q.id, p) })
   }
-  for (const b of blocks) task('anlatım', b.id, () => compare('anlatım', b.id, { code: b.code, ...(b.out === null ? {} : { out: b.out }), error: b.error }))
-  async function compare(area: 'cevap' | 'anlatım', id: string, p: Proof): Promise<void> {
-    const r = await run(await revive(), null, p.code), failed = r.problems?.raw ?? r.reason
+  for (const b of blocks) task('anlatım', b.id, () => compare('anlatım', b.id, { code: b.code, ...(b.out === null ? {} : { out: b.out }), error: b.error }, b.files))
+  async function compare(area: 'cevap' | 'anlatım', id: string, p: Proof, more?: Record<string, string>): Promise<void> {
+    const r = await run(await revive(), null, p.code, more, false), failed = r.problems?.raw ?? r.reason
     if (!!failed !== !!p.error) add(area, id, p.error ? 'hata bekleniyordu, kod çalıştı' : 'kod hata verdi', `${p.code}\n${failed}`)
     else if (p.out !== undefined && squeeze(r.out) !== squeeze(p.out)) add(area, id, 'çıktı farklı', `Kod:\n${p.code}\nYazan:\n${p.out}\nGerçek:\n${r.out}`)
   }

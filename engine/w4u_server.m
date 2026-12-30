@@ -2,8 +2,8 @@ function w4u_server()
 %W4U_SERVER  Runs the code of Wait4usLab. Works in MATLAB (R2019a or newer) and in GNU Octave.
 %   One process stays open. It waits for req-<n>.txt in its start folder and answers in res-<n>.txt.
 %   A request has records separated by char(30) and fields separated by char(31):
-%     op, job folder, image file
-%     setup, script, call, names, expressions, figure   (one record per test)
+%     op, job folder, image file, names of the user's files, 1 when everything has to be cleared
+%     setup, script, call, names, expressions, figure, 1 when the expressions need the setup   (one record per test)
 %   Lists inside a field are separated by char(29). The answer has one JSON text per line and ends with END.
   S = struct();
   S.home = pwd;
@@ -15,56 +15,60 @@ function w4u_server()
   run_code('x = 1;'); evalin('base', 'clear all'); % the first call is slow, so it happens before anyone waits
   put(fullfile(S.home, 'ready.txt'), about(S), 'w');
 
-  n = 1; quiet = 0; beat = ''; missed = 0;
+  n = 1; quiet = 0; beat = ''; missed = 0; f = request_file(S, n);
   while true
-    f = fullfile(S.home, sprintf('req-%d.txt', n));
     fid = open_file(f, 'r', S.oct);
     if fid < 0
-      % quick answers while someone is working, almost no load otherwise
+      % looking for a file costs almost nothing, so the engine stays quick even after a long pause
       quiet = quiet + 1;
-      busy = quiet < 6000;
-      if busy, pause(0.005); else, pause(0.1); end
-      if (busy && mod(quiet, 1000) == 0) || (~busy && mod(quiet, 100) == 0)
+      if quiet < 4000, pause(0.005); else, pause(0.02); end
+      if mod(quiet, 1000) == 0
         % the app changes alive.txt every few seconds, without it this process would stay open for ever
         now_ = take(fullfile(S.home, 'alive.txt'), S.oct);
         if strcmp(now_, beat), missed = missed + 1; else, missed = 0; beat = now_; end
-        if missed > 6, return, end
+        if missed > 4, return, end
       end
       continue
     end
     txt = fread(fid, [1 Inf], '*char'); fclose(fid);
-    n = n + 1; quiet = 0; missed = 0;
-    r = fullfile(S.home, sprintf('res-%d.txt', n - 1));
+    r = fullfile(S.home, sprintf('res-%d.txt', n));
+    n = n + 1; quiet = 0; missed = 0; f = request_file(S, n);
     rec = cut(txt, 30); head = cut(rec{1}, 31);
     if strcmp(head{1}, 'quit'), return, end
+    files = list(head{4}); full = strcmp(head{5}, '1');
     for k = 2:numel(rec)
       try
+        reset_run(S, files, full);
+        if ~strcmp(pwd, head{2}), cd(head{2}); end
         line = work(S, head, cut(rec{k}, 31), k - 1);
       catch e
         line = ['{"t":' sprintf('%d', k - 1) ',"broken":' q(e.message) '}'];
       end
       put(r, line, 'a');
     end
+    cd(S.home); % the app deletes the job folder as soon as it reads END
     put(r, 'END', 'a');
     try
-      reset_all(S);
+      reset_run(S, files, full);
     catch
     end
   end
 end
 
+function f = request_file(S, n)
+  f = fullfile(S.home, sprintf('req-%d.txt', n));
+end
+
 function line = work(S, head, t, k)
 %WORK  One test, or one run: prepare, run, look at the result.
-  setup = t{1}; script = t{2}; call = t{3}; names = list(t{4}); exprs = list(t{5}); fig = t{6};
-  reset_all(S);
-  cd(head{2});
+  setup = t{1}; script = t{2}; call = t{3}; names = list(t{4}); exprs = list(t{5}); fig = t{6}; needed = '';
+  if strcmp(t{7}, '1'), needed = setup; end
   if ~isempty(setup), evalin('base', setup); end
   t0 = tic;
   err = []; out = '';
   if ~isempty(script), [out, err] = run_code(script); end
   if isempty(err) && ~isempty(call), [o2, err] = run_code(call); out = [out o2]; end
   ms = toc(t0) * 1000;
-  cd(S.home);
 
   cutoff = 200000; long = numel(out) > cutoff;
   if long, out = out(1:cutoff); end
@@ -80,7 +84,7 @@ function line = work(S, head, t, k)
       else
         got{i} = [q(names{i}) ':null'];
       end
-      want{i} = [q(names{i}) ':' dump(value_of(setup, exprs{i}), 100000)];
+      want{i} = [q(names{i}) ':' dump(value_of(needed, exprs{i}), 100000)];
     end
     line = [line ',"vars":{' glue(got) '},"want":{' glue(want) '}'];
   end
@@ -122,11 +126,23 @@ function v = value_of(w4u_setup, w4u_expr)
 end
 
 function reset_all(S)
-%RESET_ALL  Every run starts as if the engine had just been opened.
+%RESET_ALL  The slow way: every function is read again afterwards. Once at the start is enough.
+  evalin('base', 'clear all');
+  reset_run(S, {}, false);
   cd(S.home);
+end
+
+function reset_run(S, files, full)
+%RESET_RUN  Every run starts as if the engine had just been opened. "clear all" would also throw away the functions
+%   of MATLAB itself, so it is only used for code that defines functions or changes the path on its own.
   if ~isempty(open_figures()), close('all', 'force'); end
   fclose('all');
-  evalin('base', 'clear all');
+  if full
+    evalin('base', 'clear all');
+  else
+    evalin('base', 'clear global'); evalin('base', 'clear variables');
+    for i = 1:numel(files), evalin('base', ['clear ' files{i}]); end
+  end
   if ~strcmp(path, S.path), path(S.path); end
   warning(S.warn);
   lasterr(''); lastwarn('');
@@ -186,11 +202,32 @@ function s = figs_json(figs)
       if any(strcmp(get(ax(i), 'Tag'), {'legend', 'colorbar'})), continue, end
       kids = get(ax(i), 'Children'); items = {};
       for j = numel(kids):-1:1, items{end + 1} = item_json(kids(j)); end
-      all_{end + 1} = ['{"figure":' sprintf('%d', f) ',"title":' label(ax(i), 'Title') ',"xlabel":' label(ax(i), 'XLabel') ',"ylabel":' label(ax(i), 'YLabel') ...
+      all_{end + 1} = ['{"figure":' sprintf('%d', f) ',"legend":' legend_json(ax(i)) limits(ax(i)) ',"title":' label(ax(i), 'Title') ',"xlabel":' label(ax(i), 'XLabel') ',"ylabel":' label(ax(i), 'YLabel') ...
         ',"zlabel":' label(ax(i), 'ZLabel') ',"grid":' tf_(strcmp(get(ax(i), 'XGrid'), 'on')) ',"items":[' glue(items) ']}'];
     end
   end
   s = ['[' glue(all_) ']'];
+end
+
+function s = limits(ax)
+  s = '';
+  for p = {'XLim', 'YLim'}, v = get(ax, p{1}); s = [s ',"' lower(p{1}) '":[' sprintf('%.10g,%.10g', v) ']']; end
+  for p = {'XScale', 'YScale'}, s = [s ',"' lower(p{1}) '":' q(get(ax, p{1}))]; end
+end
+
+function s = legend_json(ax)
+  t = {};
+  try
+    if exist('OCTAVE_VERSION', 'builtin')
+      l = get(ax, '__legend_handle__'); if any(ishghandle(l)), t = get(l, 'String'); end
+    else
+      l = get(ax, 'Legend'); if ~isempty(l), t = get(l, 'String'); end
+    end
+  catch
+  end
+  if ischar(t), t = cellstr(t); end
+  c = cell(1, numel(t)); for i = 1:numel(t), c{i} = q(t{i}); end
+  s = ['[' glue(c) ']'];
 end
 
 function s = label(ax, name)
@@ -283,7 +320,8 @@ function s = nums(v)
   v = v(:);
   if isempty(v), s = ''; return, end
   if isfloat(v)
-    s = sprintf('%.17g,', double(v));
+    v = double(v); v(isnan(v)) = NaN; % Octave writes its missing value as NA
+    s = sprintf('%.17g,', v);
     s = strrep(strrep(s, 'NaN', '"NaN"'), 'Inf', '"Inf"');
     s = strrep(s, '-"Inf"', '"-Inf"');
   else

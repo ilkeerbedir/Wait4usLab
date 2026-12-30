@@ -31,7 +31,7 @@ function SelfTest({ ready }: { ready: boolean }) {
     if (r.error) notify('Sınama tamamlanamadı: ' + r.error)
     else if (r.path) notify(`${r.failed ? r.failed + ' uyuşmazlık bulundu' : 'Uyuşmazlık yok'}. Rapor: ${r.path}`)
   }
-  return <Row name="Bütün soruları bu motorda sına" note="Referans çözümleri, anlatımlardaki örnekleri ve hata iletilerini dener, uyuşmazlıkları seçtiğin dosyaya yazar."><button type="button" className="plain" disabled={!ready && !on || on} onClick={() => void begin()}>{on ? (now ? `${now.done} / ${now.total}` : 'Başlıyor') : 'Sına'}</button></Row>
+  return <Row name="Bütün soruları bu motorda sına" note="Referans çözümleri, anlatımlardaki örnekleri ve hata iletilerini dener, uyuşmazlıkları seçtiğin dosyaya yazar. Birkaç dakika sürer."><button type="button" className="plain" disabled={!ready && !on || on} onClick={() => void begin()}>{on ? (now ? `${now.done} / ${now.total}` : 'Başlıyor') : 'Sına'}</button></Row>
 }
 
 export function SettingsPage() {

@@ -148,21 +148,39 @@ export function valueText(v: Value | null, digits = 5, limit = 200): string {
 }
 
 // --- figures ---
-export interface Axes { figure: number; title: string; xlabel: string; ylabel: string; zlabel: string; grid: boolean; items: { type: string; x?: Value; y?: Value; z?: Value; linestyle?: string; marker?: string }[] }
+export interface Axes { figure: number; title: string; xlabel: string; ylabel: string; zlabel: string; grid: boolean; legend?: string[]; xlim?: number[]; ylim?: number[]; xscale?: string; yscale?: string; items: { type: string; x?: Value; y?: Value; z?: Value; linestyle?: string; marker?: string; color?: number[]; width?: number }[] }
 const STYLE: Record<string, string> = { '-': 'düz', '--': 'kesik', ':': 'noktalı', '-.': 'nokta çizgi', none: 'çizgisiz' }
 
-/** Checks the properties of the graphics objects, never the picture. `data` are the expected values of the items. */
-export function compareFigure(all: Axes[] | undefined, spec: FigureSpec, data: { x?: Value; y?: Value; z?: Value }[], tolerance: Tolerance = DEFAULT_TOLERANCE): Verdict1 {
-  const ax = all?.at(-1)
-  if (!ax) return no('Grafik çizilmedi.')
+const COLOR: Record<string, [number[], string]> = { r: [[1, 0, 0], 'kırmızı'], g: [[0, 1, 0], 'yeşil'], b: [[0, 0, 1], 'mavi'], k: [[0, 0, 0], 'siyah'] }
+/** Octave builds bars and stems from a group of simpler objects and does not name the kind. */
+const GROUPS = ['bar', 'stem', 'stairs', 'area', 'contour', 'errorbar', 'scatter']
+export type ItemData = { x?: Value; y?: Value; z?: Value }
+
+/** Checks the properties of the graphics objects, never the picture. `data` are the expected values of the items, all panels in a row. */
+export function compareFigure(all: Axes[] | undefined, spec: FigureSpec, data: ItemData[], tolerance: Tolerance = DEFAULT_TOLERANCE): Verdict1 {
+  if (!all?.length) return no('Grafik çizilmedi.')
+  if (!spec.panels) return compareAxes(all.at(-1)!, spec, data, tolerance)
+  if (all.length !== spec.panels.length) return no(`${spec.panels.length} ayrı grafik alanı bekleniyordu, ${all.length} tane var.`)
+  let used = 0
+  for (const [n, p] of spec.panels.entries()) {
+    const count = p.items?.length ?? 0, r = compareAxes(all[n], p, data.slice(used, used + count), tolerance)
+    used += count
+    if (!r.ok) return no(`${n + 1}. alan: ${r.why}`)
+  }
+  return { ok: true }
+}
+function compareAxes(ax: Axes, spec: FigureSpec, data: ItemData[], tolerance: Tolerance): Verdict1 {
   for (const [k, tr] of [['title', 'Başlık'], ['xlabel', 'Yatay eksenin adı'], ['ylabel', 'Dikey eksenin adı'], ['zlabel', 'z ekseninin adı']] as const) {
     const want = spec[k], got = ax[k]?.trim()
     if (want !== undefined && got !== want) return no(got ? `${tr} farklı: "${want}" bekleniyordu, "${got}" yazıyor.` : `${tr} eksik.`)
   }
   if (spec.grid !== undefined && spec.grid !== ax.grid) return no(spec.grid ? 'Izgara açık değil.' : 'Izgara kapalı olmalıydı.')
+  for (const [k, tr] of [['xlim', 'Yatay eksenin'], ['ylim', 'Dikey eksenin']] as const) if (spec[k] && !spec[k].every((x, i) => Math.abs(x - (ax[k]?.[i] ?? NaN)) < 1e-6)) return no(`${tr} sınırları ${spec[k].join(' ile ')} arasında olmalı.`)
+  for (const [k, tr] of [['xscale', 'Yatay'], ['yscale', 'Dikey']] as const) if (spec[k] && ax[k] !== spec[k]) return no(`${tr} eksen ${spec[k] === 'log' ? 'logaritmik' : 'doğrusal'} olmalı.`)
+  if (spec.legend && spec.legend.join('|') !== (ax.legend ?? []).join('|')) return no(ax.legend?.length ? `Açıklama kutusunda "${ax.legend.join('", "')}" yazıyor, "${spec.legend.join('", "')}" bekleniyordu.` : 'Açıklama kutusu (legend) yok.')
   const left = [...ax.items], flat = (v: Value): Value => (v.s.length === 2 && v.s[1] === 1 ? flip(v) : v)
   for (const [n, item] of (spec.items ?? []).entries()) {
-    const kind = item.type ?? 'line', same = left.filter(i => i.type === kind), name = (spec.items!.length > 1 ? n + 1 + '. çizgi' : 'Çizgi')
+    const kind = item.type ?? 'line', same = left.filter(i => i.type === kind || (i.type === 'hggroup' && GROUPS.includes(kind))), name = (spec.items!.length > 1 ? n + 1 + '. çizgi' : 'Çizgi')
     if (!same.length) return no(kind === 'line' ? `Grafikte ${spec.items!.length} çizgi bekleniyordu, ${ax.items.filter(i => i.type === 'line').length} çizgi var.` : `Grafikte ${kind} türünde bir çizim yok.`)
     const hit = same.find(i => (['x', 'y', 'z'] as const).every(d => !data[n][d] || (i[d] && compareValue(d, flat(i[d]!), flat(data[n][d]!), tolerance).ok)))
     if (!hit) {
@@ -171,6 +189,8 @@ export function compareFigure(all: Axes[] | undefined, spec: FigureSpec, data: {
     }
     if (item.style && hit.linestyle !== item.style) return no(`${name}: çizgi stili ${STYLE[item.style] ?? item.style} olmalı ('${item.style}').`)
     if (item.marker && hit.marker !== item.marker) return no(`${name}: işaretçi '${item.marker}' olmalı.`)
+    if (item.color && !COLOR[item.color][0].every((c, i) => Math.abs(c - (hit.color?.[i] ?? -1)) < 0.01)) return no(`${name}: renk ${COLOR[item.color][1]} olmalı ('${item.color}').`)
+    if (item.width && Math.abs((hit.width ?? 0) - item.width) > 0.01) return no(`${name}: çizgi kalınlığı ${item.width} olmalı.`)
     left.splice(left.indexOf(hit), 1)
   }
   return { ok: true }

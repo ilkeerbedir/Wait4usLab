@@ -8,10 +8,12 @@ const id = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, 'id yalnızca küçük harf,
 const name = z.string().regex(/^[A-Za-z]\w*$/, 'geçerli bir MATLAB adı olmalı')
 const text = z.string().min(1)
 
-const figure = z.strictObject({
+const axes = {
   title: z.string().optional(), xlabel: z.string().optional(), ylabel: z.string().optional(), zlabel: z.string().optional(), grid: z.boolean().optional(),
-  items: z.array(z.strictObject({ type: text.optional(), x: text.optional(), y: text.optional(), z: text.optional(), style: text.optional(), marker: text.optional() })).optional()
-})
+  legend: z.array(text).optional(), xlim: z.array(z.number()).length(2).optional(), ylim: z.array(z.number()).length(2).optional(), xscale: z.enum(['log', 'linear']).optional(), yscale: z.enum(['log', 'linear']).optional(),
+  items: z.array(z.strictObject({ type: text.optional(), x: text.optional(), y: text.optional(), z: text.optional(), style: text.optional(), marker: text.optional(), color: z.enum(['r', 'g', 'b', 'k']).optional(), width: z.number().optional() })).optional()
+}
+const figure = z.strictObject({ ...axes, panels: z.array(z.strictObject(axes)).min(1).optional() })
 const test = z.strictObject({ setup: text.optional(), call: text.optional(), vars: z.record(name, text).optional(), out: z.string().optional(), figure: figure.optional(), hidden: z.boolean().optional(), note: z.string().optional() })
 
 const question = z.strictObject({

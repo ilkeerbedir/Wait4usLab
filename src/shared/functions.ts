@@ -136,7 +136,64 @@ real | real(z) | gerçek kısım
 imag | imag(z) | sanal kısım
 conj | conj(z) | eşlenik
 angle | angle(z) | faz açısı, radyan
-fft | fft(x) | hızlı Fourier dönüşümü`
+fft | fft(x) | hızlı Fourier dönüşümü
+asind | asind(x) | ters sinüs, sonuç derece
+acosd | acosd(x) | ters kosinüs, sonuç derece
+atand | atand(x) | ters tanjant, sonuç derece
+logspace | logspace(0, 5, 100) | logaritmik eşit aralıklı sayılar
+magic | magic(n) | sihirli kare, denemeler için hazır matris
+diag | diag(v) | köşegeni alır ya da köşegen matris kurar
+cumprod | cumprod(v) | birikimli çarpım
+mode | mode(v) | en sık geçen değer
+corrcoef | corrcoef(x, y) | korelasyon katsayıları
+ismember | ismember(a, v) | listede var mı
+strcmpi | strcmpi(a, b) | büyük/küçük harfe bakmadan karşılaştırır
+strfind | strfind(s, 'a') | metin içinde yerini bulur
+sscanf | sscanf(s, '%f') | metindeki sayıları okur
+isfield | isfield(s, 'ad') | bu adda alan var mı
+rmfield | rmfield(s, 'ad') | alanı siler
+nargin | nargin | fonksiyonun kaç değerle çağrıldığı
+assert | assert(kosul) | koşul yanlışsa hata verir
+which | which sum | bir adın nereden geldiğini gösterir
+clf | clf | grafik penceresini temizler
+xlim | xlim([a b]) | yatay eksenin sınırları
+ylim | ylim([a b]) | dikey eksenin sınırları
+zlabel | zlabel('z') | üçüncü eksenin adı
+semilogx | semilogx(x, y) | yatay ekseni logaritmik grafik
+semilogy | semilogy(x, y) | dikey ekseni logaritmik grafik
+loglog | loglog(x, y) | iki ekseni de logaritmik grafik
+stairs | stairs(x, y) | basamaklı grafik
+area | area(x, y) | altı dolu grafik
+errorbar | errorbar(x, y, e) | hata çubuklu grafik
+plot3 | plot3(x, y, z) | uzayda çizgi
+imagesc | imagesc(A) | matrisi renkli resim olarak gösterir
+colorbar | colorbar | renk ölçeğini gösterir
+colormap | colormap(gray) | renk haritasını seçer
+print | print('-dpng', 'ad.png') | grafiği dosyaya kaydeder
+cond | cond(A) | koşul sayısı
+poly | poly(r) | köklerden polinom
+polyder | polyder(p) | polinomun türevi
+polyint | polyint(p) | polinomun integrali
+conv | conv(p, q) | polinom çarpımı, katlama
+deconv | deconv(p, q) | polinom bölmesi
+fminbnd | fminbnd(f, a, b) | aralıktaki en küçük noktayı bulur
+cumtrapz | cumtrapz(x, y) | birikimli integral
+gradient | gradient(y, h) | aynı uzunlukta sayısal türev
+odeset | odeset('RelTol', 1e-6) | ode45 ayarları
+ifft | ifft(X) | ters Fourier dönüşümü
+filter | filter(b, a, x) | sayısal süzgeç
+fopen | fopen('ad.txt', 'w') | dosya açar
+fclose | fclose(fid) | dosyayı kapatır
+fgetl | fgetl(fid) | dosyadan bir satır okur
+fscanf | fscanf(fid, '%f') | dosyadan sayıları okur
+fileread | fileread('ad.txt') | dosyanın tamamını metin olarak okur
+textscan | textscan(fid, '%s %f', 'Delimiter', ',') | karışık sütunları okur
+csvread | csvread('ad.csv') | virgülle ayrılmış sayıları okur
+csvwrite | csvwrite('ad.csv', A) | matrisi virgülle ayırarak yazar
+dlmread | dlmread('ad.txt', ';') | ayracı verilen sayı tablosunu okur
+dlmwrite | dlmwrite('ad.txt', A, ';') | matrisi verilen ayraçla yazar
+save | save('ad.mat', 'x') | değişkenleri dosyaya kaydeder
+load | load('ad.mat') | değişkenleri dosyadan geri alır`
 
 export interface Entry { name: string; usage: string; tr: string }
 export const FUNCTIONS: Entry[] = LIST.trim().split('\n').map(l => { const [name, usage, tr] = l.split(' | '); return { name, usage, tr } })

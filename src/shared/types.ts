@@ -25,7 +25,11 @@ export interface Example { in: string; out: string }
 /** What a figure has to show. Lines are given as MATLAB expressions and may be drawn in any order. */
 export interface FigureSpec {
   title?: string; xlabel?: string; ylabel?: string; zlabel?: string; grid?: boolean
-  items?: { type?: string; x?: string; y?: string; z?: string; style?: string; marker?: string }[]
+  /** Texts of the legend in their order, limits of the axes, `log` or `linear`. */
+  legend?: string[]; xlim?: number[]; ylim?: number[]; xscale?: string; yscale?: string
+  items?: { type?: string; x?: string; y?: string; z?: string; style?: string; marker?: string; color?: string; width?: number }[]
+  /** Several axes in the order in which they are drawn, for example with subplot. */
+  panels?: FigureSpec[]
 }
 export interface TestCase {
   /** Runs before the user's code, the variables it creates are given to the question. */

@@ -41,7 +41,8 @@ export const octaveName = (version: string): string => 'Octave ' + version.split
 /** Everything that could run the code, the best one first. A path from the settings comes before the ones that were found. */
 export async function findEngines(matlabPath: string, octavePath: string): Promise<EngineChoice[]> {
   const out: EngineChoice[] = [], named = async (kind: EngineKind, path: string): Promise<void> => {
-    const v = kind === 'matlab' ? await release(path) : /version (\d+\.\d+(?:\.\d+)?)/.exec(await output(path, ['--version'], octaveEnv(path)))?.[1] ?? ''
+    // asking Octave for its version means starting it, the name of its folder is faster
+    const v = kind === 'matlab' ? await release(path) : /octave-(\d+\.\d+(?:\.\d+)?)/i.exec(dirname(path))?.[1] ?? /version (\d+\.\d+(?:\.\d+)?)/.exec(await output(path, ['--version'], octaveEnv(path)))?.[1] ?? ''
     out.push({ kind, path, name: kind === 'matlab' ? ('MATLAB ' + v).trim() : v ? octaveName(v) : 'Octave' })
   }
   for (const p of matlabPath && existsSync(matlabPath) ? [matlabPath] : await matlabPaths()) await named('matlab', p)

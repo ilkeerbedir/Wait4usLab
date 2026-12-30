@@ -10,13 +10,17 @@ const DRAW_MS = 40_000
 const DRAWING = ['plot', 'figure', 'surf', 'mesh', 'bar', 'stem', 'contour', 'subplot', 'axes', 'histogram', 'hist', 'scatter', 'plot3', 'semilogx', 'semilogy', 'loglog', 'area', 'pie', 'fplot', 'errorbar', 'quiver', 'stairs', 'polarplot', 'polar']
 
 const clip = (s: string, n = 4000): string => (s.length > n ? s.slice(0, n) + '\n… (kısaltıldı)' : s)
+/** Names after which only "clear all" brings the engine back to its first state. */
+const DEEP = ['function', 'eval', 'evalin', 'assignin', 'addpath', 'rmpath', 'path', 'cd', 'run', 'source', 'pkg', 'autoload', 'mlock', 'classdef', 'dbstop']
+const deep = (code: string, q: Question | null): boolean => { const n = usedNames(code); return DEEP.some(d => n.has(d) && !(d === 'function' && q?.func)) }
 const fileOf = (q: Question | null): string => (q?.func ?? 'main')
 const files = (q: Question | null, code: string): Record<string, string> => ({ [fileOf(q) + '.m']: code })
 const draws = (code: string): boolean => { const n = usedNames(code); return DRAWING.some(d => n.has(d)) }
 export const givenNames = (setup = ''): string[] => assignedNames(setup)
 
 /** The figure's expected data travels with the variables, under names that no user code has. */
-const figureVars = (f?: FigureSpec): Record<string, string> => Object.fromEntries((f?.items ?? []).flatMap((i, n) => (['x', 'y', 'z'] as const).filter(d => i[d]).map(d => [`w4uFig${n}${d}`, i[d]!])))
+const figureItems = (f?: FigureSpec): NonNullable<FigureSpec['items']> => (f?.panels ? f.panels.flatMap(p => p.items ?? []) : f?.items ?? [])
+const figureVars = (f?: FigureSpec): Record<string, string> => Object.fromEntries(figureItems(f).flatMap((i, n) => (['x', 'y', 'z'] as const).filter(d => i[d]).map(d => [`w4uFig${n}${d}`, i[d]!])))
 const step = (q: Question | null, t: TestCase): Step => ({ setup: t.setup, script: q?.func ? '' : 'main', call: t.call, vars: { ...t.vars, ...figureVars(t.figure) }, figure: !!t.figure })
 
 const problems = (a: Answer, code: string, q: Question | null, setup?: string): Problems | null =>
@@ -56,7 +60,7 @@ export function judgeTest(q: Question, t: TestCase, a: Answer, code: string): { 
   }
   if (t.out !== undefined && !sameOutput(a.out, t.out)) return { verdict: 'Wrong Answer', why: explainMismatch(a.out, t.out) ?? undefined }
   if (t.figure) {
-    const data = (t.figure.items ?? []).map((_, n) => ({ x: a.want[`w4uFig${n}x`], y: a.want[`w4uFig${n}y`], z: a.want[`w4uFig${n}z`] }))
+    const data = figureItems(t.figure).map((_, n) => ({ x: a.want[`w4uFig${n}x`], y: a.want[`w4uFig${n}y`], z: a.want[`w4uFig${n}z`] }))
     const r = compareFigure(a.figs as Axes[] | undefined, t.figure, data, tol)
     if (!r.ok) return { verdict: 'Wrong Answer', why: r.why }
   }
@@ -67,12 +71,13 @@ const shown = (t: TestCase, from: Record<string, Value | null>, out: string): st
   ...Object.keys(t.vars ?? {}).map(n => `${n} = ${valueText(from[n] ?? null)}`), ...(t.out !== undefined ? [clip(out)] : [])
 ].join('\n')
 
-export async function check(e: Engine, q: Question, code: string): Promise<CheckResult> {
+/** The self test needs no picture of the figure, only its data. */
+export async function check(e: Engine, q: Question, code: string, picture = true): Promise<CheckResult> {
   const tests = q.tests ?? [], limitMs = (q.limits?.timeMs ?? TEST_MS) + (q.type === 'plot' || draws(code) ? DRAW_MS : 0)
   const base = { total: tests.length, passed: 0, tests: [] as TestResult[], timeMs: 0, problems: null as Problems | null }
   const no = refused(e, code)
   if (no) return { ...base, problems: no, verdict: 'Syntax Error', explain: `${no.diagnostics[0].line}. satır: ${no.diagnostics[0].tr}` }
-  const job: Job = { op: 'check', files: files(q, code), steps: tests.map(t => step(q, t)), limitMs, image: tests.some(t => t.figure) }
+  const job: Job = { op: 'check', files: files(q, code), steps: tests.map(t => step(q, t)), limitMs, image: picture && tests.some(t => t.figure), full: deep(code, q) }
   const r = await e.run(job)
   let verdict: Verdict = 'Accepted', explain: string | undefined
   for (const [i, t] of tests.entries()) {
@@ -104,13 +109,14 @@ const table = (vars: Record<string, Value | null>): Variable[] => Object.entries
   name, size: v.s.join('x'), type: v.c + (v.i ? ' (karmaşık)' : ''), value: valueText(v, 5, 90)
 }))
 
-export async function run(e: Engine, q: Question | null, code: string): Promise<RunResult> {
+/** `more` are function files that the code calls. */
+export async function run(e: Engine, q: Question | null, code: string, more?: Record<string, string>, picture = true): Promise<RunResult> {
   const no = refused(e, code)
   if (no) return { out: '', problems: no, vars: [], timeMs: 0, reason: '', tr: null }
   const first = q?.tests?.find(t => !t.hidden), limitMs = RUN_MS + (q?.type === 'plot' || draws(code) ? DRAW_MS : 0)
   // the run button shows the result of a function call, so its semicolon goes away
   const call = first?.call?.replace(/;\s*$/, '')
-  const r = await e.run({ op: 'run', files: files(q, code), steps: [{ setup: first?.setup, script: q?.func ? '' : 'main', call, figure: true }], limitMs, image: true })
+  const r = await e.run({ op: 'run', files: { ...more, ...files(q, code) }, steps: [{ setup: first?.setup, script: q?.func ? '' : 'main', call, figure: picture }], limitMs, image: picture, full: !!Object.keys(more ?? {}).length || deep(code, q) })
   const a = r.answers[0]
   if (!a) return { out: '', problems: null, vars: [], timeMs: Math.round(r.stopped === 'time' ? limitMs : 0), reason: r.stopped === 'time' ? `${limitMs / 1000} saniyede bitmediği için durduruldu` : r.stopped === 'user' ? 'durduruldu' : 'yarıda kaldı', tr: r.stopped === 'time' ? TIME_UP(code, limitMs) : r.stopped === 'quit' ? CLOSED(code, r.said) : null }
   return { out: a.out + (a.long ? '\n… (çıktı çok uzun, gerisi kesildi)' : ''), problems: problems(a, code, q, first?.setup), vars: table(a.vars), image: r.imageFile, timeMs: Math.round(a.ms), reason: '', tr: a.imageError ? 'Grafik çizildi ama resmi alınamadı: ' + a.imageError.split('\n')[0] : null }

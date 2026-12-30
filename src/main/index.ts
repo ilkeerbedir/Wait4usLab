@@ -49,16 +49,16 @@ app.whenReady().then(() => {
   let engine: EngineInfo | null = null
 
   const judge = new JudgeClient(
-    join(import.meta.dirname, 'judge.js'), { build, server: resource('engine', 'w4u_server.m') },
-    e => { if (e.type === 'engine') { engine = e.info; send('engine', e.info) } else send('selftest', e.progress) }, () => void detect()
+    join(import.meta.dirname, 'judge.js'), { build, server: resource('engine', 'w4u_server.m'), memory: join(data, 'engine.json') },
+    e => { if (e.type === 'engine') { engine = e.info; send('engine', e.info) } else send('selftest', e.progress) }, () => void detect(false)
   )
-  const detect = async (): Promise<EngineInfo | null> => {
+  const detect = async (again = true): Promise<EngineInfo | null> => {
     const { engine: kind, matlabPath, octavePath } = db.settings()
-    await judge.ask({ op: 'detect', settings: { engine: kind, matlabPath, octavePath } }).catch(() => {})
+    await judge.ask({ op: 'detect', settings: { engine: kind, matlabPath, octavePath }, again }).catch(() => {})
     return engine
   }
   judge.start()
-  void detect()
+  void detect(false)
 
   const boot = (): Boot => {
     db.finishContests(false)
@@ -76,7 +76,7 @@ app.whenReady().then(() => {
   const api: Record<string, (...a: any[]) => unknown> = {
     boot,
     engine: () => engine,
-    detect,
+    detect: () => detect(),
     pickEngine: async (kind: 'matlab' | 'octave') => {
       const r = await dialog.showOpenDialog(win!, { title: kind === 'matlab' ? 'matlab.exe dosyasını seç (bin klasöründe)' : 'octave-cli.exe dosyasını seç (mingw64\\bin klasöründe)', properties: ['openFile'], filters: WIN ? [{ name: kind === 'matlab' ? 'MATLAB' : 'Octave', extensions: ['exe'] }] : [] })
       if (r.canceled) return null
